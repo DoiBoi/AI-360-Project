@@ -1,0 +1,1 @@
+\sum_{i=0}^{k}(\begin{matrix}n\\ i\end{matrix})=O(n^{k})

@@ -1,0 +1,1 @@
+L=(\begin{matrix}\chi\\ \chi^{\prime}\end{matrix})

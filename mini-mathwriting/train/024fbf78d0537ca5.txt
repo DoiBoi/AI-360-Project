@@ -1,0 +1,1 @@
+\sum\frac{dI^{h}}{dt}

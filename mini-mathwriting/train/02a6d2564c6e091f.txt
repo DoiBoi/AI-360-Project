@@ -1,0 +1,1 @@
+D_{c}=\mu_{max}\frac{S}{K_{S}+S}

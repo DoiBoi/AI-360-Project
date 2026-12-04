@@ -1,0 +1,1 @@
+e\overline{\psi}\gamma^{\mu}\psi A_{\mu}

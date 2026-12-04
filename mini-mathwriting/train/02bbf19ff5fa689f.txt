@@ -1,0 +1,1 @@
+-\gamma+\sum_{k=1}^{x}\frac{1}{k}\approx logx

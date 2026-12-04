@@ -1,0 +1,1 @@
+o^{-\frac{1}{3}(\frac{log\frac{x}{x_{6}}}{log\varpi})^{3}}

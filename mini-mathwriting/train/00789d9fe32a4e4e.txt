@@ -1,0 +1,1 @@
+p(\theta)\propto\sqrt{I(\theta)}

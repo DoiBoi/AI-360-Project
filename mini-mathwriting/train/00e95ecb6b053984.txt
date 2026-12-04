@@ -1,0 +1,1 @@
+\hat{Tf}(\xi):=m(\xi)\hat{f}(\xi)

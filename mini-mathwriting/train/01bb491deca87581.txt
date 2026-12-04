@@ -1,0 +1,1 @@
+M=f_{a}^{\prime}(t_{max})

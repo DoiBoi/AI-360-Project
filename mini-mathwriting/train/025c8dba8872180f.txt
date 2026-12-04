@@ -1,0 +1,1 @@
+\alpha=\cdot\frac{log\frac{\Pi_{\lambda_{0}}}{\Pi_{\lambda_{2}}}}{log\frac{\lambda_{0}}{\lambda_{2}}}

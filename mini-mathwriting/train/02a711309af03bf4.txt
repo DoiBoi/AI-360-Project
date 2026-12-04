@@ -1,0 +1,1 @@
+50*(\begin{matrix}66\\ 7\end{matrix})

@@ -1,0 +1,1 @@
+\frac{\partial r_{i}}{\partial\beta_{j}}

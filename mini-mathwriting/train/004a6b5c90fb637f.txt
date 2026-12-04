@@ -1,0 +1,1 @@
+g(x)=min(\frac{x}{\alpha},1)

@@ -1,0 +1,1 @@
+b=a\sqrt{1-\epsilon^{2}}

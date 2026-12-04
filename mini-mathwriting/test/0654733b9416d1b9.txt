@@ -1,0 +1,1 @@
+\frac{d}{dt}(\frac{dt}{d\tau})\approx0

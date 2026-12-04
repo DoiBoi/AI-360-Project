@@ -1,0 +1,1 @@
+\sqrt{Z}e^{T}|\phi\rangle

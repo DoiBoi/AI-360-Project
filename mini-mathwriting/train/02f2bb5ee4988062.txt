@@ -1,0 +1,1 @@
+\lambda n<\frac{n}{\lambda}+\frac{\sqrt{n}}{\lambda}c

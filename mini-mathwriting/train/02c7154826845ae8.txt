@@ -1,0 +1,1 @@
+\partial_{tt}(\frac{\partial L}{\partial(\partial_{tt}\psi)})=0

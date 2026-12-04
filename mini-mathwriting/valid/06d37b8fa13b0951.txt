@@ -1,0 +1,1 @@
+HT_{r}\tilde{x}=H\tilde{x}_{r}

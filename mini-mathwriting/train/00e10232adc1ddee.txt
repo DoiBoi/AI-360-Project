@@ -1,0 +1,1 @@
+\frac{\partial F_{k_{1}}}{\partial\phi}

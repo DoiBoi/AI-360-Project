@@ -1,0 +1,1 @@
+((\begin{matrix}2n-2\\ n-1\end{matrix})/n!)^{2}

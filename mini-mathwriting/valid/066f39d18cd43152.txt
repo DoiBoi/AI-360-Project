@@ -1,0 +1,1 @@
+M=\prod_{i\in I}M_{i}/U

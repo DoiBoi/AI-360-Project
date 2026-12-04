@@ -1,0 +1,1 @@
+f=\frac{g}{x^{n}}=\frac{h}{y^{m}}

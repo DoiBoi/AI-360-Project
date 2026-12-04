@@ -1,0 +1,1 @@
+H=\frac{\delta^{*}}{\theta}

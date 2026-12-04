@@ -1,0 +1,1 @@
+\frac{\partial Y}{\partial K}

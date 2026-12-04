@@ -1,0 +1,1 @@
+|\frac{x}{\sqrt{1-x^{2}}arcsin(x)}|

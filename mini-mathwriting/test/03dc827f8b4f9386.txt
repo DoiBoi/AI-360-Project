@@ -1,0 +1,1 @@
+(b\overline{g}+g\overline{b})/\sqrt{2}

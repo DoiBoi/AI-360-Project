@@ -1,0 +1,1 @@
+[\begin{matrix}lnx\\ (lnx)^{2}\end{matrix}]

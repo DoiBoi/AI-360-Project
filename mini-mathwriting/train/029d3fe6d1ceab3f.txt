@@ -1,0 +1,1 @@
+\dot{v}=\delta u-\frac{v}{T}+\kappa E_{0}

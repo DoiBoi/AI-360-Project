@@ -1,0 +1,1 @@
+\frac{2log(l-1)-logl}{2}

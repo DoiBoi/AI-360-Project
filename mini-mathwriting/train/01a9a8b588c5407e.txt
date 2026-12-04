@@ -1,0 +1,1 @@
+[\begin{matrix}p&t\\ q&u\end{matrix}]

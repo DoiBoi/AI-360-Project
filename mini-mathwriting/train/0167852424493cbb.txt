@@ -1,0 +1,1 @@
+\Delta E_{mol}=N_{A}h\nu

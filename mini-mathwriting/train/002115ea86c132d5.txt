@@ -1,0 +1,1 @@
+\partial^{2}f/\partial x^{2}

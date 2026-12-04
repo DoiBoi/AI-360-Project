@@ -1,0 +1,1 @@
+(\frac{(\begin{matrix}99\\ 49\end{matrix})}{(\begin{matrix}100\\ 50\end{matrix})})^{100}=\frac{1}{2^{100}}

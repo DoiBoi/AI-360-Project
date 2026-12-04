@@ -1,0 +1,1 @@
+\frac{1}{t}X_{t}\rightarrow\frac{1}{ES_{1}}

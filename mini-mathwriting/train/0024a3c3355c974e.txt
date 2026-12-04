@@ -1,0 +1,1 @@
+\nabla B_{z}=\frac{dB_{z}}{dA}\nabla A

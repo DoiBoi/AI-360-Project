@@ -1,0 +1,1 @@
+\frac{\Gamma,A,A\vdash\Sigma}{\Gamma,A\vdash\Sigma}

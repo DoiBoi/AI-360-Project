@@ -1,0 +1,1 @@
+J=det(\frac{\partial\tilde{\sigma}^{\alpha}}{\partial\sigma^{\beta}})

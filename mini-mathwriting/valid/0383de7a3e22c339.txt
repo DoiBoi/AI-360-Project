@@ -1,0 +1,1 @@
+\vec{v}_{B|A}=\vec{v}_{B}-\vec{v}_{A}

@@ -1,0 +1,1 @@
+\Delta\vec{F}=A\Delta\vec{p}

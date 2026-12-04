@@ -1,0 +1,1 @@
+(\begin{matrix}K\\ k\end{matrix})(\begin{matrix}7-K\\ 3-k\end{matrix})=(\begin{matrix}K\\ 3\end{matrix})

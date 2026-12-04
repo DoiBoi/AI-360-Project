@@ -1,0 +1,1 @@
+V=\frac{E*G*U}{O*R}

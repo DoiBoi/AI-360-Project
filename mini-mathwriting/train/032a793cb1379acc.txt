@@ -1,0 +1,1 @@
+\sqrt[n]{|c_{n}|}\ge t+\epsilon

@@ -1,0 +1,1 @@
+\frac{\partial m_{v}}{\partial A}

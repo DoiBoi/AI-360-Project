@@ -1,0 +1,1 @@
+(X_{1}+\cdot\cdot\cdot+X_{n})/\sqrt{n}

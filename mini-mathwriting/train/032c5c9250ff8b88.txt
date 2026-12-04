@@ -1,0 +1,1 @@
+\frac{\delta S}{\delta\phi}|_{\phi=B}=0

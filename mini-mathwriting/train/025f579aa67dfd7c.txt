@@ -1,0 +1,1 @@
+\{A_{i}|i\in\underline{m}\backslash A\}

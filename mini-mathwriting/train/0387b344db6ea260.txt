@@ -1,0 +1,1 @@
+\overline{x}=\frac{\sum_{i=1}^{m}x_{i}}{m}

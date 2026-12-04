@@ -1,0 +1,1 @@
+\rho(\nu)d\nu=\frac{u(\nu)d\nu}{V}

@@ -1,0 +1,1 @@
+A_{eff}=\frac{P_{o}}{PFD}

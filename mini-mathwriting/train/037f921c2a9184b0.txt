@@ -1,0 +1,1 @@
+X(e^{i\omega})\cdot Y(e^{i\omega})

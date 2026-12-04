@@ -1,0 +1,1 @@
+\int_{x}^{1}f^{\prime}(t)dt

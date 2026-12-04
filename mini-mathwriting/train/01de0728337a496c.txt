@@ -1,0 +1,1 @@
+m|g|tan\theta=\frac{m|v|^{2}}{r}

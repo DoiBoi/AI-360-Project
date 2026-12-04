@@ -1,0 +1,1 @@
+\int e^{u}cos(u)du

@@ -1,0 +1,1 @@
+z=\frac{U-m_{U}}{\sigma_{U}}

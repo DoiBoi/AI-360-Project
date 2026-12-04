@@ -1,0 +1,1 @@
+IV=\int_{0}^{t}\sigma_{s}^{2}ds

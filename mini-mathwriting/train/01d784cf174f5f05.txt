@@ -1,0 +1,1 @@
+\omega_{c}=\frac{0}{\sqrt{V_{\frac{0}{2}}J_{\frac{0}{2}}}}

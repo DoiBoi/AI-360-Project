@@ -1,0 +1,1 @@
+\tilde{f}(s)=\frac{a_{N}}{s-N}+\cdot\cdot\cdot

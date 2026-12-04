@@ -1,0 +1,1 @@
+\frac{\mu_{0}l}{2\pi}ln(\frac{a_{1}}{a})

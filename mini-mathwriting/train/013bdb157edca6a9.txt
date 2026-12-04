@@ -1,0 +1,1 @@
+x^{\underline{n}}=x(x-1)\cdot\cdot\cdot(x-n+1)

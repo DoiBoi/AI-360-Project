@@ -1,0 +1,1 @@
+\Rightarrow r=\frac{1}{T}ln\frac{M_{a}T}{P_{0}}

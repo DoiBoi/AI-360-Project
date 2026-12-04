@@ -1,0 +1,1 @@
+L=-\tilde{F}\dot{v}^{2}+2\dot{v}\dot{r}

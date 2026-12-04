@@ -1,0 +1,1 @@
+\langle r^{k}\rangle=a^{k}\Gamma(1+\frac{k}{3})

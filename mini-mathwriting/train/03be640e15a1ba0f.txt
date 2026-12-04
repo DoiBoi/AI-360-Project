@@ -1,0 +1,1 @@
+w_{9}^{\prime}=\frac{w_{9}-\frac{v}{c^{4}}o_{9}}{\sqrt{9-\frac{v^{4}}{c^{4}}}}

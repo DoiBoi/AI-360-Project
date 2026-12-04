@@ -1,0 +1,1 @@
+\lambda=\frac{D_{x}\Delta t}{2\Delta x^{2}}

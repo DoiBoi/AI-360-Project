@@ -1,0 +1,1 @@
+\hat{f}:\hat{X}\rightarrow\hat{S}

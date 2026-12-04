@@ -1,0 +1,1 @@
+\sqrt{\frac{\sum{D_{j}}^{2}}{w}}

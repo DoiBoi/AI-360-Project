@@ -1,0 +1,1 @@
+H+\frac{\partial S}{\partial t}=0

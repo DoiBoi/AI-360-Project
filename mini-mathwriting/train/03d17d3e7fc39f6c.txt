@@ -1,0 +1,1 @@
+J=\frac{8}{9}\epsilon_{o}\epsilon_{r}\mu\frac{V^{3}}{L^{3}}

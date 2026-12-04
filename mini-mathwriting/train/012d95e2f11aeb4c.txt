@@ -1,0 +1,1 @@
+K_{c}=\frac{\prod_{j=1}^{p}[Y_{j}]^{\eta_{j}}}{\prod_{i=1}^{r}[X_{i}]^{\nu_{i}}}

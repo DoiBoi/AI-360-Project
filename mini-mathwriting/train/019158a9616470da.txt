@@ -1,0 +1,1 @@
+(\begin{matrix}d\\ k\end{matrix})

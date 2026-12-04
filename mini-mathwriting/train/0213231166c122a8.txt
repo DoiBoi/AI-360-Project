@@ -1,0 +1,1 @@
+M=\frac{C}{T-\theta}H

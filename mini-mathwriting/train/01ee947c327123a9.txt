@@ -1,0 +1,1 @@
+w=(\langle\overline{M}\rangle,10^{k})

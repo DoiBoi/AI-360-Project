@@ -1,0 +1,1 @@
+X\sim Benini(\alpha,0,\sigma)

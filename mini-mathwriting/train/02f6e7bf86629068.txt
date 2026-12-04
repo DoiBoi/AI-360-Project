@@ -1,0 +1,1 @@
+\frac{\Gamma(3/2)^{2n}4^{n}}{\Gamma(\frac{n}{2}+1)^{2}}

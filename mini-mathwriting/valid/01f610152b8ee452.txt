@@ -1,0 +1,1 @@
+(xy)^{n}=x^{n}y^{n}[y,x]^{(\begin{matrix}n\\ 2\end{matrix})}

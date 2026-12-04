@@ -1,0 +1,1 @@
+\frac{d\vec{P}}{dt}=A(t)\vec{P}

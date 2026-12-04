@@ -1,0 +1,1 @@
+v^{*}=\frac{\lambda_{0}}{2}\overline{f}

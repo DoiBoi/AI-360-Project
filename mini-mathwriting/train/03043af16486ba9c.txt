@@ -1,0 +1,1 @@
+\frac{G}{G_{w}}=\frac{G_{c}}{G_{wr}}

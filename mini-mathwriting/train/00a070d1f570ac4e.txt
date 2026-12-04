@@ -1,0 +1,1 @@
+\{(n-2k)^{(\begin{matrix}n\\ k\end{matrix})};k=0,...,n\}

@@ -1,0 +1,1 @@
+\epsilon=\frac{v^{2}}{2}-\frac{\mu}{|r|}

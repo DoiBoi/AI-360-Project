@@ -1,0 +1,1 @@
+lim_{x\rightarrow0}\frac{O(x)}{O(x)}

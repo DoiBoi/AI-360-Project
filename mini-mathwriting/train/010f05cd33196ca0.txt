@@ -1,0 +1,1 @@
+[\begin{matrix}a&0\\ 0&b\end{matrix}]

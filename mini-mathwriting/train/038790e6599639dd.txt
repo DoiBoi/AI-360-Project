@@ -1,0 +1,1 @@
+\tilde{\phi}\circ\omega_{G}=\omega_{H}\circ\phi

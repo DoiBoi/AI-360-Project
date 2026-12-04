@@ -1,0 +1,1 @@
+\hat{H}^{\prime}=-\frac{e}{mc}\hat{A}\cdot\hat{p}

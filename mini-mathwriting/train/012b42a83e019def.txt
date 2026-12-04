@@ -1,0 +1,1 @@
+(\begin{matrix}n\\ 0.51n\end{matrix})

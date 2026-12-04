@@ -1,0 +1,1 @@
+R_{e}\propto\langle I\rangle_{e}^{-0.83\pm0.08}

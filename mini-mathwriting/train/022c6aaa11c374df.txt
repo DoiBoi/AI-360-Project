@@ -1,0 +1,1 @@
+MA=\frac{LF}{EF}

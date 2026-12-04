@@ -1,0 +1,1 @@
+\sigma=\frac{\partial U_{0}}{\partial\epsilon}

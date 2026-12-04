@@ -1,0 +1,1 @@
+\sqrt{S}=e^{\frac{1}{2}lnS}

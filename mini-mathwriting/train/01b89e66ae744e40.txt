@@ -1,0 +1,1 @@
+RPF=\frac{U_{PAH}}{P_{PAH}}V

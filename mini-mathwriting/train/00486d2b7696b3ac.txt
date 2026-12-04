@@ -1,0 +1,1 @@
+q(x,t)=\delta(\underline{x},t)-r(\underline{x},t)

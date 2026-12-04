@@ -1,0 +1,1 @@
+[g^{ij}]=\frac{1}{g}\frac{\partial g}{\partial g_{ij}}

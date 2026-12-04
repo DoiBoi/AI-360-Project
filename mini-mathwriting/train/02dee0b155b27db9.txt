@@ -1,0 +1,1 @@
+\frac{1+\frac{r}{c}cos\lambda_{f}}{\sqrt{1-\frac{r^{7}}{c^{7}}}}

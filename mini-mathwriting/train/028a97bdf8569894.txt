@@ -1,0 +1,1 @@
+\frac{E}{2}*ln(1/\epsilon)

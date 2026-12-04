@@ -1,0 +1,1 @@
+\int x^{k}d\mu(x)=m_{k}

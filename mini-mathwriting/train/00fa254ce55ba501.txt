@@ -1,0 +1,1 @@
+\frac{\partial C}{\partial\sigma}

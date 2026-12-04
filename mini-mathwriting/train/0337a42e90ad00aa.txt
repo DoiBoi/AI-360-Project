@@ -1,0 +1,1 @@
+p(z|x)=\prod p(z_{i}|x)

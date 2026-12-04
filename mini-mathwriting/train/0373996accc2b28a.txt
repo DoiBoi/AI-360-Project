@@ -1,0 +1,1 @@
+\frac{21}{\alpha(6-\alpha)}-3

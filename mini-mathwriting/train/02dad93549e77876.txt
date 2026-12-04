@@ -1,0 +1,1 @@
+P_{cr}=\alpha\frac{\lambda^{2}}{4\pi n_{0}n_{2}}

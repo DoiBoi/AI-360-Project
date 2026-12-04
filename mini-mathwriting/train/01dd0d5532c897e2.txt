@@ -1,0 +1,1 @@
+e=\frac{R^{\prime}(w)-w}{w}

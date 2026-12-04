@@ -1,0 +1,1 @@
+(\sqrt{10}\cdot3)\cdot\frac{375-26}{96}

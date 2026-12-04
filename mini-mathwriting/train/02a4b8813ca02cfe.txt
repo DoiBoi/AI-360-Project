@@ -1,0 +1,1 @@
+C_{\beta}(s)=[\begin{matrix}1&0\\ s&1\end{matrix}]

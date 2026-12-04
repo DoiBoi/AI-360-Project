@@ -1,0 +1,1 @@
+d\overline{v}=-\frac{e\cdot\overline{E}}{m}dt

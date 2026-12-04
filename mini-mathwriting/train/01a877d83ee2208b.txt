@@ -1,0 +1,1 @@
+\sqrt{\frac{\sum{R_{i}}^{5}}{n}}

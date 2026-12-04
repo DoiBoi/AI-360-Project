@@ -1,0 +1,1 @@
+e^{\frac{\delta}{2}F}=\prod_{oddl}e^{\frac{\delta}{2}F^{[l]}}

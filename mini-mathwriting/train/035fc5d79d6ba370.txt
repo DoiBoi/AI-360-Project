@@ -1,0 +1,1 @@
+\mu_{A}(x):=\lfloor\frac{x-x_{0}}{L}\rfloor

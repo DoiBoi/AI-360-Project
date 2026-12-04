@@ -1,0 +1,1 @@
+Q:=\bigcup_{\sigma\in\sigma(T_{0})}Q_{\sigma}

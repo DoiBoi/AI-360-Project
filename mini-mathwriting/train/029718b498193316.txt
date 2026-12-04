@@ -1,0 +1,1 @@
+\frac{Q_{hot}}{T_{hot}}=\frac{Q_{cold}}{T_{cold}}

@@ -1,0 +1,1 @@
+E(X_{i})=\overline{\mu_{i}}

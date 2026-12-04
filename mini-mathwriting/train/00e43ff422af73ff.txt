@@ -1,0 +1,1 @@
+\chi=\frac{m_{vapour}}{m_{total}}

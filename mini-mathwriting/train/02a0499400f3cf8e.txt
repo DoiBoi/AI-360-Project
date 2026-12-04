@@ -1,0 +1,1 @@
+v_{i}(k)=\frac{\delta_{D}(k,i)}{\xi_{b_{min}}^{d}(k,i)}

@@ -1,0 +1,1 @@
+G=\prod_{i\in I}H_{i}

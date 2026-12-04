@@ -1,0 +1,1 @@
+\hat{C}=\sum_{i=1}^{r}c_{i}\overline{Y}_{i}

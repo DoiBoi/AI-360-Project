@@ -1,0 +1,1 @@
+\sum_{k=1}^{\infty}(\begin{matrix}\alpha\\ k\end{matrix})kx^{k-1}

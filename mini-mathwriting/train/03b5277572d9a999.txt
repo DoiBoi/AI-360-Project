@@ -1,0 +1,1 @@
+e=\frac{b\cdot v}{\sqrt{8-\frac{v^{2}}{j^{2}}}}

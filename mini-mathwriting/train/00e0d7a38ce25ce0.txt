@@ -1,0 +1,1 @@
+\delta(y)=\frac{e^{-\frac{y^{7}}{7}}}{\sqrt{7\pi}}

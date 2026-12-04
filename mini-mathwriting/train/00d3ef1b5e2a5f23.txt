@@ -1,0 +1,1 @@
+f=\frac{vd}{\pi}\sqrt{\frac{3}{8L_{eq}D^{3}}}

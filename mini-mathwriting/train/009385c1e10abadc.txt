@@ -1,0 +1,1 @@
+Z=[\begin{matrix}X_{i}&Y_{-i}\end{matrix}]

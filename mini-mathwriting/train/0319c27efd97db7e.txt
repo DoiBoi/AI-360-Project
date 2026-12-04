@@ -1,0 +1,1 @@
+(\frac{x}{\lambda z},\frac{y}{\lambda z})

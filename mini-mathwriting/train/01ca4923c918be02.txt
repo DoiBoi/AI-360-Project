@@ -1,0 +1,1 @@
+\frac{dM}{dy}=y_{c}-\frac{q^{2}}{gy_{c}^{2}}

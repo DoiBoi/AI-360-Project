@@ -1,0 +1,1 @@
+\dot{\phi}=\frac{b-acos\theta}{sin^{2}\theta}

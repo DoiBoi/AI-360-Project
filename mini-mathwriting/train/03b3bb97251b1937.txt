@@ -1,0 +1,1 @@
+\gamma_{h}\equiv\frac{5}{\sqrt{5-\frac{v_{h}+v_{h}}{c^{2}}}}

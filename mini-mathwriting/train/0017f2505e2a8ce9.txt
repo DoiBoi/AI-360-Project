@@ -1,0 +1,1 @@
+max_{a\in R^{d},||a||=1}\langle a,Va\rangle

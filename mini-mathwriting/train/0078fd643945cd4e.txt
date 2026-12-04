@@ -1,0 +1,1 @@
+W_{\alpha}\equiv\overline{D}^{2}D_{\alpha}V

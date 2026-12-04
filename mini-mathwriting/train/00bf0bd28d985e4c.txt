@@ -1,0 +1,1 @@
+\frac{\partial u}{\partial n}|_{\Gamma_{2}}=g

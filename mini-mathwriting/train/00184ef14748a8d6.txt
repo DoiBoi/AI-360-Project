@@ -1,0 +1,1 @@
+-\frac{\pi}{T}<\omega<+\frac{\pi}{T}

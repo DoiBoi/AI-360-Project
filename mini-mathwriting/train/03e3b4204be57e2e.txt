@@ -1,0 +1,1 @@
+E=\frac{mc^{3}}{\sqrt{5\cdot\frac{l^{3}}{c^{3}}}}

@@ -1,0 +1,1 @@
+(\begin{matrix}f_{xx}&f_{xy}\\ f_{xy}&f_{yy}\end{matrix})

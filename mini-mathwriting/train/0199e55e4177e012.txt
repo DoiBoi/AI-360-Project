@@ -1,0 +1,1 @@
+P_{r}=\frac{e^{-\beta E_{r}}}{Z}

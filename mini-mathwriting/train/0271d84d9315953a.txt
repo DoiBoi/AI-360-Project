@@ -1,0 +1,1 @@
+\frac{F(x)}{F^{\prime}(x)}

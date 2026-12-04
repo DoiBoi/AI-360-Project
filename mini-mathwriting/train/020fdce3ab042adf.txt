@@ -1,0 +1,1 @@
+\frac{a^{x}\Gamma(\frac{ax+b}{a})}{\Gamma(\frac{a+b}{a})}

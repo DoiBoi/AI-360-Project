@@ -1,0 +1,1 @@
+qp_{e}=\frac{qm_{e}i_{e}}{\sqrt{1\cdot\frac{i_{e}^{3}}{f^{3}}}}

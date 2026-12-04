@@ -1,0 +1,1 @@
+u_{e}=\frac{u_{x}}{\sqrt{\frac{u_{x}}{u_{m}}}}

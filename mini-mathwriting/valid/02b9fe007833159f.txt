@@ -1,0 +1,1 @@
+v(t)=I\frac{dl(t)}{dt}

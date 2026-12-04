@@ -1,0 +1,1 @@
+z=\frac{h}{\sqrt[8]{\cdot\frac{u_{1}}{5}}}

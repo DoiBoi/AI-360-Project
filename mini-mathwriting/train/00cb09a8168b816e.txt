@@ -1,0 +1,1 @@
+\frac{d\psi}{dt}=\frac{T_{x}}{C\omega sin\epsilon}

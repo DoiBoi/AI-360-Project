@@ -1,0 +1,1 @@
+b^{i}\cdot b_{j}=\delta_{j}^{i}

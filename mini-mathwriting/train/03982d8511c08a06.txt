@@ -1,0 +1,1 @@
+z+n=\prod_{p_{i}\in P}p_{i}^{b_{i}}

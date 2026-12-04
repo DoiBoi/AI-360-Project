@@ -1,0 +1,1 @@
+X:=\prod_{i\in I}X_{i}

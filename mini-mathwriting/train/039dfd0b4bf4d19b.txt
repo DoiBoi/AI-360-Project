@@ -1,0 +1,1 @@
+L=lim_{n\rightarrow\infty}b_{n}

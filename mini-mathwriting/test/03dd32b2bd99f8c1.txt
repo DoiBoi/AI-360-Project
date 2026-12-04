@@ -1,0 +1,1 @@
+Q_{\alpha}=M_{,\alpha}

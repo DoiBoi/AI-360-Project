@@ -1,0 +1,1 @@
+\frac{Du}{Dt}=\frac{1}{\rho}\nabla\cdot\sigma+g

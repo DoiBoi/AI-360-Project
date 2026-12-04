@@ -1,0 +1,1 @@
+(\begin{matrix}j\\ m+1\end{matrix})

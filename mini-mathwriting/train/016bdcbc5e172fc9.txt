@@ -1,0 +1,1 @@
+\xi=\sqrt{\frac{\hbar^{2}}{2m|\alpha|}}

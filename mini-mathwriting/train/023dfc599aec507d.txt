@@ -1,0 +1,1 @@
+\frac{\partial L}{\partial f_{x_{i}}}

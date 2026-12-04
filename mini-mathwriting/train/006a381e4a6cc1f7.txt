@@ -1,0 +1,1 @@
+{\omega^{1}}_{3}=-\frac{sin\theta d\phi}{g}

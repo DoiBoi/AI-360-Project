@@ -1,0 +1,1 @@
+\sum_{n=-\infty}^{\infty}a_{n}\cdot x^{n}

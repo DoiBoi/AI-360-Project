@@ -1,0 +1,1 @@
+\frac{X_{1}+\cdot\cdot\cdot+X_{k}}{\sqrt{r_{1}^{2}+\cdot\cdot\cdot+r_{k}^{2}}}

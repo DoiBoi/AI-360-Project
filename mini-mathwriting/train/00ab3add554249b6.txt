@@ -1,0 +1,1 @@
+\frac{PV\beta}{N}=-\frac{\Omega}{N}

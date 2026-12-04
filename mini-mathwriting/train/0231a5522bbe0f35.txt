@@ -1,0 +1,1 @@
+p_{r}^{sat}=\frac{p^{sat}}{p_{c}}

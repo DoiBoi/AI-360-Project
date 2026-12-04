@@ -1,0 +1,1 @@
+\frac{\partial X_{i}}{\partial P_{Y}}>0

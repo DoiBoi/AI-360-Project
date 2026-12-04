@@ -1,0 +1,1 @@
+\tilde{e}_{i}B\subset B\cup\{0\}

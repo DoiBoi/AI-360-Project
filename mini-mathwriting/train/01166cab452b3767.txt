@@ -1,0 +1,1 @@
+q_{e}=\frac{q_{b}}{\sqrt{\frac{q_{b}}{q_{m}}}}

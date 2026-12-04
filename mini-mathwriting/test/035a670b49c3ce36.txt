@@ -1,0 +1,1 @@
+Li(x)=\int_{0}^{x}\frac{dt}{log(t)}

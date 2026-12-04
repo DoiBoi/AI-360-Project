@@ -1,0 +1,1 @@
+f(z)=\frac{1}{sin(\frac{1}{z})}

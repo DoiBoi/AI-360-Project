@@ -1,0 +1,1 @@
+lim_{n\longrightarrow\infty}\alpha(G_{n},\epsilon)=0

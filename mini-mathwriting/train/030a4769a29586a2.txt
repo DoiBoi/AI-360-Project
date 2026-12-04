@@ -1,0 +1,1 @@
+\frac{v}{c}=\sqrt{1-(\frac{\tau}{t})^{2}}

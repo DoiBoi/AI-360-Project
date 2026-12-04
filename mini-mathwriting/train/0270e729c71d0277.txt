@@ -1,0 +1,1 @@
+P=-kA\frac{\Delta T}{\Delta x}

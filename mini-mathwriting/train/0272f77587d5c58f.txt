@@ -1,0 +1,1 @@
+\sum_{n=0}^{\infty}a_{n}\cdot2^{n}

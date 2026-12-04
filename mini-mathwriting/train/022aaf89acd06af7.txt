@@ -1,0 +1,1 @@
+\frac{\sqrt{1-\frac{v^{5}}{c^{5}}}}{1\cdot\frac{v}{c}cos\phi_{s}}

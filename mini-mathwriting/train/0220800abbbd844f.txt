@@ -1,0 +1,1 @@
+\alpha_{i}(x,\xi)=\frac{\partial L}{\partial\xi^{i}}(x,\xi)

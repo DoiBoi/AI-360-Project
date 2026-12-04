@@ -1,0 +1,1 @@
+\phi_{q}=\frac{V_{sen}}{E_{sen}}

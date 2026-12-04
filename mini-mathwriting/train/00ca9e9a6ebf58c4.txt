@@ -1,0 +1,1 @@
+r=\frac{ed}{1+esin\theta}

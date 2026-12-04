@@ -1,0 +1,1 @@
+\tilde{K}^{n+2}(X)=\tilde{K}^{n}(X)

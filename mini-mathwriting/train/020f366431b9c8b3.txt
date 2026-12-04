@@ -1,0 +1,1 @@
+\frac{\partial q}{\partial t}=\frac{\partial H}{\partial p}

@@ -1,0 +1,1 @@
+L(\phi,\partial_{\mu}\phi,x^{\mu})

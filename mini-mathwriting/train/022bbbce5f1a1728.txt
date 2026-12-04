@@ -1,0 +1,1 @@
+-\frac{\nabla p}{\rho}=\frac{\kappa}{c}F_{rad}

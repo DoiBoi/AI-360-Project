@@ -1,0 +1,1 @@
+\sigma\cdot\sigma_{f}=\frac{N}{2\pi}

@@ -1,0 +1,1 @@
+\frac{log_{e}(x)-log_{e}(a)}{log_{e}(b)-log_{e}(a)}

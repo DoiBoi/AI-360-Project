@@ -1,0 +1,1 @@
+Q(\alpha)=Q(\alpha^{2})

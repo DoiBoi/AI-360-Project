@@ -1,0 +1,1 @@
+m\ge(\begin{matrix}k\\ 2\end{matrix})

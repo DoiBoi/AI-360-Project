@@ -1,0 +1,1 @@
+tan^{2}\alpha_{1}=-\frac{tan\beta_{1}}{tan\beta_{2}}

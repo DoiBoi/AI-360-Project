@@ -1,0 +1,1 @@
+F=Mg=\dot{m}\Delta v

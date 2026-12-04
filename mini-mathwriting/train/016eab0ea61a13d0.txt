@@ -1,0 +1,1 @@
+N_{i}=(\begin{matrix}8\\ i\end{matrix})i^{12}

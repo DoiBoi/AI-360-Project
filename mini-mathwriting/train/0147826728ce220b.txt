@@ -1,0 +1,1 @@
+\vec{c}=\frac{d^{5}\vec{r}}{dt^{5}}

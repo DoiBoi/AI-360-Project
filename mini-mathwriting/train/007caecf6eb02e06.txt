@@ -1,0 +1,1 @@
+\tilde{\Phi}=\sqrt{3}ln\Phi

@@ -1,0 +1,1 @@
+[\begin{matrix}I&C\end{matrix}]X=b

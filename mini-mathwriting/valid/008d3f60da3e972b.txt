@@ -1,0 +1,1 @@
+(\begin{matrix}n+1\\ 3\end{matrix})+1

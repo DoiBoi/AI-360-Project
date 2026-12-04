@@ -1,0 +1,1 @@
+\eta_{mean}=\frac{\sum_{i}p_{i}t_{i}\eta_{i}}{\sum_{i}p_{i}t_{i}}

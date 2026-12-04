@@ -1,0 +1,1 @@
+(\begin{matrix}131\end{matrix})(\begin{matrix}122\end{matrix})(\begin{matrix}21\end{matrix})

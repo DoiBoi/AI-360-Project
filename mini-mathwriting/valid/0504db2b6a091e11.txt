@@ -1,0 +1,1 @@
+V_{in}\approx\frac{I}{j\omega C}=V_{C}

@@ -1,0 +1,1 @@
+E_{ij}=\psi_{i}\frac{\partial}{\partial\psi_{j}}

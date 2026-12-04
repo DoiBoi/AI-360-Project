@@ -1,0 +1,1 @@
+K\in L^{2}(X\times X)

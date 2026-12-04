@@ -1,0 +1,1 @@
+y_{j}=\frac{\sum_{i\in s_{j}}A_{i}B_{i}}{\sum_{i\in s_{j}}B_{i}}

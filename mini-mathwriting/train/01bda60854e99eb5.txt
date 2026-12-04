@@ -1,0 +1,1 @@
+f=\lambda x.\frac{4}{xx}

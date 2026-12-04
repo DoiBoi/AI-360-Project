@@ -1,0 +1,1 @@
+v=\frac{1}{\sqrt{LC}}

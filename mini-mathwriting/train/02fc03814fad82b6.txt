@@ -1,0 +1,1 @@
+P=-(\frac{\partial F}{\partial V})_{T}

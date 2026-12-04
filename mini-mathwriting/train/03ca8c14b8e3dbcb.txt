@@ -1,0 +1,1 @@
+\frac{\sqrt{15}}{2}sin(\theta)sin(2\phi)

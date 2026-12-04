@@ -1,0 +1,1 @@
+13\cdot(\begin{matrix}12\\ 2\end{matrix})\cdot4^{2}

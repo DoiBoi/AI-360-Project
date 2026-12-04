@@ -1,0 +1,1 @@
+(x+y)^{n}=\sum_{k=0}^{n}(\begin{matrix}n\\ k\end{matrix})x^{n-k}y^{k}

@@ -1,0 +1,1 @@
+v=\sqrt{\frac{ke^{2}}{mr}}

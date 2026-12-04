@@ -1,0 +1,1 @@
+\frac{\partial^{2}x}{\partial r^{2}}=0

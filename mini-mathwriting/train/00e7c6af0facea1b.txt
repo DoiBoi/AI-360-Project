@@ -1,0 +1,1 @@
+a_{max}=\frac{\hbar k\gamma}{2M}

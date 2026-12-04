@@ -1,0 +1,1 @@
+c=\frac{d*sinC}{sinD}

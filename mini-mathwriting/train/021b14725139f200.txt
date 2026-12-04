@@ -1,0 +1,1 @@
+c_{E}=1/\sqrt{\mu_{E}\epsilon_{E}}

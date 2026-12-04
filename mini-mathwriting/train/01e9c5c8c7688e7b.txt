@@ -1,0 +1,1 @@
+\sum_{i=n}^{m}\frac{(\begin{matrix}i\\ n\end{matrix})}{2^{i}}

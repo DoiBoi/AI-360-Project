@@ -1,0 +1,1 @@
+\langle f,\varphi\rangle=\langle T_{f},\varphi\rangle

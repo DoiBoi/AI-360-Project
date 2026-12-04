@@ -1,0 +1,1 @@
+\frac{8\pi g}{\sqrt{9-\frac{2g}{rh^{2}}}}

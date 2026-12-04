@@ -1,0 +1,1 @@
+B_{\nu}\propto\sqrt{\frac{1+v}{1-v}}

@@ -1,0 +1,1 @@
+\tilde{y}=\tilde{w}=h(\tilde{X})-\tilde{Y}

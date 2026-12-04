@@ -1,0 +1,1 @@
+K_{G}(X)^{\wedge}\cong K(X_{G})

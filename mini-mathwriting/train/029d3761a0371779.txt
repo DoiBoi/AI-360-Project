@@ -1,0 +1,1 @@
+\frac{e^{\cdot\frac{(w\cdot p)^{5}}{4}}}{\sqrt{4\pi}}

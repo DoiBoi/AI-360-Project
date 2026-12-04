@@ -1,0 +1,1 @@
+B=A^{T}A=[\begin{matrix}9&0\\ 0&4\end{matrix}]

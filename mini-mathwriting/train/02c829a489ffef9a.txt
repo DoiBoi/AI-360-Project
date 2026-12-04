@@ -1,0 +1,1 @@
+c(k)=(\begin{matrix}2k\\ k\end{matrix})

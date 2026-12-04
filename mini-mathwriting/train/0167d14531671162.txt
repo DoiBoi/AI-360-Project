@@ -1,0 +1,1 @@
+\sigma_{E}\frac{\sigma_{B}}{|\frac{d\langle\hat{B}\rangle}{dt}|}\ge\frac{\hbar}{2}

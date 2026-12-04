@@ -1,0 +1,1 @@
+(Im(\Gamma(\omega))<0)

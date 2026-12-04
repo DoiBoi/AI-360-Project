@@ -1,0 +1,1 @@
+\tilde{u}=[u,u^{\prime},u^{\prime\prime},...]^{T}

@@ -1,0 +1,1 @@
+\frac{\partial\theta_{e}}{\partial z}>0

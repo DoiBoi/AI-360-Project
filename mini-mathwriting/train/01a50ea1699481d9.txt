@@ -1,0 +1,1 @@
+\Omega(x)=\frac{e^{-\frac{x^{1}}{1}}}{\sqrt{1\Lambda}}

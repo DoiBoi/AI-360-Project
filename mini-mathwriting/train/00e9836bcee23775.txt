@@ -1,0 +1,1 @@
+\tilde{d}=\frac{top}{\sqrt{\frac{t_{0}t_{2}}{t_{0}\cdot t_{2}}}}

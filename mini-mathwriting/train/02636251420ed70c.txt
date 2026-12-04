@@ -1,0 +1,1 @@
+y=Ae^{-\int f(t)dt}

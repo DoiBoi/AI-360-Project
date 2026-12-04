@@ -1,0 +1,1 @@
+k(\tau)=\frac{\vartheta_{10}(0,\tau)^{2}}{\vartheta_{00}(0,\tau)^{2}}

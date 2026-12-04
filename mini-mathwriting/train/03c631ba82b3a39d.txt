@@ -1,0 +1,1 @@
+\mu=lim_{n\rightarrow\infty}c_{n}^{\frac{1}{n}}

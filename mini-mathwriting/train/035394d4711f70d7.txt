@@ -1,0 +1,1 @@
+Z_{i}=\frac{\hat{p}_{i}\cdot\overline{p}}{\sqrt{\frac{\overline{p}(5\cdot\overline{p})}{r_{i}}}}

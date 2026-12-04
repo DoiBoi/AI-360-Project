@@ -1,0 +1,1 @@
+B_{n+1}=\sum_{k=0}^{n}(\begin{matrix}n\\ k\end{matrix})B_{k}

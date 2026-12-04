@@ -1,0 +1,1 @@
+\frac{db}{dt}=\frac{1}{3}

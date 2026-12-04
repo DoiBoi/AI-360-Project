@@ -1,0 +1,1 @@
+\sigma_{0}=\frac{n_{e}e^{2}}{m_{e}\nu_{c}}

@@ -1,0 +1,1 @@
+\{|0\rangle,|1\rangle\}

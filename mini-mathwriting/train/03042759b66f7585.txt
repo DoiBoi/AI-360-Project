@@ -1,0 +1,1 @@
+Z(r,t)=\pm\frac{\rho c}{A}

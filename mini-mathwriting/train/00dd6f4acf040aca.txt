@@ -1,0 +1,1 @@
+(\begin{matrix}v&0\cdot\cdot\cdot0\end{matrix})

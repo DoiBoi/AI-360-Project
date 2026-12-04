@@ -1,0 +1,1 @@
+t=\frac{\overline{S}_{1}-\overline{S}_{7}}{\sqrt{\frac{e_{1}^{7}}{M_{1}}+\frac{e_{7}^{7}}{M_{7}}}}

@@ -1,0 +1,1 @@
+\frac{sin\varphi}{\sqrt{1+sin^{2}\varphi}}

@@ -1,0 +1,1 @@
+\phi(h)=\frac{e^{\cdot\frac{h^{2}}{2}}}{\sqrt{2\Pi}}

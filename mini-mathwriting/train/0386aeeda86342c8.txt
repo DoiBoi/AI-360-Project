@@ -1,0 +1,1 @@
+\frac{\Delta Q}{\Delta t}=-2.4*1\frac{20}{3}

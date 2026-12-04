@@ -1,0 +1,1 @@
+\frac{dN}{dt}\frac{1}{N}=r

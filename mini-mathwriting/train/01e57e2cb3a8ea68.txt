@@ -1,0 +1,1 @@
+\omega_{c}=\frac{6}{\sqrt{G_{\frac{6}{2}}T_{\frac{6}{2}}}}

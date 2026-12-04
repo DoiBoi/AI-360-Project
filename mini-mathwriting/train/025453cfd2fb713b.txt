@@ -1,0 +1,1 @@
+x\mapsto\prod_{i=1}^{n}u_{x}(i)

@@ -1,0 +1,1 @@
+f_{0}=\frac{1}{2\pi R_{0}}\sqrt{\frac{3\gamma p_{0}}{\rho}}

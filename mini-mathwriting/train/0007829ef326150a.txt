@@ -1,0 +1,1 @@
+R(\lambda)=\frac{1}{I-\lambda K}

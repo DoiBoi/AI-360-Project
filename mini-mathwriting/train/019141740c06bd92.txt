@@ -1,0 +1,1 @@
+\frac{1}{4g^{2}}\int Tr[*F\wedge F]

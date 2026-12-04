@@ -1,0 +1,1 @@
+\frac{d}{dt}p_{r}=Q_{r}+mr\dot{\theta}^{2}

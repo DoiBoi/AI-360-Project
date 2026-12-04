@@ -1,0 +1,1 @@
+\frac{\partial f(x,y)}{\partial x}=0

@@ -1,0 +1,1 @@
+\frac{dy}{ds}=sin\varphi=\frac{\lambda_{0}gp}{T}

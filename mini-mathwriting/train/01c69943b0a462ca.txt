@@ -1,0 +1,1 @@
+(\lambda A)_{ij}=\lambda(A)_{ij}

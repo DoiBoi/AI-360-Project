@@ -1,0 +1,1 @@
+w:=w-\eta\nabla Q_{i}(w)

@@ -1,0 +1,1 @@
+F_{ad}=\frac{3}{2}\pi RW_{STM}

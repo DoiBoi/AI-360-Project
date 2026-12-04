@@ -1,0 +1,1 @@
+\frac{f_{h}}{f_{y}}=\frac{1}{\sqrt{1-\frac{s^{5}}{g^{5}}}}

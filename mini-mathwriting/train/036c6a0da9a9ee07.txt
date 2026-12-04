@@ -1,0 +1,1 @@
+|a\frac{\Delta t}{\Delta x}|\le1

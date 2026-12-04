@@ -1,0 +1,1 @@
+R_{U}\in R_{U}\iff R_{U}\notin R_{U}

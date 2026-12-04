@@ -1,0 +1,1 @@
+G=G(\theta,\phi)=sin\theta

@@ -1,0 +1,1 @@
+=\frac{G_{a}\lambda^{2}}{4\pi Z_{\circ}}E_{b}^{2}

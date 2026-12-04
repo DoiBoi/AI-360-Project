@@ -1,0 +1,1 @@
+\overline{(\frac{\alpha}{\pi})_{3}}=(\frac{\overline{\alpha}}{\overline{\pi}})_{3}

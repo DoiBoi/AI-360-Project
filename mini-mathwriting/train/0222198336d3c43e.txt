@@ -1,0 +1,1 @@
+Q=\frac{2WH^{3}}{3\mu}\frac{\partial P}{\partial x}

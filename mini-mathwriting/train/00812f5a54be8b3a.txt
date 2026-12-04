@@ -1,0 +1,1 @@
+A\frac{\partial v}{\partial t}+B\frac{\partial v}{\partial x}=0

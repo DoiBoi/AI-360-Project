@@ -1,0 +1,1 @@
+\frac{log(4)}{log(2+2cos(85^{\circ}))}

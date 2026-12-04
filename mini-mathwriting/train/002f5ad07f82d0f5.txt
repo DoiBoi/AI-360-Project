@@ -1,0 +1,1 @@
+(\begin{matrix}k-1\\ D-1\end{matrix})

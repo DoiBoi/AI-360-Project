@@ -1,0 +1,1 @@
+R=\frac{\rho}{t}\frac{L}{W}=R_{s}\frac{L}{W}

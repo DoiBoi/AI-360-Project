@@ -1,0 +1,1 @@
+\frac{dr}{dt}=\frac{8\pi G\rho}{c}r^{2}

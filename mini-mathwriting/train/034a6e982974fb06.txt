@@ -1,0 +1,1 @@
+q=\sum_{i=1}^{N}S_{i}^{\alpha}S_{i}^{\beta}\ne0

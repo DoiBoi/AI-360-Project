@@ -1,0 +1,1 @@
+\frac{df}{d\tau}=\frac{1}{2\pi i}f^{\prime}(\tau)

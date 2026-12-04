@@ -1,0 +1,1 @@
+S_{y}=\frac{h}{2}\sigma_{y}

@@ -1,0 +1,1 @@
+\frac{\partial H(x)}{\partial x}B(x)

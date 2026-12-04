@@ -1,0 +1,1 @@
+\frac{dI}{ds}=j-\alpha I

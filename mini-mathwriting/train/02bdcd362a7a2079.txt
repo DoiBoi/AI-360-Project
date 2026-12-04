@@ -1,0 +1,1 @@
+\sum_{i=0}^{4}(\begin{matrix}8\\ 2i\end{matrix})(\begin{matrix}28\\ 16-i\end{matrix})

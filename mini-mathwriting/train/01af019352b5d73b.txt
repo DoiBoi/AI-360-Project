@@ -1,0 +1,1 @@
+\frac{\partial e(p,u)}{\partial p_{j}}=h_{j}(p,u)

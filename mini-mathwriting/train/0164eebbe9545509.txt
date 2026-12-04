@@ -1,0 +1,1 @@
+J=\sqrt{\frac{kT}{2hcB}}-1/2

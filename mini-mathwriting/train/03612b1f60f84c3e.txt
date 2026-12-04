@@ -1,0 +1,1 @@
+\langle\hat{x}\rangle(t)=Tr\{\hat{x}\rho(t)\}

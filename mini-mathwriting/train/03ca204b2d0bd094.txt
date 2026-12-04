@@ -1,0 +1,1 @@
+\gamma_{\alpha}=\gamma_{1+\alpha}U^{1/\alpha}

@@ -1,0 +1,1 @@
+\frac{\partial T}{\partial q_{k}}

@@ -1,0 +1,1 @@
+p=\frac{2}{\lambda}\frac{\partial W}{\partial I_{1}}

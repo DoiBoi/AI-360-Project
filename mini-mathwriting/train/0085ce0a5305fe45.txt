@@ -1,0 +1,1 @@
+\gamma=\frac{3}{\sqrt{3-\frac{e^{2}}{g^{2}}}}

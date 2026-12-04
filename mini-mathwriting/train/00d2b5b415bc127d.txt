@@ -1,0 +1,1 @@
+e^{-\frac{1}{2}\nu^{T}\sigma\sigma^{T}\nu}

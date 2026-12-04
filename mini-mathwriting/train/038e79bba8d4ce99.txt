@@ -1,0 +1,1 @@
+|\frac{\partial S}{\partial y}|\ll1

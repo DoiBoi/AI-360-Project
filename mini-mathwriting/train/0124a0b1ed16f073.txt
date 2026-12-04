@@ -1,0 +1,1 @@
+\frac{\partial\rho}{\partial t}=D\cdot\frac{\partial^{2}\rho}{\partial x^{2}}

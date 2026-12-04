@@ -1,0 +1,1 @@
+\overline{F}=-\frac{GM}{R^{2}}\hat{r}

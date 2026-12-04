@@ -1,0 +1,1 @@
+s_{uy}=\frac{\overline{uy}}{\sqrt{\overline{u^{2}}\overline{y^{2}}}}

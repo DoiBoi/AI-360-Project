@@ -1,0 +1,1 @@
+\xi_{0}=\frac{tan\alpha}{\sqrt{H_{0}/L_{0}}}

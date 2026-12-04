@@ -1,0 +1,1 @@
+[\begin{matrix}S/I&S/I\\ 0&S\end{matrix}]

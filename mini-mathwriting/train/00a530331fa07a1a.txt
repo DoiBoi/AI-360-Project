@@ -1,0 +1,1 @@
+h(\underline{n})=h^{*}(-\underline{n})

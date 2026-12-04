@@ -1,0 +1,1 @@
+\frac{d\nabla q}{dt}=-\nabla q\cdot\nabla\vec{v}

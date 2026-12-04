@@ -1,0 +1,1 @@
+\frac{c}{sin\gamma}=\frac{b}{sin(\alpha+\gamma)}

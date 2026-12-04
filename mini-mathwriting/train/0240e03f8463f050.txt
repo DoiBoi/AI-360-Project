@@ -1,0 +1,1 @@
+F^{\prime}(x)=\int_{0}^{x}f(t)dt
