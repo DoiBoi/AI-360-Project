@@ -44,8 +44,8 @@ def render_strokes_to_png(strokes, png_path: Path, dpi: int = 150):
 
 
 def main():
-    input_root = Path("./mini-mathwriting-ink")
-    output_root = Path("./mini-mathwriting")
+    input_root = Path("./mini_mathwriting_ink")
+    output_root = Path("./mini_mathwriting")
 
     if not input_root.exists():
         raise FileNotFoundError(f"Directory not found: {input_root.resolve()}")
