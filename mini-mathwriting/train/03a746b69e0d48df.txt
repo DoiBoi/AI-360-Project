@@ -1,1 +1,0 @@
-\sigma_{k}=\sqrt{\lambda}

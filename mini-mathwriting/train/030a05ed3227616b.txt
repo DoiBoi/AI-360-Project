@@ -1,1 +1,0 @@
-\frac{dF}{dx}=\frac{e}{\epsilon\epsilon_{0}}(n-n_{a})

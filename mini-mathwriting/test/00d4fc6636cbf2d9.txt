@@ -1,1 +1,0 @@
-\tilde{g}_{n}=[\begin{matrix}g_{n}\\ \gamma_{n}\end{matrix}]

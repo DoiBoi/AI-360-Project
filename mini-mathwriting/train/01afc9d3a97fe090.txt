@@ -1,1 +1,0 @@
-\equiv M=\frac{V}{a}

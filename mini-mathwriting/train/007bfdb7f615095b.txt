@@ -1,1 +1,0 @@
-R^{*}=\frac{4}{\rho f^{2}}|\frac{\partial p}{\partial n}|

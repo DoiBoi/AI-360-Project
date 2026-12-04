@@ -1,1 +1,0 @@
-\frac{1}{12}(\begin{matrix}4&8&4\\ 5&7&-4\\ 1&-1&4\end{matrix})

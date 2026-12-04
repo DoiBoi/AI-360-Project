@@ -1,1 +1,0 @@
-q=\frac{1}{\sqrt{1\cdot\frac{v^{5}}{c^{5}}}}\xi

@@ -1,1 +1,0 @@
-\int_{0}^{T}\lambda(t)dt=1

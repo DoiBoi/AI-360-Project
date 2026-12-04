@@ -1,1 +1,0 @@
-\frac{\mathbb{Z}_{p^{n}}}{p\mathbb{Z}_{p^{n}}}

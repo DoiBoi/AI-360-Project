@@ -1,1 +1,0 @@
-ACDA_{si}=\frac{Vd_{hsd}}{V_{i}}

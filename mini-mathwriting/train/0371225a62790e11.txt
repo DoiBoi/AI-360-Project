@@ -1,1 +1,0 @@
-t\{\begin{matrix}3\\ 3\end{matrix}\}

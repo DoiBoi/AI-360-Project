@@ -1,1 +1,0 @@
-(\begin{matrix}50\\ 3\end{matrix})=19,600

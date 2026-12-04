@@ -1,1 +1,0 @@
-lim_{\lambda\in\Lambda}||ae_{\lambda}-a||\rightarrow0

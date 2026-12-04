@@ -1,1 +1,0 @@
-dBZ\propto10log_{10}\frac{Z}{Z_{0}}

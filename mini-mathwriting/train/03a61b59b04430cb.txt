@@ -1,1 +1,0 @@
-\frac{1}{q_{f}}=\frac{C+D/q_{i}}{A+B/q_{i}}

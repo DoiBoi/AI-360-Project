@@ -1,1 +1,0 @@
-D^{p}=\dot{\lambda}\frac{\partial f}{\partial M}

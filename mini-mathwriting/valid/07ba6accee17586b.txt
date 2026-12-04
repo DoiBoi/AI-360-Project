@@ -1,1 +1,0 @@
-M=(\tilde{B}\times F)/\pi_{1}B

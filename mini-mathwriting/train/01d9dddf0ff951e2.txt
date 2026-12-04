@@ -1,1 +1,0 @@
-\tau=\frac{\rho c_{p}V}{hA_{s}}

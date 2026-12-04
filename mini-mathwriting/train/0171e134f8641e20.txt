@@ -1,1 +1,0 @@
-\int_{1}^{\infty}\frac{dx}{x}

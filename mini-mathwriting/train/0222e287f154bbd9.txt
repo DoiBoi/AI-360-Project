@@ -1,1 +1,0 @@
-(\begin{matrix}14\\ 5\end{matrix})=2002

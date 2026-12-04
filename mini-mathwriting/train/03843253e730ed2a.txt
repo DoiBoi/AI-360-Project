@@ -1,1 +1,0 @@
-\int V(t)I(t)dt

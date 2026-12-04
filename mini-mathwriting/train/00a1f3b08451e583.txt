@@ -1,1 +1,0 @@
-[\begin{matrix}3&7&2\end{matrix}]

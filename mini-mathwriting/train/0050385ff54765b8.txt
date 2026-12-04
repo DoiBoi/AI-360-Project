@@ -1,1 +1,0 @@
-\frac{1}{4n}p^{2}\cdot cot(\pi/n)

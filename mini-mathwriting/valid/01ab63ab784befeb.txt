@@ -1,1 +1,0 @@
-C[x,y]/(x,y)\cong C

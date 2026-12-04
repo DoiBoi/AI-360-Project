@@ -1,1 +1,0 @@
-(\begin{matrix}n-1\\ t-1\end{matrix})=r(\begin{matrix}k-1\\ t-1\end{matrix})

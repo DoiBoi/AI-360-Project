@@ -1,1 +1,0 @@
-H=kA\frac{T_{H}-T_{L}}{L}

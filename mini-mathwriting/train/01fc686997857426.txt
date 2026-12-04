@@ -1,1 +1,0 @@
-e_{1}(t)=\frac{\gamma^{\prime}(t)}{||\gamma^{\prime}(t)||}

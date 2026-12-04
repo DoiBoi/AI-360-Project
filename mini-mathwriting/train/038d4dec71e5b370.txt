@@ -1,1 +1,0 @@
-\xi-\frac{\alpha}{\kappa}(e^{\kappa^{2}/2}-1)

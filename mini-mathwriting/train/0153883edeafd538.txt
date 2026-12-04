@@ -1,1 +1,0 @@
-\omega_{Q}\sim\frac{e^{2}Qq}{\hbar}=C_{q}

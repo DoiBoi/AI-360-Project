@@ -1,1 +1,0 @@
-c_{xy}=\frac{s_{xy}}{m_{x}m_{y}}

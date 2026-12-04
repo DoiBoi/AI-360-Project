@@ -1,1 +1,0 @@
-v_{2}=(\begin{matrix}a\\ 1\end{matrix})

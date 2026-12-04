@@ -1,1 +1,0 @@
-\omega=\frac{\rho gQS}{b}

@@ -1,1 +1,0 @@
-\phi(p)=\frac{e^{-\frac{p^{5}}{5}}}{\sqrt{5\epsilon}}

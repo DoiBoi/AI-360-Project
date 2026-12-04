@@ -1,1 +1,0 @@
-f(k;\lambda)=\frac{\lambda^{k}e^{-\lambda}}{k!}

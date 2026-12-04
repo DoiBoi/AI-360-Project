@@ -1,1 +1,0 @@
-P(g)=\frac{e^{-\frac{S(g)}{w_{B}A}}}{O}

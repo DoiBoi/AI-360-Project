@@ -1,1 +1,0 @@
-\tilde{\nu}=\tilde{\nu}_{vib}\pm BJ(J+1)

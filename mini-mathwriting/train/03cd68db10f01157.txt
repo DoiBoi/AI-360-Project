@@ -1,1 +1,0 @@
-\sum_{t=1}^{\infty}\delta^{t}35=\frac{\delta}{1-\delta}35

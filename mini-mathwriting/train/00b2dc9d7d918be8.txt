@@ -1,1 +1,0 @@
-n/exp(\Omega(\sqrt{logn}))

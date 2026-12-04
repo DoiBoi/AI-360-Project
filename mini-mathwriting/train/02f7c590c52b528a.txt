@@ -1,1 +1,0 @@
-\Phi=tan(\pi\alpha/2)

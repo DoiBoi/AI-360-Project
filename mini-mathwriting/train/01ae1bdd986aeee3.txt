@@ -1,1 +1,0 @@
-p=\frac{iv}{\sqrt{6-\frac{v^{7}}{f^{7}}}}

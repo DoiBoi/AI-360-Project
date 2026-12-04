@@ -1,1 +1,0 @@
-\frac{1}{\sqrt{12}}LSB\approx0.289LSB

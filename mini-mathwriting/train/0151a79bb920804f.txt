@@ -1,1 +1,0 @@
-P_{i}^{a}P_{j}^{b}...P_{k}^{c}\rightarrow Q^{d}

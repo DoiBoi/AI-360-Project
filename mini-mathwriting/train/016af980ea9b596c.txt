@@ -1,1 +1,0 @@
-\frac{e^{imt}}{(1+\frac{it\kappa}{\lambda})(1-\frac{it}{\kappa\lambda})}

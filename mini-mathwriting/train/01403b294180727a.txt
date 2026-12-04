@@ -1,1 +1,0 @@
-\mu_{c}=kTln\frac{[Red]}{[Ox]}

@@ -1,1 +1,0 @@
-\epsilon_{Qmin}=\frac{1}{\sqrt{L_{n}(\xi)}}

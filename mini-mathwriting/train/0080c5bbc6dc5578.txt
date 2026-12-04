@@ -1,1 +1,0 @@
-\vec{r}=[\begin{matrix}1\\ 1\end{matrix}]

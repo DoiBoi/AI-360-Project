@@ -1,1 +1,0 @@
-\frac{1}{a}\sqrt{\frac{\pi}{2}}sech(\frac{\pi}{2a}\omega)

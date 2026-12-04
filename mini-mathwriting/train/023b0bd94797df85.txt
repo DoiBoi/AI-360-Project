@@ -1,1 +1,0 @@
-(\nabla\times f)_{i}=\epsilon_{ijk}\frac{\partial f_{k}}{\partial x_{j}}

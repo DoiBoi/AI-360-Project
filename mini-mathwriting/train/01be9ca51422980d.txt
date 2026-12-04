@@ -1,1 +1,0 @@
-v=\frac{q}{\sqrt{1-\frac{p-H}{2H_{m}}}}

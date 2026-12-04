@@ -1,1 +1,0 @@
-g(r)=\frac{n(r)}{\rho4\pi r^{2}\Delta r}

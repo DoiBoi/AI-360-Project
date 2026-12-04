@@ -1,1 +1,0 @@
-\pm EI\frac{d^{2}w}{dx^{2}}=M

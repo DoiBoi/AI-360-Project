@@ -1,1 +1,0 @@
-\langle\frac{1}{r}\rangle=\frac{1}{a_{0}n^{2}}

@@ -1,1 +1,0 @@
--T\frac{\partial^{2}f}{\partial T^{2}}

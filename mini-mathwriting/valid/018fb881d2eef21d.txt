@@ -1,1 +1,0 @@
-F_{r}=\frac{v}{\sqrt{g\frac{A}{B}}}

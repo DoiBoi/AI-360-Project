@@ -1,1 +1,0 @@
-K_{d}=\frac{[L][R]}{[L\cdot R]}

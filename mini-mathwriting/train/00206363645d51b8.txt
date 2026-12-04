@@ -1,1 +1,0 @@
-(t,y)\in[0,T]\times R^{m}

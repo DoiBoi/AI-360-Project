@@ -1,1 +1,0 @@
-\sqrt[y]{x}=log_{y}x

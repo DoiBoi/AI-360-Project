@@ -1,1 +1,0 @@
-\tilde{T}_{i}:G/G^{\prime}\rightarrow H_{i}/H_{i}^{\prime}

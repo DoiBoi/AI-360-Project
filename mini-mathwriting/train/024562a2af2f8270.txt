@@ -1,1 +1,0 @@
-V=\frac{-AN\mu_{0}}{l}\frac{dI}{dt}

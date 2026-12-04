@@ -1,1 +1,0 @@
-u_{i}=\frac{x_{i}-Q}{9\cdot MAD}

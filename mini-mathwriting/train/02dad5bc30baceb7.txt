@@ -1,1 +1,0 @@
-\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\frac{e^{it(u+1)}}{e^{it}+iA}dt

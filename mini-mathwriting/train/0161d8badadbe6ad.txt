@@ -1,1 +1,0 @@
-\frac{f_{p}}{f_{y}}=\frac{9}{\sqrt{9\cdot\frac{v^{0}}{c^{0}}}}

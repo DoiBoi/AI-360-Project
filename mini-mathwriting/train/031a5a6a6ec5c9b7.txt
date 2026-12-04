@@ -1,1 +1,0 @@
-g(x)=\frac{1}{-\lambda}g(g(\lambda x))

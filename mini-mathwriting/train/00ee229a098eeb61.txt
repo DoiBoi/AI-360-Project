@@ -1,1 +1,0 @@
-\frac{m_{1}}{\sigma_{1}}=\frac{m_{2}}{\sigma_{2}}

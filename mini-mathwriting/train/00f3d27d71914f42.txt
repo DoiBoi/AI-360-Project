@@ -1,1 +1,0 @@
-\tilde{S_{n}^{m}}=-\frac{S_{n}^{m}}{\mu R^{n}}

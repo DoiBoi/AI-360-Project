@@ -1,1 +1,0 @@
-(\begin{matrix}0\\ 0\end{matrix})=\frac{0!}{0!0!}=1

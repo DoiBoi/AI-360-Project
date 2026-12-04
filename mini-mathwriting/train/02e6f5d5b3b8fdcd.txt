@@ -1,1 +1,0 @@
-n=\frac{c}{\sqrt{7\cdot\frac{e\cdot N}{2N_{m}}}}

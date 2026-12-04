@@ -1,1 +1,0 @@
-T_{d}=\frac{log(2)}{log(1+\frac{r}{100})}

@@ -1,1 +1,0 @@
-E(\lambda)=\frac{\Delta\Phi}{\Delta A\Delta\lambda}

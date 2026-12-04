@@ -1,1 +1,0 @@
-\frac{\partial S}{\partial x_{i}}

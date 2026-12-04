@@ -1,1 +1,0 @@
-{(\begin{matrix}41\end{matrix})}^{3}

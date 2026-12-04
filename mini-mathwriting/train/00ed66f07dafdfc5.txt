@@ -1,1 +1,0 @@
-lim_{n\rightarrow\infty}\frac{t(n)}{b(n)}<\infty

@@ -1,1 +1,0 @@
-\hat{N_{k_{l}}}=b_{k_{l}}^{\dagger}b_{k_{l}}

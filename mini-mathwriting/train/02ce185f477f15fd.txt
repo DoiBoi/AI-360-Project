@@ -1,1 +1,0 @@
-lp_{b}=\frac{lm_{b}v_{b}}{\sqrt{3+\frac{v_{b}^{2}}{o^{2}}}}

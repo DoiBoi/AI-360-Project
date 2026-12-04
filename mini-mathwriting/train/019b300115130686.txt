@@ -1,1 +1,0 @@
-q_{out}=\frac{A_{s}q_{in}+B_{s}}{C_{s}q_{in}+D_{s}}

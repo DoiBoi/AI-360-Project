@@ -1,1 +1,0 @@
-\alpha=\frac{e^{2}}{4\pi\epsilon_{0}\hbar c}

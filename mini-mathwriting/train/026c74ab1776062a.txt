@@ -1,1 +1,0 @@
-m_{i}\equiv mmodp_{i}

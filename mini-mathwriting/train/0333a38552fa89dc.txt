@@ -1,1 +1,0 @@
-=\frac{4}{(\lambda x.\frac{4}{xx})(\lambda x.\frac{4}{xx})}

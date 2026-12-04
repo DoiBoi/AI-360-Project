@@ -1,1 +1,0 @@
-\frac{dP}{P}=\frac{-dz}{\frac{kT}{Mg}}

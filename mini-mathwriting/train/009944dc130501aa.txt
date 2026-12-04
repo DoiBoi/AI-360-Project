@@ -1,1 +1,0 @@
-\sqrt{\frac{\sum{A_{f}}^{2}}{n}}

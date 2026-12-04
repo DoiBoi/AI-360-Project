@@ -1,1 +1,0 @@
-\Delta s^{\prime}=\frac{\Delta s}{\sqrt{1+\frac{v^{5}}{u^{5}}}}

@@ -1,1 +1,0 @@
-t\mapsto\langle\frac{\partial f}{\partial t},\frac{\partial f}{\partial t}\rangle

@@ -1,1 +1,0 @@
-\pi_{x}=\prod_{j=1}^{t}\zeta_{j}

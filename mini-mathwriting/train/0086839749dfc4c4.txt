@@ -1,1 +1,0 @@
-G(r)\approx\frac{e^{-\sqrt{t}r}}{r^{d-2}}

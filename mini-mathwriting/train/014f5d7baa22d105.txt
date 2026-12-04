@@ -1,1 +1,0 @@
-s=-\frac{ln\xi}{\mu_{t}}

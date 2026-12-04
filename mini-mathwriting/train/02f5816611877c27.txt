@@ -1,1 +1,0 @@
-\frac{\Delta f}{f}\simeq-\frac{vcos\theta}{c}

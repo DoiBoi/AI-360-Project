@@ -1,1 +1,0 @@
-=\lambda_{n}x^{T}x

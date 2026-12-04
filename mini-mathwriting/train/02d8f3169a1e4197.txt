@@ -1,1 +1,0 @@
-v_{1}=(\begin{matrix}1\\ 0\end{matrix})

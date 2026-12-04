@@ -1,1 +1,0 @@
-(\begin{matrix}c_{i}\\ i\end{matrix})

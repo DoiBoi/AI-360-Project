@@ -1,1 +1,0 @@
-\overline{\overline{x}}^{i}=B\overline{x}^{i}

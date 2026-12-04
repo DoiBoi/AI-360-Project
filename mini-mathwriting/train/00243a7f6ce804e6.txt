@@ -1,1 +1,0 @@
-\beta<min(R,2\sqrt{R})

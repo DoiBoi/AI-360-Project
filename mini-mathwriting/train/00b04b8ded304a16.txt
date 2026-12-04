@@ -1,1 +1,0 @@
-[\begin{matrix}4&4\\ 6\end{matrix}]

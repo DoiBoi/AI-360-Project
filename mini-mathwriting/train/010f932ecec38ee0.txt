@@ -1,1 +1,0 @@
-A_{33}=[\begin{matrix}A&B/2\\ B/2&C\end{matrix}]

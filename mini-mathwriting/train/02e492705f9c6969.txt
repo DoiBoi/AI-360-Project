@@ -1,1 +1,0 @@
-\int d\mu O_{i}Ge^{iS}

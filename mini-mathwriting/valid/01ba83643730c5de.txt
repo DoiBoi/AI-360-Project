@@ -1,1 +1,0 @@
-D=\pi\overline{\pi}

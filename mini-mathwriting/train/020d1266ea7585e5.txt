@@ -1,1 +1,0 @@
-\forall_{i,j\in N_{i},l,y_{l}\ne y_{i}}

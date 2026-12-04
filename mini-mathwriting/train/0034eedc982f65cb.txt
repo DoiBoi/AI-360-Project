@@ -1,1 +1,0 @@
-g=(\begin{matrix}A&B\\ C&D\end{matrix})

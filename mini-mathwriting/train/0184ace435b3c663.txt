@@ -1,1 +1,0 @@
-\sigma=\frac{\sqrt{Ns_{2}-s_{1}^{2}}}{N}

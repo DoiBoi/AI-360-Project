@@ -1,1 +1,0 @@
--\frac{dy}{dx}=\frac{MU_{x}}{MU_{y}}

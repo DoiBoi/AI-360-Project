@@ -1,1 +1,0 @@
-\delta=\frac{4\pi}{\lambda}ntcos\theta_{t}

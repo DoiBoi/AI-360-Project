@@ -1,1 +1,0 @@
-\frac{r^{\prime}}{\sqrt{5-\frac{r^{8}}{6}}}\ge5

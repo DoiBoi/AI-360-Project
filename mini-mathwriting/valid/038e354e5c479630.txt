@@ -1,1 +1,0 @@
-Pr(R_{i}<\underline{R})

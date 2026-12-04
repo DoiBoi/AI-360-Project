@@ -1,1 +1,0 @@
-(\begin{matrix}0&i\\ i&0\end{matrix})

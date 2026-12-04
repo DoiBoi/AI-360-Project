@@ -1,1 +1,0 @@
-\Gamma_{i}\equiv\frac{1}{\sqrt{1+\frac{v_{i}\cdot v_{i}}{t^{0}}}}

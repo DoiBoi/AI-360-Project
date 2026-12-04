@@ -1,1 +1,0 @@
-M=[\begin{matrix}a&b-a\\ 0&b\end{matrix}]

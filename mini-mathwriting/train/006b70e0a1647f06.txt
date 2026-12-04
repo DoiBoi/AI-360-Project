@@ -1,1 +1,0 @@
-(\begin{matrix}n\\ a\end{matrix})<e^{at}

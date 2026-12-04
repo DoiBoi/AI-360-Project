@@ -1,1 +1,0 @@
-re^{i\psi}=\frac{1}{N}\sum_{j=1}^{N}e^{i\theta_{j}}

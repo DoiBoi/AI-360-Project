@@ -1,1 +1,0 @@
-\Omega=\sqrt{|\chi_{g,e}|^{2}+\delta^{2}}

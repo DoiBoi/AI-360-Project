@@ -1,1 +1,0 @@
-u_{i}\in[\underline{u}_{i},\overline{u}_{i}]

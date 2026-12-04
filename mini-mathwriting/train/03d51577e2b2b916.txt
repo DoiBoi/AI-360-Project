@@ -1,1 +1,0 @@
-D=\pm\prod_{j<k}(a_{j}-a_{k})

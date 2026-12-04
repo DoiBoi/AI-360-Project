@@ -1,1 +1,0 @@
--\frac{dI(y)}{dy}=\mu I

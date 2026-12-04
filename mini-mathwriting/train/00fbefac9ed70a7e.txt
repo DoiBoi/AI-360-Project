@@ -1,1 +1,0 @@
-\rho^{\prime}=\frac{\rho V+MV^{\prime}\mu}{V^{\prime}}

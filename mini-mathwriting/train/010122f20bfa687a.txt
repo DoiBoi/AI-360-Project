@@ -1,1 +1,0 @@
-\delta L=-\frac{(\partial_{\mu}A^{\mu})^{2}}{2\xi}

@@ -1,1 +1,0 @@
-dr_{k}=\sum_{r=1}^{D}dq_{r}\frac{\partial r_{k}}{\partial q_{r}}

@@ -1,1 +1,0 @@
-\frac{C}{L/s}\approx12\frac{d^{3}/cm^{3}}{l/cm}

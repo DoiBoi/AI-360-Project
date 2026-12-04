@@ -1,1 +1,0 @@
-(\begin{matrix}2n\\ n+1\end{matrix})=\frac{n}{n+1}(\begin{matrix}2n\\ n\end{matrix})

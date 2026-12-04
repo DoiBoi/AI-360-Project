@@ -1,1 +1,0 @@
-u(t)=\frac{ds(t)}{dt}

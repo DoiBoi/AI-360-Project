@@ -1,1 +1,0 @@
-\sqrt{\frac{\prod_{j}N_{j}!}{N!}}

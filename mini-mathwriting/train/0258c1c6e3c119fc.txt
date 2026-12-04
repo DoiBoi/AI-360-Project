@@ -1,1 +1,0 @@
-F\sim\frac{2\pi\mu lu}{ln(l/a)}

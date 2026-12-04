@@ -1,1 +1,0 @@
-{(\hat{k}_{F})}^{\kappa\lambda\mu\nu}

@@ -1,1 +1,0 @@
-\{\begin{matrix}7\\ 7\end{matrix}\}

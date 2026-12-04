@@ -1,1 +1,0 @@
-K_{\lambda g}=\frac{1}{\lambda}K_{g}

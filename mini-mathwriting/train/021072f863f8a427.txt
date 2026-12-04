@@ -1,1 +1,0 @@
-r=\frac{n^{2}\hbar^{2}4\pi\epsilon_{0}}{m_{e}Ze^{2}}

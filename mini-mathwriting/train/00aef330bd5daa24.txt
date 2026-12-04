@@ -1,1 +1,0 @@
-\hat{\beta}\pm2.5se_{\beta}

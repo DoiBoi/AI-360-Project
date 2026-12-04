@@ -1,1 +1,0 @@
-(\begin{matrix}n\\ b\end{matrix})

@@ -1,1 +1,0 @@
-t=\int\frac{dy}{iy+F}

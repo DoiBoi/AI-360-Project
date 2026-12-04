@@ -1,1 +1,0 @@
-EC=(\begin{matrix}I_{r}\\ 0\end{matrix})

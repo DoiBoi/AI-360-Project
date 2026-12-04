@@ -1,1 +1,0 @@
-\mu(\tilde{X}\cap\tilde{Y})=0

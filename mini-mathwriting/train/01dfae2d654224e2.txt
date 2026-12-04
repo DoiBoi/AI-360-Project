@@ -1,1 +1,0 @@
-m=\frac{\partial ln\sigma(\epsilon)}{\partial ln(\dot{\epsilon})}

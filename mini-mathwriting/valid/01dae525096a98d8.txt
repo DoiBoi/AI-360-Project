@@ -1,1 +1,0 @@
-r^{\prime}(d)=\frac{1}{cos^{2}(d/R)}

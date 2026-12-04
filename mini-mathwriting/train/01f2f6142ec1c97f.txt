@@ -1,1 +1,0 @@
-E\mapsto\int_{E}fd\mu

@@ -1,1 +1,0 @@
-\tilde{W}_{t}=W_{t}+\frac{\mu-r}{\sigma}t

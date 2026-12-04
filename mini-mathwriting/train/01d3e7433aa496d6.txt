@@ -1,1 +1,0 @@
-\frac{c_{p}}{c_{v}}=\frac{\beta_{T}}{\beta_{S}}

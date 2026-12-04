@@ -1,1 +1,0 @@
-h_{n}=g_{n_{1}}g_{n_{2}}\cdot\cdot\cdot g_{n_{t}}

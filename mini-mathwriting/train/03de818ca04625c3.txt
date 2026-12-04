@@ -1,1 +1,0 @@
-(\begin{matrix}k\\ n\end{matrix})=0

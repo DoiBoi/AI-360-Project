@@ -1,1 +1,0 @@
-(\begin{matrix}t\\ 0\end{matrix})=1

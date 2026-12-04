@@ -1,1 +1,0 @@
-0\le\underline{d}(\vec{X})\le\overline{d}(\vec{X})\le n

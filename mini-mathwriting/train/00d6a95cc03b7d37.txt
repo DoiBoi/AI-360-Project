@@ -1,1 +1,0 @@
-Mod:Sign^{op}\rightarrow

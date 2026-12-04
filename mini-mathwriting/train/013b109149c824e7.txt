@@ -1,1 +1,0 @@
-[1+\frac{x-\mu}{\sigma}]^{-\alpha}

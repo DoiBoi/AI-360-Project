@@ -1,1 +1,0 @@
-lim_{x\rightarrow0}\frac{x}{x^{3}}=\infty.(6)

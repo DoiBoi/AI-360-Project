@@ -1,1 +1,0 @@
-\forall\epsilon_{1}>0\exists k_{1}

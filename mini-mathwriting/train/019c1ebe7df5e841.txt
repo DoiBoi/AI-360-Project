@@ -1,1 +1,0 @@
-E||\theta-\hat{\theta}||^{2}

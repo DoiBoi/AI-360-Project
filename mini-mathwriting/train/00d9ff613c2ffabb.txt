@@ -1,1 +1,0 @@
-\beta=\frac{4}{\sqrt{4-\frac{d^{9}}{c^{9}}}}

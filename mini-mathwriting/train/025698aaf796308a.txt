@@ -1,1 +1,0 @@
-\frac{\partial g}{\partial y}(x,y)=0

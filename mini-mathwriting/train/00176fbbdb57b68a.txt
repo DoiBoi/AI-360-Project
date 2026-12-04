@@ -1,1 +1,0 @@
-m=\frac{ln(F/K)}{\sigma\sqrt{\tau}}

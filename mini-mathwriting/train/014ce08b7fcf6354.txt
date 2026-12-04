@@ -1,1 +1,0 @@
-A=[\begin{matrix}2&1\\ 1&1\end{matrix}]

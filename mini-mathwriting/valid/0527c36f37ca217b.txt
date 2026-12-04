@@ -1,1 +1,0 @@
-Fe(x)=\frac{\varphi^{x}-\varphi^{-x}}{\sqrt{5}}

@@ -1,1 +1,0 @@
-l_{P}=\lambda_{e}\frac{\sqrt{\alpha_{G}}}{2\pi}

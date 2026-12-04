@@ -1,1 +1,0 @@
-\omega:R_{\ge1}\rightarrow R_{>0}

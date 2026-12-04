@@ -1,1 +1,0 @@
-\nabla_{\dot{\gamma}}\dot{\gamma}=\frac{\nabla\dot{\gamma}}{d\tau}

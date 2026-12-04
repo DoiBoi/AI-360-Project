@@ -1,1 +1,0 @@
-\epsilon_{ij}=\epsilon_{ij}^{\prime}+\epsilon_{M}\delta_{ij}

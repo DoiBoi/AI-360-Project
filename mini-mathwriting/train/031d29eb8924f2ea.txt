@@ -1,1 +1,0 @@
-Z=\sqrt{\frac{R+j\omega L}{G+j\omega C}}

@@ -1,1 +1,0 @@
-p=\frac{\partial L}{\partial\dot{q}}

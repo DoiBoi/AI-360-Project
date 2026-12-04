@@ -1,1 +1,0 @@
-\frac{j}{i+j}<\rho

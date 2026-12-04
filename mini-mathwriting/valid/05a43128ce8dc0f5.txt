@@ -1,1 +1,0 @@
-(\begin{matrix}n\\ 2k\end{matrix})

@@ -1,1 +1,0 @@
-p_{cv}(t)\propto e^{-i\Delta\epsilon t/\hbar}

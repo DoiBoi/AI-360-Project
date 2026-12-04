@@ -1,1 +1,0 @@
-\psi_{\alpha}(z)=|f(z)|^{\alpha}

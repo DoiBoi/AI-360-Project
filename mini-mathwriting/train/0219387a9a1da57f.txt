@@ -1,1 +1,0 @@
-\eta_{gen}=\frac{W_{out}}{W_{in}}

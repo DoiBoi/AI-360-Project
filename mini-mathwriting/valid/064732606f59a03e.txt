@@ -1,1 +1,0 @@
-r\{\begin{matrix}p\\ q\end{matrix}\}

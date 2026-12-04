@@ -1,1 +1,0 @@
-\frac{\partial x_{i}}{\partial q^{j}}

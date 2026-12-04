@@ -1,1 +1,0 @@
-\int\sigma_{x}dA=0

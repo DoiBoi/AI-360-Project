@@ -1,1 +1,0 @@
-q^{\prime}=\frac{Rp\cdot M}{p^{3}}

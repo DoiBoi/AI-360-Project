@@ -1,1 +1,0 @@
-\frac{1}{\sigma_{n}^{2}}P\cdot L

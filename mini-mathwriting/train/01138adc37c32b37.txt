@@ -1,1 +1,0 @@
-s=log_{3}2=\frac{log2}{log3}

@@ -1,1 +1,0 @@
-A_{p}(\kappa)=\frac{I_{p/2}(\kappa)}{I_{p/2-1}(\kappa)}

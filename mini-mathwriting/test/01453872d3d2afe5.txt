@@ -1,1 +1,0 @@
-=J+\epsilon_{0}\frac{\partial E}{\partial t}

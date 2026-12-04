@@ -1,1 +1,0 @@
-1\notin A\Rightarrow\sigma A=0

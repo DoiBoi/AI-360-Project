@@ -1,1 +1,0 @@
-T=a\dot{\gamma}(t)+bt\dot{\gamma}(t)

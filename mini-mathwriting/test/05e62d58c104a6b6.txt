@@ -1,1 +1,0 @@
-\vec{n}_{i}\cdot\vec{x}\le b_{i}

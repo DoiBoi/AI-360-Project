@@ -1,1 +1,0 @@
-r=a-|n|\lfloor\frac{a}{|n|}\rfloor

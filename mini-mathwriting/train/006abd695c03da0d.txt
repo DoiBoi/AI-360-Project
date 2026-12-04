@@ -1,1 +1,0 @@
-\overline{E}=\frac{3}{2}k_{B}T_{k}

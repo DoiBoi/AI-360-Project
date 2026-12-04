@@ -1,1 +1,0 @@
-\eta_{th}\equiv\frac{Q_{out}}{Q_{in}}

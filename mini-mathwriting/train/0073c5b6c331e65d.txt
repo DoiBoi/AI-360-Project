@@ -1,1 +1,0 @@
-V_{d}=\frac{\pi^{d/2}}{\Gamma(\frac{d}{2}+1)}

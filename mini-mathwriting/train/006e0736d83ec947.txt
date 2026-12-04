@@ -1,1 +1,0 @@
-U\mapsto C_{*}(U;A)

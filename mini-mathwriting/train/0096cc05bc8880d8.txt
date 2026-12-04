@@ -1,1 +1,0 @@
-rec=\frac{m_{c}W_{c}}{m_{f}W_{f}}

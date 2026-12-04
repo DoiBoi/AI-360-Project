@@ -1,1 +1,0 @@
-\forall P\forall x(x\in P\vee x\notin P)

@@ -1,1 +1,0 @@
-\frac{\partial}{\partial g_{i}}(e)=0

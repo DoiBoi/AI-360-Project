@@ -1,1 +1,0 @@
-v=\frac{E_{i}}{\omega}(1+\frac{2}{\gamma^{2}})

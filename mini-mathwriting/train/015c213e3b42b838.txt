@@ -1,1 +1,0 @@
-\epsilon_{i}=AP_{i}-\lambda_{i}P_{i}

@@ -1,1 +1,0 @@
-(\begin{matrix}5+1\\ 1+1\end{matrix})=15

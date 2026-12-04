@@ -1,1 +1,0 @@
-z=\frac{C}{c^{\int_{s_{0}}^{g}U(s)ds}}

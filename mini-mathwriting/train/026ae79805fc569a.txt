@@ -1,1 +1,0 @@
-g:A^{n}\rightarrow[S]^{\le n}

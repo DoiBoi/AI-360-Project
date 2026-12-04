@@ -1,1 +1,0 @@
-dS=\frac{dQ}{T}

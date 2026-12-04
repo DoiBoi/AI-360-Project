@@ -1,1 +1,0 @@
-p_{k}=\frac{\partial S}{\partial q_{k}}

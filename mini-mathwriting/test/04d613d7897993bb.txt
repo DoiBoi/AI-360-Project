@@ -1,1 +1,0 @@
-\lambda^{N+1}=\prod_{i=0}^{N}(p-q_{i})

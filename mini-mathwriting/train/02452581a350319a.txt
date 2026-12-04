@@ -1,1 +1,0 @@
-\frac{1}{(2\pi)^{n}}\int_{\mathbb{R}^{n}}e^{ix\cdot\xi}d\xi

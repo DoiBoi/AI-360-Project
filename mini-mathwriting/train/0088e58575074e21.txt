@@ -1,1 +1,0 @@
-e^{ijkl}e_{ijkl}=4!

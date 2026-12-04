@@ -1,1 +1,0 @@
-a\cdot\frac{m}{s}:=\frac{am}{s}

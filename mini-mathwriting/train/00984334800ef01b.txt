@@ -1,1 +1,0 @@
-\int\frac{da}{dt}d\frac{db}{dt}

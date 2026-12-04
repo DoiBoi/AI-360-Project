@@ -1,1 +1,0 @@
-B=\frac{\mu_{0}v\lambda}{2\pi r}

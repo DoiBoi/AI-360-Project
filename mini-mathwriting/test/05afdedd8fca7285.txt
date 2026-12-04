@@ -1,1 +1,0 @@
-=10^{-23}\frac{erg}{s\cdot cm^{2}\cdot Hz}

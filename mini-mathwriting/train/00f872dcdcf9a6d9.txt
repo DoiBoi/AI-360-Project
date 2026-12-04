@@ -1,1 +1,0 @@
-t_{0}=t_{f}\sqrt{1-\frac{3}{2}\cdot\frac{r_{s}}{r}}

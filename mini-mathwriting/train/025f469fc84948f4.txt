@@ -1,1 +1,0 @@
-f(s)=\sum_{n=1}^{\infty}a_{n}e^{-\lambda_{n}s}

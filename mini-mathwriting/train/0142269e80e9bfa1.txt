@@ -1,1 +1,0 @@
-[\begin{matrix}x\\ y\end{matrix}]

@@ -1,1 +1,0 @@
-\overline{v}_{oy}=-K_{oy}\frac{\partial h_{o}}{\partial y}

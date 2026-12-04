@@ -1,1 +1,0 @@
-[\begin{matrix}2&2\end{matrix}]

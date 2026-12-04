@@ -1,1 +1,0 @@
-\frac{x(1-x)^{2}}{1-2cos\theta x+x^{2}}

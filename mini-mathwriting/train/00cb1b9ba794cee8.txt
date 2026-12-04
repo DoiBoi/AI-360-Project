@@ -1,1 +1,0 @@
-1/\sqrt{\epsilon_{0}\mu_{0}}

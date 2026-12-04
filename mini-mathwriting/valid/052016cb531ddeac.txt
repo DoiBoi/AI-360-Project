@@ -1,1 +1,0 @@
-X_{j}\sim lnN(\mu_{j},\sigma_{j}^{2})

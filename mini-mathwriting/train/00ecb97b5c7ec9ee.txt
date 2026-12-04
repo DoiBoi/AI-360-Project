@@ -1,1 +1,0 @@
-0\le t\le\frac{C_{2}}{\epsilon}

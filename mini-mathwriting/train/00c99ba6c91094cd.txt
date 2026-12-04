@@ -1,1 +1,0 @@
-\int_{0}^{\infty}f(x)dx\approx-\frac{\pi}{2}

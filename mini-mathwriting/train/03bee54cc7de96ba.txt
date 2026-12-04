@@ -1,1 +1,0 @@
-\tilde{P}\equiv det(P)P^{-1}

@@ -1,1 +1,0 @@
-\frac{\partial logB_{\nu}(T)}{\partial log\nu}\simeq2

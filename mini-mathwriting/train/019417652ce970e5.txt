@@ -1,1 +1,0 @@
-F=\frac{q_{1}q_{2}}{4\pi\epsilon_{0}\epsilon_{R}|r|^{2}}\hat{r}

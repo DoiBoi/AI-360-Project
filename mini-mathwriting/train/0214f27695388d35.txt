@@ -1,1 +1,0 @@
-F_{1}=[\begin{matrix}0&1\end{matrix}]

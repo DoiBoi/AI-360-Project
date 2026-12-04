@@ -1,1 +1,0 @@
-dS_{Sys_{1}}=\frac{\delta Q_{1}}{T_{1}}

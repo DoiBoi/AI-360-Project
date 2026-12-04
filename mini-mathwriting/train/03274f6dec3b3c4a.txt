@@ -1,1 +1,0 @@
-k\equiv(\frac{\partial Z}{\partial p})\frac{\partial}{\partial p}ln\theta

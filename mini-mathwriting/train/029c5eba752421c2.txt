@@ -1,1 +1,0 @@
-EE(i)=\sum_{k=0}^{\infty}\frac{(A^{k})_{ii}}{k!}

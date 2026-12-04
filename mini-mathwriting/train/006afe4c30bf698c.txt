@@ -1,1 +1,0 @@
-V^{*}=9k_{B}T\frac{\partial ln\dot{\epsilon}}{\partial H}

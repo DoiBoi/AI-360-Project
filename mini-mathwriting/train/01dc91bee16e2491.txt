@@ -1,1 +1,0 @@
-\frac{5}{5\cdot n^{\frac{K\times(5\cdot K)}{2^{T+5}}}}

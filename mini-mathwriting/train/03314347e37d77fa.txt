@@ -1,1 +1,0 @@
-\bigoplus_{i=1}^{u}Z_{k_{i}}

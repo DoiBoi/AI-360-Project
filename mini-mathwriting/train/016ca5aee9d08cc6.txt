@@ -1,1 +1,0 @@
-\epsilon=\frac{1}{\sqrt{1-\frac{v^{5}}{w^{5}}}}

@@ -1,1 +1,0 @@
-M_{earth}=\frac{gR_{earth}^{2}}{G}

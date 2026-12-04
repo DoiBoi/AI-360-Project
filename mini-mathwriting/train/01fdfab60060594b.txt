@@ -1,1 +1,0 @@
-|S|\le(\begin{matrix}n\\ \lfloor n/2\rfloor\end{matrix})

@@ -1,1 +1,0 @@
-Q_{m}=\frac{K_{u}-I_{u}\omega^{2}}{2Kd^{2}}\tau

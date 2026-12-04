@@ -1,1 +1,0 @@
-\tilde{E}=E\times\mathbb{Z}_{n}

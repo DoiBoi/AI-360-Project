@@ -1,1 +1,0 @@
-g_{kl}=2\chi\Delta n\overline{n}

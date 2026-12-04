@@ -1,1 +1,0 @@
-Z[J_{ij}]\sim e^{-\beta J_{ij}}

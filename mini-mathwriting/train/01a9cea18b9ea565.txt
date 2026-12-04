@@ -1,1 +1,0 @@
-\frac{\partial N}{\partial R}

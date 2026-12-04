@@ -1,1 +1,0 @@
-(\begin{matrix}n\\ 4\end{matrix})

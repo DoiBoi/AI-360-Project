@@ -1,1 +1,0 @@
-i_{C}=I_{SC}exp(\frac{v_{BE}}{V_{T}})

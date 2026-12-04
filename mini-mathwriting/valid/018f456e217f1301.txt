@@ -1,1 +1,0 @@
-log\hat{\lambda}\approx Z\sqrt{4/D}

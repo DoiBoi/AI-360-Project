@@ -1,1 +1,0 @@
-A=sup_{|z|\le R}Ref(z)

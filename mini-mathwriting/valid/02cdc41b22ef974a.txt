@@ -1,1 +1,0 @@
-Tx=\sum_{k=1}^{s}a_{k}(a_{k}\cdot x)

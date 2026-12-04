@@ -1,1 +1,0 @@
-\frac{d^{2}\psi_{1}}{dx^{2}}=-k^{\prime2}\psi_{1}

@@ -1,1 +1,0 @@
-R_{\mu\nu}=\frac{n-1}{\alpha^{2}}g_{\mu\nu}

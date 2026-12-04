@@ -1,1 +1,0 @@
-u_{j}=\frac{5}{\frac{5}{u_{j_{0}}}+\frac{kt}{f}}

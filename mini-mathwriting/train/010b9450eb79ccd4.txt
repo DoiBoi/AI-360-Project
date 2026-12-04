@@ -1,1 +1,0 @@
-x_{\pm}=-\frac{5}{4}\pm\frac{3}{4}\sqrt{\frac{35}{3}}

@@ -1,1 +1,0 @@
-f(r)=\frac{\partial\rho(r)}{\partial N}

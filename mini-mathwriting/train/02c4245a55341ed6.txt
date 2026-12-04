@@ -1,1 +1,0 @@
-\frac{\langle E\rangle}{A}=\frac{-\hbar c\pi^{2}}{3\cdot240a^{3}}

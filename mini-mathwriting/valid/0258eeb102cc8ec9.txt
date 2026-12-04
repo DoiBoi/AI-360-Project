@@ -1,1 +1,0 @@
-\xi=\prod_{j=2}^{\infty}(1-\frac{1}{d_{j}})

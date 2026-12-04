@@ -1,1 +1,0 @@
-\frac{1}{1-e^{\frac{S\times(1-S)}{3^{N\cdot1}}}}

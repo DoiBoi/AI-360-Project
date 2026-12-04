@@ -1,1 +1,0 @@
-W\ge\sum_{i=1}^{n}(p_{i}\cdot x_{i})

@@ -1,1 +1,0 @@
-y=a\frac{d-c}{a-b}+c

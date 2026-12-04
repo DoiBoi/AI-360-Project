@@ -1,1 +1,0 @@
-X=[\begin{matrix}w+ix\\ y+iz\end{matrix}]

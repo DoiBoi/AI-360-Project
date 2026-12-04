@@ -1,1 +1,0 @@
-\Phi_{lm}=\vec{r}\times\nabla Y_{lm}

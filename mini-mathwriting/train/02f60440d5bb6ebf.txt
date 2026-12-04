@@ -1,1 +1,0 @@
-\frac{4\pi v}{\sqrt{1\cdot\frac{3v}{ry^{3}}}}

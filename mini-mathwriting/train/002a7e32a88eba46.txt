@@ -1,1 +1,0 @@
-(\begin{matrix}m+n\\ m\end{matrix})

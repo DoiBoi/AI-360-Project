@@ -1,1 +1,0 @@
-\tilde{E}_{i}^{a}\mapsto\tilde{E}_{i}^{a}/\beta

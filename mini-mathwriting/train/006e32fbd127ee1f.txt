@@ -1,1 +1,0 @@
-exp_{a}^{p}(b)=a^{a^{\cdot^{\cdot^{a^{b}}}}}

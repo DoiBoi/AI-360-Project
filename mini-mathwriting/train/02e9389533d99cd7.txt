@@ -1,1 +1,0 @@
-\frac{L(\theta_{0}+h|x)}{L(\theta_{0}|x)}\ge K

@@ -1,1 +1,0 @@
-=\frac{1+\sqrt{x}}{\sqrt{x+1}+1}

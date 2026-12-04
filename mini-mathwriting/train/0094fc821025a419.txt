@@ -1,1 +1,0 @@
-\frac{\partial(R^{2}\Omega)}{\partial R}>0

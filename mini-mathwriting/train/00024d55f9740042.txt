@@ -1,1 +1,0 @@
-\kappa_{t}exp(\lambda_{t}x)c_{t}

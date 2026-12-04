@@ -1,1 +1,0 @@
-k=\lceil log_{2}n+1\rceil

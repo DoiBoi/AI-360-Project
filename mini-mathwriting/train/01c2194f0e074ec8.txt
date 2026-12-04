@@ -1,1 +1,0 @@
-x\in[x^{\prime\prime},x^{\prime}]\subset Y

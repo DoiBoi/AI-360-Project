@@ -1,1 +1,0 @@
-\frac{K(t)}{Y(t)}=k(t)^{1-\alpha}

@@ -1,1 +1,0 @@
-\Delta t<2\frac{\sigma^{2}}{(r-q)^{2}}

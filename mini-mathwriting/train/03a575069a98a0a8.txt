@@ -1,1 +1,0 @@
-\prod_{i\in X}Y_{i}

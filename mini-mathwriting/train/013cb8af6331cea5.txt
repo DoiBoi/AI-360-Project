@@ -1,1 +1,0 @@
-y^{\prime}-\frac{2y}{x}=0

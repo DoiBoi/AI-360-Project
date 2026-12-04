@@ -1,1 +1,0 @@
-\overline{\sigma}=\sigma(\overline{P})=\frac{\overline{P}}{A}

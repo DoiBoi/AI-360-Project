@@ -1,1 +1,0 @@
-\overline{hv^{2}}+\frac{1}{2}k_{ap}g_{z}h^{2}

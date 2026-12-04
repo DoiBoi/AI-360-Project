@@ -1,1 +1,0 @@
-F:L(A)^{N}\rightarrow L(A)

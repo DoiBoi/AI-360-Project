@@ -1,1 +1,0 @@
-\kappa(A)=\frac{\sigma_{max}(A)}{\sigma_{min}(A)}

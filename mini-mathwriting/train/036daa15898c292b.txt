@@ -1,1 +1,0 @@
-f_{0}(\underline{x},t)=\lambda y(\underline{x},t)

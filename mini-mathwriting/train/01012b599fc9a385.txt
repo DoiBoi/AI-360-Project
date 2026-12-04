@@ -1,1 +1,0 @@
-d\theta=\frac{-dv}{vtan\alpha}

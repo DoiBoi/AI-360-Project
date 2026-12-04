@@ -1,1 +1,0 @@
-\tilde{\psi}(\alpha)=\psi(\alpha)

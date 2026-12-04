@@ -1,1 +1,0 @@
-\frac{\partial V}{\partial q_{j}}=0

@@ -1,1 +1,0 @@
-\overline{\frac{\partial(\overline{r_{h}}\cdot r_{h}^{\prime})}{\partial x_{h}}}=0

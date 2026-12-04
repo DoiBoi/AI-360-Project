@@ -1,1 +1,0 @@
-\frac{d\varphi}{ds}=\frac{h}{\rho^{2}+n^{2}}

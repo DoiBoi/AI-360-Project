@@ -1,1 +1,0 @@
-d=\sqrt{2R^{\prime}h}

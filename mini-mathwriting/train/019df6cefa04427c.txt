@@ -1,1 +1,0 @@
-I(n):=\int_{0}^{\pi}sin^{n}(x)dx

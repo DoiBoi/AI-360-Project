@@ -1,1 +1,0 @@
-\{f_{n}:S_{n}\rightarrow T_{n}\}_{n=0}^{\infty}

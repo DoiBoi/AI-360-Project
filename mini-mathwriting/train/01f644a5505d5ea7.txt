@@ -1,1 +1,0 @@
-\vec{e}_{2}=\frac{1}{r}\partial_{\theta}

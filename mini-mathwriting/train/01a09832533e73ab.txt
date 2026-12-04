@@ -1,1 +1,0 @@
-max_{j\ne i}b_{j}>b_{i}

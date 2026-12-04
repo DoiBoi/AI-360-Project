@@ -1,1 +1,0 @@
-\alpha_{s}\approx\frac{C_{s}\cdot R^{3}}{f^{4}}

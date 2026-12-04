@@ -1,1 +1,0 @@
-U(|\psi_{1}\rangle\otimes|in\rangle)

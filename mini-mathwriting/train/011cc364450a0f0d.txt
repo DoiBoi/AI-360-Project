@@ -1,1 +1,0 @@
-K=\frac{eB\lambda_{u}}{2\pi m_{e}c}

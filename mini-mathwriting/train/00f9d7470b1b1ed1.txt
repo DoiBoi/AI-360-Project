@@ -1,1 +1,0 @@
-M=K[\begin{matrix}R&t\end{matrix}]

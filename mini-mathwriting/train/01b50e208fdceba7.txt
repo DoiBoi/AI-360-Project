@@ -1,1 +1,0 @@
-\rho<\sigma\frac{\sigma+\beta+3}{\sigma-\beta-1}

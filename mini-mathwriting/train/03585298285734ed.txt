@@ -1,1 +1,0 @@
-S=\int L\sqrt{-g}d^{4}x

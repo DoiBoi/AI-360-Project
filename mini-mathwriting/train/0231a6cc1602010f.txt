@@ -1,1 +1,0 @@
-Y=\prod_{k\in K}X_{k}

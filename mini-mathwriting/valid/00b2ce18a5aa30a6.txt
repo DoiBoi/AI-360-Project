@@ -1,1 +1,0 @@
-\sum_{i=1}^{k}\sum_{w\in V}f_{i}(s_{i},w)

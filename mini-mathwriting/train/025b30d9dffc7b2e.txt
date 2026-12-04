@@ -1,1 +1,0 @@
-(\frac{\alpha}{a})_{m}=(\frac{a}{\alpha})_{m}

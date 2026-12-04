@@ -1,1 +1,0 @@
-c_{s}\approx\sqrt{k_{B}T_{e}/m_{i}}

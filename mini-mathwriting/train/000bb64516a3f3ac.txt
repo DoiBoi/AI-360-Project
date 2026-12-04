@@ -1,1 +1,0 @@
-\beta_{i}=\frac{u_{i}}{c}=tanhw_{i}

@@ -1,1 +1,0 @@
-\Rightarrow\frac{\partial P(z)}{\partial z}=\rho g

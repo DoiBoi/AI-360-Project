@@ -1,1 +1,0 @@
-T_{0,r\#}\nu\in Tan(\mu,a)

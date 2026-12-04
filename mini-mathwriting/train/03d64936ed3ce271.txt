@@ -1,1 +1,0 @@
-f(x,\beta)=\frac{\beta_{1}x}{\beta_{2}+x}

@@ -1,1 +1,0 @@
-d_{jk}=\frac{A+B-2J}{A+B}

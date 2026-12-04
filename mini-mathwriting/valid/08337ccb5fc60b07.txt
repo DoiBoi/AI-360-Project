@@ -1,1 +1,0 @@
-(\begin{matrix}d+n-1\\ d\end{matrix})

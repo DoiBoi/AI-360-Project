@@ -1,1 +1,0 @@
-\omega_{c}=\frac{a_{1}B}{\sqrt{4\pi}m_{1}c}

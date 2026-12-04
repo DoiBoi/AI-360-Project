@@ -1,1 +1,0 @@
-\gamma=\frac{5}{\sqrt{5-\frac{q^{2}}{d^{2}}}}

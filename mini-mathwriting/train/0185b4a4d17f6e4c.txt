@@ -1,1 +1,0 @@
-\rho(x)=\frac{e^{\cdot\frac{x^{9}}{9}}}{\sqrt{9\psi}}

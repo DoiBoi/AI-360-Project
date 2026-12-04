@@ -1,1 +1,0 @@
-a_{0}=v_{x\infty}-iv_{y\infty}

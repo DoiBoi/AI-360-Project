@@ -1,1 +1,0 @@
-z_{\epsilon}=\frac{U}{Q}=\frac{U_{m}}{Q_{m}}

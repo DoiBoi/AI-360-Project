@@ -1,1 +1,0 @@
-\frac{R}{G}=\frac{j\omega L}{j\omega C}

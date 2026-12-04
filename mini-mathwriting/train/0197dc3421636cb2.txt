@@ -1,1 +1,0 @@
-c(\theta)=c_{root}sin(\theta)

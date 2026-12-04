@@ -1,1 +1,0 @@
-A_{ij}=\frac{8\pi h\nu^{3}}{c^{3}}B_{ij}

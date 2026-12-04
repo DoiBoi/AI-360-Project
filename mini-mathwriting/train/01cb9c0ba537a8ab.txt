@@ -1,1 +1,0 @@
-(\begin{matrix}p^{r}\\ s\end{matrix})

@@ -1,1 +1,0 @@
-G=\int_{1}^{\infty}\frac{lnt}{1+t^{2}}dt

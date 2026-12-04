@@ -1,1 +1,0 @@
-(\begin{matrix}I_{p}&0\\ 0&-I_{q}\end{matrix})

@@ -1,1 +1,0 @@
-\gamma=[\begin{matrix}1&\frac{m}{2^{p}}&a\\ 0&\frac{n-m}{2^{p}}&b\\ 0&0&c\end{matrix}]

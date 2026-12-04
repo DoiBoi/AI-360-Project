@@ -1,1 +1,0 @@
-B=\{\underline{b}_{1},...,\underline{b}_{r}\}

@@ -1,1 +1,0 @@
-\frac{d((Ax)\circ B)}{dx}

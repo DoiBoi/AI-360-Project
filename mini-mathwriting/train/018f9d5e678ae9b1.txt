@@ -1,1 +1,0 @@
-\frac{\partial^{2}z}{\partial x\partial y}

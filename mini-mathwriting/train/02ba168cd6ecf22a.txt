@@ -1,1 +1,0 @@
-k_{\lambda}.v=q^{(\lambda,\nu)}v

@@ -1,1 +1,0 @@
-\sum_{N=n+K-k}^{\infty}\frac{(\begin{matrix}N-n\\ K-k\end{matrix})}{(\begin{matrix}N\\ K\end{matrix})}

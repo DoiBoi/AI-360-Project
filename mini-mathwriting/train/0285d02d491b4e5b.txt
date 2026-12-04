@@ -1,1 +1,0 @@
-\nabla\times E=-\mu_{o}\frac{\partial H}{\partial t}

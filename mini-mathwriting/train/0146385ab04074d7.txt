@@ -1,1 +1,0 @@
-\overline{lim}(loga_{n})/2^{n}<+\infty

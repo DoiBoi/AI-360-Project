@@ -1,1 +1,0 @@
-\Delta mv=\Delta m\times\frac{dy}{dt}

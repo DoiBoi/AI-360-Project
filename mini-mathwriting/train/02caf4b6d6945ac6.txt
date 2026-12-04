@@ -1,1 +1,0 @@
-\frac{4\pi m}{\sqrt{5\cdot\frac{3m}{ro^{3}}}}

@@ -1,1 +1,0 @@
-T(\theta)=\frac{M(\theta)-C_{1}}{C_{2}}

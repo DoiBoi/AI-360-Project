@@ -1,1 +1,0 @@
-(\begin{matrix}p+q\\ q-1\end{matrix})

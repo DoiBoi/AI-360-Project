@@ -1,1 +1,0 @@
-E[Y]=\mu=\frac{1}{\theta}

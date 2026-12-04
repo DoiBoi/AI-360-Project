@@ -1,1 +1,0 @@
-\frac{1}{\sigma^{2}}\sum_{i=1}^{n}\sum_{j=1}^{n_{i}}\hat{\epsilon}_{ij}^{2}

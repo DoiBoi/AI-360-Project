@@ -1,1 +1,0 @@
-\tilde{n}=\frac{P_{r}}{P_{r}+P_{l}}

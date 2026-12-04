@@ -1,1 +1,0 @@
-T_{S}\sqrt{\frac{R_{S}}{D}}

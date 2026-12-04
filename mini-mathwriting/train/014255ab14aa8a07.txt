@@ -1,1 +1,0 @@
-\frac{d^{2}y}{dt^{2}}+y+\epsilon y^{3}=0

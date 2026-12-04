@@ -1,1 +1,0 @@
-y=(\begin{matrix}v\\ u\\ s\end{matrix})

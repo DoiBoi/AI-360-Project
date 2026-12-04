@@ -1,1 +1,0 @@
-\sigma_{e}^{2}=\sigma_{X}^{2}-\frac{\sigma_{XY}^{2}}{\sigma_{Y}^{2}}

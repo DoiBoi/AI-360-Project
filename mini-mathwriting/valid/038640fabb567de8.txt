@@ -1,1 +1,0 @@
-\overline{Y_{v}}=P_{\overline{x}}\overline{X_{v}}

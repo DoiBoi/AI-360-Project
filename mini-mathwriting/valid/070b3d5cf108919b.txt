@@ -1,1 +1,0 @@
-\bigcup_{\alpha\in A}\Sigma_{\alpha}\subset P

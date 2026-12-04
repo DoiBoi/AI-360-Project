@@ -1,1 +1,0 @@
-V^{*}(a\otimes h)=\Phi(a)h

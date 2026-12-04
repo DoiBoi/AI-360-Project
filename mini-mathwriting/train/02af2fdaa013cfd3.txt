@@ -1,1 +1,0 @@
-M_{ij}=\int v_{i}v_{j}dx

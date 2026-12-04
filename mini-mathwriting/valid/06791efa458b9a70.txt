@@ -1,1 +1,0 @@
-\frac{dx}{dt}=rx(1-x)-px

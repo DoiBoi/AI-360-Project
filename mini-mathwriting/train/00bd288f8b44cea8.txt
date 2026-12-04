@@ -1,1 +1,0 @@
-v_{g}=\frac{2\pi\Delta f}{\Delta k}=\frac{\Delta\omega}{\Delta k}

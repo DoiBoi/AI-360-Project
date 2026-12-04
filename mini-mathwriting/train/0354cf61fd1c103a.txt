@@ -1,1 +1,0 @@
-J=\int f(t,x,y)dt

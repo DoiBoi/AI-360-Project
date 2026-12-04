@@ -1,1 +1,0 @@
-e_{I}^{\alpha}e_{J}^{\beta}\Omega_{\alpha\beta}^{IJ}

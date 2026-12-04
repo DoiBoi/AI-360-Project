@@ -1,1 +1,0 @@
-\delta_{s}=\frac{5\nu}{u^{*}}

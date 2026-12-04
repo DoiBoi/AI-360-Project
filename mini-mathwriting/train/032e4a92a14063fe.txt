@@ -1,1 +1,0 @@
-x\notin\overline{W_{U}}

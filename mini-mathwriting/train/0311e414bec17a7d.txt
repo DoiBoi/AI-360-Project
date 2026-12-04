@@ -1,1 +1,0 @@
-H(q,p)=\frac{1}{2}\langle p,p\rangle_{q}

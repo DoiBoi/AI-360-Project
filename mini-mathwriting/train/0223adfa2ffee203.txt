@@ -1,1 +1,0 @@
-\frac{v^{\frac{(y-t)^{2}}{6}}}{i\sqrt{6\omega}}

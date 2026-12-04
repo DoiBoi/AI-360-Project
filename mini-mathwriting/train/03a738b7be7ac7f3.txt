@@ -1,1 +1,0 @@
-\prod_{p\le X}\frac{N_{p}}{p}

@@ -1,1 +1,0 @@
-d=\frac{v^{2}}{g}sin(2\theta)

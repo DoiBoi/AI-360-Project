@@ -1,1 +1,0 @@
-\rho=\frac{1}{2}(\begin{matrix}1&0\\ 0&1\end{matrix})

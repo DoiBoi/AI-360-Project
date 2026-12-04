@@ -1,1 +1,0 @@
-P=2\pi r\sqrt{\frac{r}{\mu}}

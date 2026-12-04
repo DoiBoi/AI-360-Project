@@ -1,1 +1,0 @@
-(i\cdot n)\hat{f}(n)

@@ -1,1 +1,0 @@
-=lim_{n\rightarrow\infty}(1+\frac{x}{nx})^{nx}

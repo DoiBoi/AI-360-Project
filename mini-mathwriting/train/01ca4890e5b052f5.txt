@@ -1,1 +1,0 @@
-\frac{\partial Q}{\partial t}

@@ -1,1 +1,0 @@
-\frac{\partial b}{\partial t}=0

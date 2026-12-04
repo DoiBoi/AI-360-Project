@@ -1,1 +1,0 @@
-(\begin{matrix}1&0\\ -\frac{1}{f}&1\end{matrix})

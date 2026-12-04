@@ -1,1 +1,0 @@
-[\begin{matrix}-\alpha-1\\ -\beta\end{matrix}]

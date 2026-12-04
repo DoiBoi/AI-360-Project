@@ -1,1 +1,0 @@
-\frac{\Delta\hat{H}}{\Delta\hat{P}}

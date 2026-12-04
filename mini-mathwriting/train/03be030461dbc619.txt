@@ -1,1 +1,0 @@
-X_{C}^{\prime}=\frac{1}{Ysin\theta}

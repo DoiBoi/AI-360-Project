@@ -1,1 +1,0 @@
-w=\sqrt{KW-UV}

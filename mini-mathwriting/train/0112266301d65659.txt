@@ -1,1 +1,0 @@
-\frac{n}{d}\mapsto exp(\frac{n}{d}\cdot2\pi i)

@@ -1,1 +1,0 @@
-v\notin N(T\backslash S)

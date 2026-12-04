@@ -1,1 +1,0 @@
-\hat{R_{j}f}(t)=\frac{it_{j}}{|t|}\hat{f}(t)

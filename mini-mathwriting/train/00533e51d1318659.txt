@@ -1,1 +1,0 @@
-s\{\begin{matrix}5\\ 4\end{matrix}\}

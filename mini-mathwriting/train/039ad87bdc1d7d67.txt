@@ -1,1 +1,0 @@
-\int_{0}^{\infty}f(v)vdv=\langle v\rangle

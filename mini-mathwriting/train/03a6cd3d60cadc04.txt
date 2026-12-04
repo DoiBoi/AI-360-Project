@@ -1,1 +1,0 @@
-L\frac{dI}{dt}=-V

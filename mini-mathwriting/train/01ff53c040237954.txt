@@ -1,1 +1,0 @@
-c=-\frac{m}{k}ln(m)

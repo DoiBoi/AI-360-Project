@@ -1,1 +1,0 @@
-sin\theta=\frac{H}{L}

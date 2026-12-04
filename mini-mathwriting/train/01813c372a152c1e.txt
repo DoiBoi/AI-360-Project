@@ -1,1 +1,0 @@
-\alpha_{c}=\frac{1-\sqrt{1-4c}}{2}

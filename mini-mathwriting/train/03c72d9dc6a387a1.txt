@@ -1,1 +1,0 @@
-\int^{x}B(x^{\prime})dx^{\prime}

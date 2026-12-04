@@ -1,1 +1,0 @@
-\frac{df}{dz}=f

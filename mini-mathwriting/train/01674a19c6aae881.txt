@@ -1,1 +1,0 @@
-s=\sqrt{\frac{5-\sqrt{5}}{2}}

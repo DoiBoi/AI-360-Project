@@ -1,1 +1,0 @@
-\tau=\frac{1}{n\omega}\frac{A_{n}}{B_{n}}

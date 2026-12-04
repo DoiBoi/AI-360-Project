@@ -1,1 +1,0 @@
-\sqrt{1+tan^{2}\theta_{o}}

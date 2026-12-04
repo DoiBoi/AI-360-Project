@@ -1,1 +1,0 @@
-H\Psi_{k}=E(k)\Psi_{k}

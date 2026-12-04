@@ -1,1 +1,0 @@
-T=\frac{\overline{X}-\mu}{S/\sqrt{n}}

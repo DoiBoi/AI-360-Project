@@ -1,1 +1,0 @@
-c_{L}(s^{\prime},x)\ge c_{L}(s,x)

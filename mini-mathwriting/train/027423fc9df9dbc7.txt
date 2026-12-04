@@ -1,1 +1,0 @@
-B\cdot\hat{n}=\frac{d\Phi_{B}}{dA}

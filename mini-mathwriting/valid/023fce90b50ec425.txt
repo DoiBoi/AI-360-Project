@@ -1,1 +1,0 @@
-S=\sum_{i=1}^{g}n_{i}(\overline{r_{i}}-\overline{r})^{2}

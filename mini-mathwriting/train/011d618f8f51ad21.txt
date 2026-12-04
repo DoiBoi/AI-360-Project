@@ -1,1 +1,0 @@
-||x||=\sqrt{x\cdot x}

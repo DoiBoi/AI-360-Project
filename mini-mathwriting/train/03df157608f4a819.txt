@@ -1,1 +1,0 @@
-\hat{U}\approx I-i\hat{H}\tau

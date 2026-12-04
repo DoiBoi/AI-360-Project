@@ -1,1 +1,0 @@
-\frac{ssin(\phi)+\omega cos(\phi)}{s^{2}+\omega^{2}}

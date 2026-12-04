@@ -1,1 +1,0 @@
-\langle p\rangle_{V}=\frac{1}{2}(p-\overline{p})

@@ -1,1 +1,0 @@
-D(f)=[\begin{matrix}0\\ 0\end{matrix}]

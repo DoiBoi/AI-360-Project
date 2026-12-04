@@ -1,1 +1,0 @@
-\overline{w}\frac{\partial}{\partial z}-\overline{z}\frac{\partial}{\partial w}

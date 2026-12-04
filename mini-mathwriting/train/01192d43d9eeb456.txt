@@ -1,1 +1,0 @@
-x=-\frac{\partial g}{\partial p}

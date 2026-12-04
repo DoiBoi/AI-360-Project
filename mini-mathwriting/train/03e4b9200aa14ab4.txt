@@ -1,1 +1,0 @@
-\frac{e^{\frac{(r-y)^{2}}{6}}}{h\sqrt{6\pi}}

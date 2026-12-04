@@ -1,1 +1,0 @@
-100\frac{\overline{X}_{m}-\overline{X}_{f}}{\overline{X}_{f}+\overline{X}_{f}}

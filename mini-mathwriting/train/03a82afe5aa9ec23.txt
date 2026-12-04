@@ -1,1 +1,0 @@
-F_{1}=[\begin{matrix}E&F\\ F&G\end{matrix}]

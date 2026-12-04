@@ -1,1 +1,0 @@
-||p_{\sigma}||\in[0,\alpha\sqrt{n}]

@@ -1,1 +1,0 @@
-u=+\frac{\partial\psi}{\partial y}

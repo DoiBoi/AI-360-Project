@@ -1,1 +1,0 @@
-\frac{\partial s_{c}}{\partial t}

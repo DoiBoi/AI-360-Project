@@ -1,1 +1,0 @@
-\overline{X}_{n}\pm T_{a}s_{n}\sqrt{1+(1/n)}

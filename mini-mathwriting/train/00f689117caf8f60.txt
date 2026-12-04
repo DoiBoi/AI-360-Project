@@ -1,1 +1,0 @@
-e^{-q\tau}\frac{\phi(d_{1})}{S\sigma\sqrt{\tau}}

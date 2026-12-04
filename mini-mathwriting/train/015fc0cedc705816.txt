@@ -1,1 +1,0 @@
-(\begin{matrix}X\\ k\end{matrix})

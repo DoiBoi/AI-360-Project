@@ -1,1 +1,0 @@
-e=[\begin{matrix}a_{1}e^{i\theta_{1}}\\ a_{2}e^{i\theta_{2}}\end{matrix}]

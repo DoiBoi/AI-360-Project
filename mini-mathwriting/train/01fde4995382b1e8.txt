@@ -1,1 +1,0 @@
-B^{\prime}\in(\begin{matrix}C\\ B\end{matrix})

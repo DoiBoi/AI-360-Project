@@ -1,1 +1,0 @@
-E=pc=\frac{hc}{\lambda}=hf

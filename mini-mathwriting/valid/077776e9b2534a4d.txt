@@ -1,1 +1,0 @@
-minmax_{i,j}c_{ij}x_{ij}

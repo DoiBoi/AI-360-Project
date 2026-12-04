@@ -1,1 +1,0 @@
-t=\frac{|b|}{\sqrt{\frac{1\cdot b^{5}}{n\cdot5}}}

@@ -1,1 +1,0 @@
-[\begin{matrix}Z&Q\\ 0&Q\end{matrix}]

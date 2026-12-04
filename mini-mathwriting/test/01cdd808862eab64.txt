@@ -1,1 +1,0 @@
-T^{t}:=S^{1}\times\cdot\cdot\cdot\times S^{1}

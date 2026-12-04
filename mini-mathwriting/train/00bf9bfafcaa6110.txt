@@ -1,1 +1,0 @@
-F_{y}-\frac{d}{dt}F_{y^{\prime}}=0

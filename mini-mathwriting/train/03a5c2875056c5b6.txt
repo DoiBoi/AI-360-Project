@@ -1,1 +1,0 @@
-disc(H)=O(\sqrt{n})

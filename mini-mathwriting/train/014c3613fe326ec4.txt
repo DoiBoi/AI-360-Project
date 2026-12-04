@@ -1,1 +1,0 @@
-t\{\begin{matrix}2\\ n\end{matrix}\}

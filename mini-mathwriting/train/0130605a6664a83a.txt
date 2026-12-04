@@ -1,1 +1,0 @@
-\frac{e^{itb}-e^{ita}}{it(b-a)}
