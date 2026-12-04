@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+% --------------------------------------------------
+% Formatting
+% --------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% --------------------------------------------------
+% Project Information
+% --------------------------------------------------
+\newcommand{\coursename}{AI 360: Deep Learning}
+\newcommand{\groupname}{Group Name [EDIT]}
+\newcommand{\projecttitle}{Project Title [EDIT]} 
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{\coursename}}\\[0.4em]
+    {\LARGE \textbf{Group Project Final Report}}\\[1em]
+    {\large \projecttitle}\\[1em]
+    \textbf{Group:} \groupname\\
+\end{center}
+
+Please ensure your report $\leq$6 pages excluding references. 
+This template is for guidance, and you can decide the exact details to include, but we do require you to complete each of the tables and we strongly suggest keeping each section that we have provided in the template. Note, you should remove the actual text that is in each section; it is provided only as guidance. 
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+% ==================================================
+\begin{abstract}
+\noindent
+Provide a short summary of your project. Approximately 5-7 sentences in length total -- think of this as an abstract of the paper. 
+
+\begin{itemize}[noitemsep]
+    \item What problem were you trying to solve? [1 sentence]
+    \item Why is it interesting / important? [1 sentence]
+    \item How does it relate to prior work / what was learned in class? [1 sentence]
+    \item What did you find? What did key experimental results shown? [~2 sentences]
+\end{itemize}
+\end{abstract}
+
+% ==================================================
+\section{Group Composition}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l l}
+    \toprule
+    \textbf{Team Member} &
+    \textbf{Student ID} \\
+    \midrule
+    Member 1 & \\
+    Member 2 & \\
+    Member 3 & \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ==================================================
+\section{Introduction and Problem Definition}
+
+Describe the problem that your project was aiming to address in 1 paragraph and explain why it is interesting or important. Your introduction should address the following questions:
+\begin{itemize}[noitemsep]
+    \item What problem were you trying to solve?
+    \item What was the motivation and potential significance of this problem?
+    \item What made the problem suitable for a deep learning approach?
+    \item What was the specific research question or hypothesis you tried to investigate?
+\end{itemize}
+
+Summarize your findings and analysis in 1-2 sentences.
+
+% ==================================================
+\section{Related Work and Background}
+
+Briefly discuss relevant prior work, existing methods, and
+approaches related to your problem. Identify the most relevant paper(s).
+
+\begin{itemize}[noitemsep]
+    \item How did your proposed project relate to existing work.
+    \item Which specific methods or ideas you built on and from where?
+    \item In which ways, if any, did you modify those methods? 
+\end{itemize}
+
+
+% ==================================================
+\section{Proposed Model and Methodology}
+
+Describe your approach (this need to include a full definition of the model, training objectives/loses, design, etc.). This may include figures, like architectural design(s), and needs to have enough detail for someone who is reasonably versed in deep learning to understand without needing to read relevant references. In other words, if you are building on an existing approach, this may require a short summary of it first. 
+
+The following information needs to be clear: 
+\begin{itemize} [noitemsep]
+    \item Input representation and preprocessing, including dimensionality of the data. 
+    \item Model architecture and key components.
+    \item Training objective or loss function, if applicable.
+    \item Inference procedure.
+\end{itemize}
+Clearly identify what you built yourself vs. what you borrowed from prior work, including, whether you trained models from scratch, fine-tuned them or something else. 
+
+% ==================================================
+\section{Experiments and Analysis}
+
+{\bf Datasets.} Describe the datasets you used for training, validation, and testing. Specify:
+\begin{itemize}[noitemsep]
+    \item Dataset name and source (include a URL or citation).
+    \item Sizes (number of samples) of the train, validation, test splits.  
+    \item Any preprocessing or data augmentation required.
+    \item Access restrictions, licensing, or computational considerations.
+\end{itemize}
+
+
+{\bf Baselines and Metrics.} Describe how you will determine whether your approach is successful. Specify:
+\begin{itemize}[noitemsep]
+    \item Baseline methods or reference models.
+    \item Evaluation metrics appropriate to the task.
+\end{itemize}
+
+{\bf Evaluation.} Describe the experiments you conducted. 
+\begin{itemize}[noitemsep]
+    \item Describe experimental setup
+    \item Report results in appropriate formats (e.g., tables, plots, etc.). 
+    \item Visualize qualitative results if appropriate.
+\end{itemize}
+
+{\bf Analysis.} Analyze the experiments above. Specifically: 
+\begin{itemize}[noitemsep]
+    \item Describe whether experiments proved out your hypothesis or not. 
+    \item Discuss if the effect is smaller or larger than expected and hypothesize why.
+    \item Report any ablations you have done that tried to tease this out. 
+\end{itemize}
+
+% ==================================================
+\section{Reflections}
+
+Write a short paragraph describing your project experience and reflecting on it. Specifically, 
+\begin{itemize}[noitemsep]
+    \item What worked and what didn't? 
+    \item What ended up harder or easier? 
+    \item What you liked the most or least? 
+    \item What did you learn from the project?
+    \item What might you do differently if you had to do it again? 
+\end{itemize}    
+
+% ==================================================
+\section{Division of Work}
+
+Describe who did what on the team. 
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Team Member} &
+    \textbf{Primary Responsibilities} &
+    \textbf{Expected Contributions} \\
+    \midrule
+    Member 1, 2, 3 & Literature review and problem formulation & Related work and project design \\
+    Member 1 & Dataset preparation and preprocessing & Data pipeline and analysis \\
+    Member 2 & Model implementation and training & Model and training code \\
+    Member 3 & Evaluation and experimental analysis & Metrics, comparisons, and visualization \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================
+\section{Available Hardware and Computational Resources}
+
+Describe the computational resources that you used for the project. Include relevant details such as GPUs or other accelerators that were available (model and memory, if known) beyond colab.
+
+% ==================================================
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+% Alternatively, references can be listed manually using
+% thebibliography if a separate .bib file is not used.
+
+\end{document}
