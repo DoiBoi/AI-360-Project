@@ -1,4 +1,3 @@
-
 # Seed
 SEED = 42
 HEAD_SEED = 12345
