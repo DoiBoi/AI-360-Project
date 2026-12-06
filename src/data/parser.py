@@ -39,13 +39,15 @@ def render_strokes_to_png(
     padding: int = 8,
     supersample: int = 4,
 ):
-    # Scale the ink so the median stroke height maps to `stroke_height` pixels.
+    # Scale the ink so the median stroke size maps to `stroke_height` pixels.
     # This keeps character size and line thickness consistent across samples,
-    # instead of stretching every expression to fill a fixed canvas.
-    heights = [max(y for _, y in s) - min(y for _, y in s) for s in strokes]
-    heights = sorted(h for h in heights if h > 0)
-    median_h = heights[len(heights) // 2] if heights else 1.0
-    scale = stroke_height / median_h
+    sizes = [
+        max(max(y for _, y in s) - min(y for _, y in s), max(x for x, _ in s) - min(x for x, _ in s))
+        for s in strokes
+    ]
+    sizes = sorted(v for v in sizes if v > 0)
+    median_size = sizes[len(sizes) // 2] if sizes else 1.0
+    scale = stroke_height / median_size
 
     min_x = min(x for s in strokes for x, _ in s)
     max_y = max(y for s in strokes for _, y in s)
