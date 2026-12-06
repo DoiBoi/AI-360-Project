@@ -2,10 +2,15 @@ from random import random
 
 import numpy as np
 import torch
+<<<<<<< HEAD
 
 from configs import config as cfg
+=======
+from config import cfg
+>>>>>>> cb9dab9 (Add requirements.txt and ruff format)
 
 SEED = cfg.SEED
+
 
 def seed_everything(seed=SEED):
     random.seed(seed)
@@ -19,6 +24,7 @@ def seed_everything(seed=SEED):
     torch.backends.cudnn.benchmark = False
     torch.use_deterministic_algorithms(True, warn_only=True)
 
+
 def cuda_device():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Device:", device)
@@ -27,6 +33,8 @@ def cuda_device():
     if device.type == "cuda":
         print("GPU:", torch.cuda.get_device_name(0))
     else:
-        raise ValueError("This is a CPU runtime. Configure your runtime type for GPU computation!")
+        raise ValueError(
+            "This is a CPU runtime. Configure your runtime type for GPU computation!"
+        )
 
     return device
