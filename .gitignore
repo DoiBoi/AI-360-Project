@@ -15,7 +15,6 @@ env/
 .ipynb_checkpoints/
 
 # Data (raw and rendered datasets)
-/data
 /mini_mathwriting/
 /mini_mathwriting_ink/
 
