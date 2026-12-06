@@ -1,24 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs
+checkpoints/
+lightning_logs/
+runs/
+wandb/
+outputs/
+*.ckpt
+*.pt
+*.pth
+
 # LaTeX build
 *.aux
+*.bbl
+*.bcf
+*.blg
 *.fdb_latexmk
 *.fls
-*.log
-*.out
-*.synctex.gz
-*.toc
-*.bbl
-*.blg
-*.bcf
-*.run.xml
 *.lof
+*.log
 *.lot
 *.nav
-*.snm
-*.xdv
+*.out
 *.pdf
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Editors
+.vscode/
+.idea/
 
 # macOS
 .DS_Store
-
-
-/data
