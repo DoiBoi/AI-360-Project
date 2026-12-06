@@ -79,8 +79,8 @@ def render_strokes_to_png(
 
 def main():
     ap = argparse.ArgumentParser(description="Render MathWriting InkML to PNG + LaTeX .txt")
-    ap.add_argument("--input", default="./mini_mathwriting_ink", help="folder of .inkml files (searched recursively)")
-    ap.add_argument("--output", default="./mini_mathwriting", help="output folder; subfolders are mirrored")
+    ap.add_argument("--input", default="./data/mini_mathwriting_ink", help="folder of .inkml files (searched recursively)")
+    ap.add_argument("--output", default="./data/mini_mathwriting", help="output folder; subfolders are mirrored")
     ap.add_argument("--overwrite", action="store_true", help="re-render even if the output folder has files")
     args = ap.parse_args()
 
