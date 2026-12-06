@@ -1,4 +1,5 @@
 import argparse
+import random
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -82,6 +83,8 @@ def main():
     ap.add_argument("--input", default="./data/mini_mathwriting_ink", help="folder of .inkml files (searched recursively)")
     ap.add_argument("--output", default="./data/mini_mathwriting", help="output folder; subfolders are mirrored")
     ap.add_argument("--overwrite", action="store_true", help="re-render even if the output folder has files")
+    ap.add_argument("--sample", nargs="+", metavar="SPLIT=N", help="randomly keep N files per split, e.g. train=4000 valid=1000 test=1000 (order matters); unlisted splits are skipped",)
+    ap.add_argument("--seed", type=int, default=42, help="random seed for --sample")
     args = ap.parse_args()
 
     input_root = Path(args.input)
@@ -93,6 +96,20 @@ def main():
     # Recursive, so <split>/*.inkml (train/valid/test/...) are all picked up
     inkml_files = sorted(input_root.rglob("*.inkml"))
     print(f"Found {len(inkml_files)} .inkml files under '{input_root}'.")
+
+    if args.sample:
+        # One RNG shared across splits, drawn in the order given; with seed 42 and
+        # train=4000 valid=1000 test=1000 this reproduces the mini_mathwriting subset
+        counts = {split: int(n) for split, n in (s.split("=") for s in args.sample)}
+        rng = random.Random(args.seed)
+        sampled = []
+        for split, n in counts.items():
+            split_files = [p for p in inkml_files if p.parent.relative_to(input_root).as_posix() == split]
+            if n > len(split_files):
+                raise ValueError(f"Asked for {n} '{split}' files but only {len(split_files)} exist")
+            sampled.extend(rng.sample(split_files, n))
+        inkml_files = sorted(sampled)
+        print(f"Sampled {len(inkml_files)} files with seed {args.seed}: {counts}")
 
     if not args.overwrite and output_root.exists() and any(p.is_file() for p in output_root.rglob("*")):
         print(f"'{output_root}' already has files; skipping. Pass --overwrite to re-render.")
