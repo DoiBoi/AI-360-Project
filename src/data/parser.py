@@ -14,7 +14,10 @@ def parse_mathwriting_inkml(inkml_path):
     root = ET.parse(inkml_path).getroot()
 
     # Expression-level labels are direct children of <ink>; prefer the normalized one
-    labels = {el.get("type"): (el.text or "").strip() for el in root.findall(f"{NS}annotation")}
+    labels = {
+        el.get("type"): (el.text or "").strip()
+        for el in root.findall(f"{NS}annotation")
+    }
     latex = labels.get("normalizedLabel") or labels.get("label") or ""
 
     # Each <trace> is one stroke: comma-separated "x y t" points
@@ -43,7 +46,10 @@ def render_strokes_to_png(
     # Scale the ink so the median stroke size maps to `stroke_height` pixels.
     # This keeps character size and line thickness consistent across samples,
     sizes = [
-        max(max(y for _, y in s) - min(y for _, y in s), max(x for x, _ in s) - min(x for x, _ in s))
+        max(
+            max(y for _, y in s) - min(y for _, y in s),
+            max(x for x, _ in s) - min(x for x, _ in s),
+        )
         for s in strokes
     ]
     sizes = sorted(v for v in sizes if v > 0)
@@ -66,7 +72,10 @@ def render_strokes_to_png(
     for stroke in strokes:
         # Y was inverted in parsing; flip back to image coordinates (Y down)
         pts = [
-            ((x - min_x) * scale * k + padding * k, (max_y - y) * scale * k + padding * k)
+            (
+                (x - min_x) * scale * k + padding * k,
+                (max_y - y) * scale * k + padding * k,
+            )
             for x, y in stroke
         ]
         if len(pts) > 1:
@@ -79,11 +88,30 @@ def render_strokes_to_png(
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Render MathWriting InkML to PNG + LaTeX .txt")
-    ap.add_argument("--input", default="./data/mini_mathwriting_ink", help="folder of .inkml files (searched recursively)")
-    ap.add_argument("--output", default="./data/mini_mathwriting", help="output folder; subfolders are mirrored")
-    ap.add_argument("--overwrite", action="store_true", help="re-render even if the output folder has files")
-    ap.add_argument("--sample", nargs="+", metavar="SPLIT=N", help="randomly keep N files per split, e.g. train=4000 valid=1000 test=1000 (order matters); unlisted splits are skipped",)
+    ap = argparse.ArgumentParser(
+        description="Render MathWriting InkML to PNG + LaTeX .txt"
+    )
+    ap.add_argument(
+        "--input",
+        default="./data/mini_mathwriting_ink",
+        help="folder of .inkml files (searched recursively)",
+    )
+    ap.add_argument(
+        "--output",
+        default="./data/mini_mathwriting",
+        help="output folder; subfolders are mirrored",
+    )
+    ap.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="re-render even if the output folder has files",
+    )
+    ap.add_argument(
+        "--sample",
+        nargs="+",
+        metavar="SPLIT=N",
+        help="randomly keep N files per split, e.g. train=4000 valid=1000 test=1000 (order matters); unlisted splits are skipped",
+    )
     ap.add_argument("--seed", type=int, default=42, help="random seed for --sample")
     args = ap.parse_args()
 
@@ -104,15 +132,27 @@ def main():
         rng = random.Random(args.seed)
         sampled = []
         for split, n in counts.items():
-            split_files = [p for p in inkml_files if p.parent.relative_to(input_root).as_posix() == split]
+            split_files = [
+                p
+                for p in inkml_files
+                if p.parent.relative_to(input_root).as_posix() == split
+            ]
             if n > len(split_files):
-                raise ValueError(f"Asked for {n} '{split}' files but only {len(split_files)} exist")
+                raise ValueError(
+                    f"Asked for {n} '{split}' files but only {len(split_files)} exist"
+                )
             sampled.extend(rng.sample(split_files, n))
         inkml_files = sorted(sampled)
         print(f"Sampled {len(inkml_files)} files with seed {args.seed}: {counts}")
 
-    if not args.overwrite and output_root.exists() and any(p.is_file() for p in output_root.rglob("*")):
-        print(f"'{output_root}' already has files; skipping. Pass --overwrite to re-render.")
+    if (
+        not args.overwrite
+        and output_root.exists()
+        and any(p.is_file() for p in output_root.rglob("*"))
+    ):
+        print(
+            f"'{output_root}' already has files; skipping. Pass --overwrite to re-render."
+        )
         return
 
     processed, no_label, no_ink = 0, [], []
@@ -140,7 +180,9 @@ def main():
     if no_label:
         print(f"Warning: {len(no_label)} files had no label, e.g. {no_label[0]}")
     if no_ink:
-        print(f"Warning: {len(no_ink)} files had no strokes (no .png written), e.g. {no_ink[0]}")
+        print(
+            f"Warning: {len(no_ink)} files had no strokes (no .png written), e.g. {no_ink[0]}"
+        )
 
 
 if __name__ == "__main__":
