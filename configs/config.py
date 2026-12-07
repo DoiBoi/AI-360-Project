@@ -56,6 +56,11 @@ WEIGHT_DECAY = 1e-4
 LABEL_SMOOTHING = 0.1
 GRAD_CLIP = 1.0
 
+# LR schedule: cut LR when valid loss stops improving
+LR_FACTOR = 0.1     # multiply LR by this on each plateau
+LR_PATIENCE = 5     # epochs without improvement before cutting
+MIN_LR = 1e-6
+
 """
 ------------------------------------------------------------------------
 MODEL
