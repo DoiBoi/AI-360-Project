@@ -27,15 +27,10 @@ def seed_everything(seed=SEED):
 DEVICE
 ------------------------------------------------------------------------
 """
-def cuda_device():
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print("Device:", device)
-
-    print("Device:", device)
-    if device.type == "cuda":
-        print("GPU:", torch.cuda.get_device_name(0))
-    else:
-        raise ValueError("This is a CPU runtime. Configure your runtime type for GPU computation!")
-
-    return device
+def get_device():
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():  # Apple GPU
+        return torch.device("mps")
+    return torch.device("cpu")
 
