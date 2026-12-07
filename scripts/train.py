@@ -1,0 +1,145 @@
+from pathlib import Path
+
+import torch
+from torch import nn
+from tqdm import tqdm
+
+from configs import config as cfg
+from src.data.dataset import build_dataloaders
+from src.model.comer import CoMER
+
+"""
+------------------------------------------------------------------------
+TRAINING LOOP
+------------------------------------------------------------------------
+"""
+
+def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP):
+    """One pass over loader; trains if optimizer is given, otherwise evaluates."""
+    training = optimizer is not None
+    model.train(training)
+    total_loss, total_tokens, correct_tokens, correct_seqs, num_seqs = 0.0, 0, 0, 0, 0
+
+    with torch.set_grad_enabled(training):
+        for images, image_mask, labels in tqdm(loader, leave=False):
+            images, image_mask, labels = images.to(device), image_mask.to(device), labels.to(device)
+            # Teacher forcing: feed <bos> y1 ... yn, predict y1 ... yn <eos>
+            tgt_in, tgt_out = labels[:, :-1], labels[:, 1:]
+
+            logits = model(images, image_mask, tgt_in)  # (B, L, vocab)
+            loss = loss_fn(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+
+            if training:
+                optimizer.zero_grad()
+                loss.backward()
+                nn.utils.clip_grad_norm_(model.parameters(), clip)
+                optimizer.step()
+
+            not_pad = tgt_out != loss_fn.ignore_index
+            hits = (logits.argmax(-1) == tgt_out) & not_pad
+            n = not_pad.sum().item()
+            total_loss += loss.item() * n
+            total_tokens += n
+            correct_tokens += hits.sum().item()
+            correct_seqs += (hits | ~not_pad).all(1).sum().item()
+            num_seqs += labels.size(0)
+
+    return {
+        "loss": total_loss / total_tokens,
+        "token_acc": correct_tokens / total_tokens,
+        "exp_rate": correct_seqs / num_seqs,
+    }
+
+
+"""
+------------------------------------------------------------------------
+CHECKPOINTING
+------------------------------------------------------------------------
+"""
+
+def save_checkpoint(path: Path, model, optimizer, scheduler, epoch, best, train_ds, valid_metrics):
+    # mean/std are saved so predict.py can normalize new images the same way
+    torch.save(
+        {
+            "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(),  # AdamW moment estimates, needed to resume training
+            "scheduler": scheduler.state_dict(),  # position in the cosine LR schedule
+            "epoch": epoch,
+            "best": best,  # lowest valid loss so far, so resuming doesn't overwrite a better best.pt
+            "config": {k: v for k, v in vars(cfg).items() if k.isupper()},  # settings used for this run
+            "mean": train_ds.mean,
+            "std": train_ds.std,
+            "valid": valid_metrics,
+        },
+        path,
+    )
+
+
+def load_checkpoint(path: Path, model, optimizer, scheduler, device):
+    """Restore training state in place; returns (last finished epoch, best valid loss)."""
+    ckpt = torch.load(path, map_location=device)
+    model.load_state_dict(ckpt["model"])
+    optimizer.load_state_dict(ckpt["optimizer"])
+    scheduler.load_state_dict(ckpt["scheduler"])
+    return ckpt["epoch"], ckpt["best"]
+
+
+"""
+------------------------------------------------------------------------
+MAIN
+------------------------------------------------------------------------
+"""
+
+def main():
+    cfg.seed_everything(cfg.SEED)
+    device = cfg.get_device()
+    print("Device:", device)
+
+    loaders, vocab = build_dataloaders(
+        cfg.DATA_DIR,
+        batch_size=cfg.BATCH_SIZE,
+        normalize=cfg.NORMALIZE,
+        max_height=cfg.MAX_HEIGHT,
+        max_width=cfg.MAX_WIDTH,
+    )
+    train_ds = loaders["train"].dataset
+    print(f"Vocab {len(vocab)} | train {len(train_ds)} | valid {len(loaders['valid'].dataset)}")
+
+    out_dir = Path(cfg.OUT_DIR)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    vocab.save(out_dir / "vocab.txt")
+
+    model = CoMER(vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
+    loss_fn = nn.CrossEntropyLoss(ignore_index=vocab.pad_idx, label_smoothing=cfg.LABEL_SMOOTHING)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.LR, weight_decay=cfg.WEIGHT_DECAY)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg.EPOCHS)
+
+    start_epoch, best = 1, float("inf")
+    last_path = out_dir / "last.pt"
+    if cfg.RESUME and last_path.exists():
+        done, best = load_checkpoint(last_path, model, optimizer, scheduler, device)
+        start_epoch = done + 1
+        print(f"Resumed from epoch {done} (best valid loss {best:.3f})")
+    elif cfg.RESUME:
+        print(f"RESUME is on but {last_path} doesn't exist; starting from scratch")
+
+    for epoch in range(start_epoch, cfg.EPOCHS + 1):
+        train_m = run_epoch(model, loaders["train"], loss_fn, device, optimizer)
+        valid_m = run_epoch(model, loaders["valid"], loss_fn, device)
+        scheduler.step()
+        print(
+            f"epoch {epoch:3d} | train loss {train_m['loss']:.3f} | valid loss {valid_m['loss']:.3f} "
+            f"| token acc {valid_m['token_acc']:.3f} | exp rate {valid_m['exp_rate']:.3f}"
+        )
+
+        if valid_m["loss"] < best:
+            best = valid_m["loss"]
+            save_checkpoint(out_dir / "best.pt", model, optimizer, scheduler, epoch, best, train_ds, valid_m)
+            print(f"  saved best.pt (valid loss {best:.3f})")
+
+        # Every epoch, so a crash loses at most one epoch
+        save_checkpoint(last_path, model, optimizer, scheduler, epoch, best, train_ds, valid_m)
+
+
+if __name__ == "__main__":
+    main()
