@@ -34,3 +34,19 @@ def get_device():
         return torch.device("mps")
     return torch.device("cpu")
 
+""" 
+------------------------------------------------------------------------
+MODEL
+------------------------------------------------------------------------
+"""
+# Temporary skeleton
+class ModelConfig:
+    in_channels: int
+    num_classes: int
+    img_size: int
+    cnn_channels: tuple
+    embed_dim: int
+    num_heads: int
+    num_layers: int
+    mlp_ratio: float
+    dropout: float

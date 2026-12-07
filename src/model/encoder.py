@@ -144,7 +144,7 @@ class CoMEREncoder(nn.Module):
 
 
 
-class EncoderWithTransformer(nn.Module):
+class CNNTransformerEncoder(nn.Module):
     """DenseNet -> 1x1 proj to d_model -> 2D pos enc -> LayerNorm -> Transformer encoder."""
     def __init__(self, d_model=256, growth_rate=24, num_layers=16, reduction=0.5, dropout=0.2, nhead=8, num_transformer_layers=3):
         super().__init__()
