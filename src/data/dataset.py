@@ -1,5 +1,6 @@
 import random
 import re
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -143,7 +144,7 @@ BATCHING
 ------------------------------------------------------------------------
 """
 
-def make_collate_fn(pad_idx: int, pad_value: float = 0.0):
+def collate(batch, pad_idx: int, pad_value: float = 0.0):
     """Pad images to the largest H/W in the batch and labels to the longest sequence.
 
     Returns:
@@ -151,25 +152,26 @@ def make_collate_fn(pad_idx: int, pad_value: float = 0.0):
         image_mask: (B, H, W), True where pixels are padding
         labels: (B, L), padded with pad_idx
     """
+    images, labels = zip(*batch)
+    max_h = max(img.shape[1] for img in images)
+    max_w = max(img.shape[2] for img in images)
 
-    def collate(batch):
-        images, labels = zip(*batch)
-        max_h = max(img.shape[1] for img in images)
-        max_w = max(img.shape[2] for img in images)
+    padded = torch.full((len(images), 1, max_h, max_w), pad_value)
+    mask = torch.ones((len(images), max_h, max_w), dtype=torch.bool)
+    for i, img in enumerate(images):
+        _, h, w = img.shape
+        padded[i, :, :h, :w] = img
+        mask[i, :h, :w] = False
 
-        padded = torch.full((len(images), 1, max_h, max_w), pad_value)
-        mask = torch.ones((len(images), max_h, max_w), dtype=torch.bool)
-        for i, img in enumerate(images):
-            _, h, w = img.shape
-            padded[i, :, :h, :w] = img
-            mask[i, :h, :w] = False
+    labels = torch.nn.utils.rnn.pad_sequence(
+        labels, batch_first=True, padding_value=pad_idx
+    )
+    return padded, mask, labels
 
-        labels = torch.nn.utils.rnn.pad_sequence(
-            labels, batch_first=True, padding_value=pad_idx
-        )
-        return padded, mask, labels
 
-    return collate
+def make_collate_fn(pad_idx: int, pad_value: float = 0.0):
+    # partial of a module-level function, not a closure, so DataLoader workers can pickle it (macOS uses spawn)
+    return partial(collate, pad_idx=pad_idx, pad_value=pad_value)
 
 
 """
