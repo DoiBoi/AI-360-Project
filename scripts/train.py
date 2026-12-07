@@ -4,6 +4,7 @@ from pathlib import Path
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 from tqdm import tqdm
 
 from configs import config as cfg
@@ -46,14 +47,20 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP
             total_loss += loss.item() * n
             total_tokens += n
             correct_tokens += hits.sum().item()
-            correct_seqs += (hits | ~not_pad).all(1).sum().item()
             num_seqs += labels.size(0)
 
-    return {
-        "loss": total_loss / total_tokens,
-        "token_acc": correct_tokens / total_tokens,
-        "exp_rate": correct_seqs / num_seqs,
-    }
+            if not training:
+                # Free-running: the model reads back its own tokens, so one early mistake carries through.
+                preds = model.greedy_decode(images, image_mask, max_len=labels.size(1) - 1)
+                width = max(preds.size(1), labels.size(1))
+                preds = F.pad(preds, (0, width - preds.size(1)), value=loss_fn.ignore_index)
+                padded_labels = F.pad(labels, (0, width - labels.size(1)), value=loss_fn.ignore_index)
+                correct_seqs += (preds == padded_labels).all(1).sum().item()
+
+    metrics = {"loss": total_loss / total_tokens, "token_acc": correct_tokens / total_tokens}
+    if not training:
+        metrics["exp_rate"] = correct_seqs / num_seqs
+    return metrics
 
 
 """
