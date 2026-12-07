@@ -103,4 +103,3 @@ class CoMERDecoder(nn.Module):
             if done.all():
                 break
         return tokens
-
