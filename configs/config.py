@@ -33,8 +33,30 @@ def get_device():
     if torch.backends.mps.is_available():  # Apple GPU
         return torch.device("mps")
     return torch.device("cpu")
+"""
+------------------------------------------------------------------------
+TRAINING
+------------------------------------------------------------------------
+"""
+# Paths
+DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
+OUT_DIR = "./checkpoints"             # where vocab.txt, best.pt and last.pt are saved
+RESUME = False                        # continue training from OUT_DIR/last.pt if it exists
 
-""" 
+# Data
+MAX_HEIGHT = 256    # larger images are downscaled to fit
+MAX_WIDTH = 1024
+NORMALIZE = True    # standardize pixels with train mean/std
+
+# Optimization
+EPOCHS = 50
+BATCH_SIZE = 8
+LR = 1e-4
+WEIGHT_DECAY = 1e-4
+LABEL_SMOOTHING = 0.1
+GRAD_CLIP = 1.0
+
+"""
 ------------------------------------------------------------------------
 MODEL
 ------------------------------------------------------------------------
