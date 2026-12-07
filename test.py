@@ -8,7 +8,8 @@ from PIL import Image
 
 from configs.config import seed_everything
 from src.data.parser import parse_mathwriting_inkml, render_strokes_to_png
-from src.model.encoder import CoMEREncoder, EncoderWithTransformer
+from src.model.decoder import CoMERDecoder
+from src.model.encoder import CNNTransformerEncoder, CoMEREncoder
 
 """
 ------------------------------------------------------------------------
@@ -31,7 +32,7 @@ ENCODERS
 """
 
 both_encoders = pytest.mark.parametrize(
-    "encoder_cls", [CoMEREncoder, EncoderWithTransformer]
+    "encoder_cls", [CoMEREncoder, CNNTransformerEncoder]
 )
 
 
@@ -67,6 +68,82 @@ def test_encoder_parameters_all_get_gradients(encoder_cls):
 
     missing = [name for name, p in encoder.named_parameters() if p.grad is None]
     assert missing == []
+
+
+"""
+------------------------------------------------------------------------
+DECODER
+------------------------------------------------------------------------
+"""
+
+PAD, BOS, EOS = 0, 1, 2
+
+
+# A tiny decoder in eval mode (no dropout), plus fake encoder output for 2 images
+def make_decoder_and_features():
+    torch.manual_seed(0)
+    decoder = CoMERDecoder(vocab_size=20, d_model=32, nhead=4, num_layers=2).eval()
+    feat = torch.rand(2, 4, 6, 32)
+    mask = torch.zeros(2, 4, 6, dtype=torch.bool)
+    mask[1, :, 3:] = True  # right half of the second image is padding
+    return decoder, feat, mask
+
+
+@both_encoders
+def test_encoder_and_decoder_train_together(encoder_cls):
+    encoder = make_encoder(encoder_cls)
+    decoder, _, _ = make_decoder_and_features()
+    image_mask = torch.zeros(2, 64, 64, dtype=torch.bool)
+    tokens = torch.tensor([[BOS, 5, 6, 7], [BOS, 8, PAD, PAD]])
+
+    feat, mask = encoder(torch.rand(2, 1, 64, 64), image_mask)
+    logits = decoder(feat, mask, tokens)
+    logits.sum().backward()
+
+    assert logits.shape == (2, 4, 20)  # batch, tokens, vocab
+    assert logits.isfinite().all()
+    for model in (encoder, decoder):
+        missing = [name for name, p in model.named_parameters() if p.grad is None]
+        assert missing == []
+
+
+def test_decoder_cannot_see_future_tokens():
+    decoder, feat, mask = make_decoder_and_features()
+    tokens = torch.tensor([[BOS, 5, 6, 7], [BOS, 8, 9, 10]])
+    changed = tokens.clone()
+    changed[:, 3] = 15
+
+    before, after = decoder(feat, mask, tokens), decoder(feat, mask, changed)
+
+    assert torch.allclose(before[:, :3], after[:, :3], atol=1e-5)
+    assert not torch.allclose(before[:, 3], after[:, 3], atol=1e-5)
+
+
+def test_decoder_ignores_image_padding():
+    decoder, feat, mask = make_decoder_and_features()
+    tokens = torch.tensor([[BOS, 5, 6], [BOS, 8, 9]])
+    changed = feat.clone()
+    changed[mask] = 100.0
+
+    before, after = decoder(feat, mask, tokens), decoder(changed, mask, tokens)
+
+    assert torch.allclose(before, after, atol=1e-5)
+
+
+def test_greedy_decode_stops_at_max_len():
+    decoder, feat, mask = make_decoder_and_features()
+    torch.nn.init.zeros_(decoder.proj.weight)
+    decoder.proj.bias.data = torch.eye(20)[7]  # always predicts token 7, never EOS
+
+    assert decoder.greedy_decode(feat, mask, max_len=3).tolist() == [[BOS, 7, 7, 7]] * 2
+
+
+def test_greedy_decode_stops_at_eos():
+    decoder, feat, mask = make_decoder_and_features()
+    torch.nn.init.zeros_(decoder.proj.weight)
+    decoder.proj.bias.data = torch.eye(20)[EOS]  # always predicts EOS
+
+    assert decoder.greedy_decode(feat, mask, max_len=3).tolist() == [[BOS, EOS]] * 2
 
 
 """
