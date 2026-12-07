@@ -1,5 +1,7 @@
 from torch import nn
 
+from configs import config as cfg
+
 from .decoder import CoMERDecoder
 from .encoder import CoMEREncoder
 
@@ -7,8 +9,22 @@ from .encoder import CoMEREncoder
 class CoMER(nn.Module):
     def __init__(self, vocab_size, pad_idx):
         super().__init__()
-        self.encoder = CoMEREncoder()
-        self.decoder = CoMERDecoder(vocab_size, pad_idx=pad_idx)
+        self.encoder = CoMEREncoder(
+            d_model=cfg.D_MODEL,
+            growth_rate=cfg.GROWTH_RATE,
+            num_layers=cfg.DENSE_LAYERS,
+            reduction=cfg.REDUCTION,
+            dropout=cfg.ENC_DROPOUT,
+        )
+        self.decoder = CoMERDecoder(
+            vocab_size,
+            pad_idx=pad_idx,
+            d_model=cfg.D_MODEL,
+            nhead=cfg.DEC_HEADS,
+            num_layers=cfg.DEC_LAYERS,
+            dropout=cfg.DEC_DROPOUT,
+            max_len=cfg.MAX_LEN,
+        )
 
     def forward(self, images, image_mask, tgt_in):
         feat, mask = self.encoder(images, image_mask)

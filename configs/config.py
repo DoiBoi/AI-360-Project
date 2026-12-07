@@ -61,14 +61,20 @@ GRAD_CLIP = 1.0
 MODEL
 ------------------------------------------------------------------------
 """
-# Temporary skeleton
-class ModelConfig:
-    in_channels: int
-    num_classes: int
-    img_size: int
-    cnn_channels: tuple
-    embed_dim: int
-    num_heads: int
-    num_layers: int
-    mlp_ratio: float
-    dropout: float
+D_MODEL = 256           # feature size shared by encoder and decoder
+
+# DenseNet backbone (CoMER + hybrid)
+GROWTH_RATE = 24        # channels added by each dense layer
+DENSE_LAYERS = 16       # layers per dense block
+REDUCTION = 0.5         # channel compression in transition layers
+ENC_DROPOUT = 0.2
+
+# Transformer encoder (hybrid only)
+ENC_HEADS = 8
+ENC_LAYERS = 3
+
+# Decoder (CoMER + hybrid)
+DEC_HEADS = 8
+DEC_LAYERS = 3
+DEC_DROPOUT = 0.1
+MAX_LEN = 512           # longest token sequence the positional encoding supports
