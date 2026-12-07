@@ -1,7 +1,9 @@
-import torch
-import numpy as np
 from random import random
-import config.py as cfg
+
+import numpy as np
+import torch
+
+from configs import config as cfg
 
 SEED = cfg.SEED
 
