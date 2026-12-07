@@ -1,4 +1,5 @@
 import random
+import warnings
 
 import numpy as np
 import torch
@@ -21,6 +22,7 @@ def seed_everything(seed=SEED):
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     torch.use_deterministic_algorithms(True, warn_only=True)
+    warnings.filterwarnings("ignore", message=".*does not have a deterministic implementation.*")
 
 """ 
 ------------------------------------------------------------------------
@@ -43,17 +45,18 @@ DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
 FULL_DATA_DIR = "./data/mathwriting_full"
 FULL = False                          # train on FULL_DATA_DIR; train.py --full / --no-full overrides this
 OUT_DIR = "./checkpoints"             # vocab.txt, best.pt and last.pt are saved in OUT_DIR/<model>/
-RESUME = True                       # continue training from OUT_DIR/<model>/last.pt
+RESUME = False                       # continue training from OUT_DIR/<model>/last.pt
 
 # Data
 MAX_HEIGHT = 256    # larger images are downscaled to fit
 MAX_WIDTH = 1024
 NORMALIZE = True    # standardize pixels with train mean/std
-SCALE_AUG = (0.7, 1.4)  # random resize range for train images. None to disable
+SCALE_AUG = (0.7, 1.4)  # random resize range for train images. None to disable. (0.7, 1.4) is the range used in CoMER paper.
+NUM_WORKERS = 2 # DataLoader workers for train/valid/test. 0 = main process (debugging)
 
 # Optimization
 EPOCHS = 10
-BATCH_SIZE = 12
+BATCH_SIZE = 8
 LR = 1e-4
 WEIGHT_DECAY = 1e-4
 LABEL_SMOOTHING = 0.1
@@ -69,7 +72,7 @@ MIN_LR = 1e-6
 MODEL
 ------------------------------------------------------------------------
 """
-MODEL = "hybrid"         # "densenet" or "hybrid"; train.py --model overrides this
+MODEL = "hybrid"      # "densenet", "hybrid"
 D_MODEL = 256           # feature size shared by encoder and decoder
 
 # DenseNet backbone (densenet + hybrid)

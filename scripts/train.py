@@ -138,7 +138,8 @@ def main():
     # One folder per model and dataset, so runs don't overwrite each other
     out_dir = Path(cfg.OUT_DIR) / (f"{cfg.MODEL}_full" if cfg.FULL else cfg.MODEL)
     last_path = out_dir / "last.pt"
-    # Bail before anything is written to out_dir, so a typo'd path can't clobber a real run
+    
+    # Bail before anything is written to out_dir if resume is requested but last.pt doesn't exist
     if cfg.RESUME and not last_path.exists():
         sys.exit(f"RESUME is on but {last_path} doesn't exist.")
 
@@ -153,8 +154,10 @@ def main():
         scale_aug=cfg.SCALE_AUG,
         max_height=cfg.MAX_HEIGHT,
         max_width=cfg.MAX_WIDTH,
-        num_workers=8,
+        num_workers=cfg.NUM_WORKERS,
+        pin_memory=(device.type == "cuda")
     )
+
     train_ds = loaders["train"].dataset
     print(f"Vocab {len(vocab)} | train {len(train_ds)} | valid {len(loaders['valid'].dataset)}")
 

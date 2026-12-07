@@ -54,3 +54,7 @@ outputs/
 
 # macOS
 .DS_Store
+
+
+# Jupyer Notebook
+project-stuff-in-jupyter.ipynb
