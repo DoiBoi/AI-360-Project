@@ -1,5 +1,7 @@
 import argparse
 import sys
+import time
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -25,15 +27,22 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP
     training = optimizer is not None
     model.train(training)
     total_loss, total_tokens, correct_tokens, correct_seqs, num_seqs = 0.0, 0, 0, 0, 0
+    # Mixed precision on CUDA GPUs that support it; bfloat16 needs no gradient scaler
+    use_amp = device.type == "cuda" and torch.cuda.is_bf16_supported()
+    autocast = partial(torch.autocast, "cuda", dtype=torch.bfloat16, enabled=use_amp)
+    data_time, decode_time = 0.0, 0.0
+    start = batch_end = time.perf_counter()
 
     with torch.set_grad_enabled(training):
         for images, image_mask, labels in tqdm(loader, leave=False):
+            data_time += time.perf_counter() - batch_end  # time spent waiting on the DataLoader
             images, image_mask, labels = images.to(device), image_mask.to(device), labels.to(device)
             # Teacher forcing: feed <bos> y1 ... yn, predict y1 ... yn <eos>
             tgt_in, tgt_out = labels[:, :-1], labels[:, 1:]
 
-            logits = model(images, image_mask, tgt_in)  # (B, L, vocab)
-            loss = loss_fn(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+            with autocast():
+                logits = model(images, image_mask, tgt_in)  # (B, L, vocab)
+                loss = loss_fn(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
 
             if training:
                 optimizer.zero_grad()
@@ -51,15 +60,22 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP
 
             if not training:
                 # Free-running: the model reads back its own tokens, so one early mistake carries through.
-                preds = model.greedy_decode(images, image_mask, max_len=labels.size(1) - 1)
+                decode_start = time.perf_counter()
+                with autocast():
+                    preds = model.greedy_decode(images, image_mask, max_len=labels.size(1) - 1)
+                decode_time += time.perf_counter() - decode_start
                 width = max(preds.size(1), labels.size(1))
                 preds = F.pad(preds, (0, width - preds.size(1)), value=loss_fn.ignore_index)
                 padded_labels = F.pad(labels, (0, width - labels.size(1)), value=loss_fn.ignore_index)
                 correct_seqs += (preds == padded_labels).all(1).sum().item()
 
+            batch_end = time.perf_counter()
+
     metrics = {"loss": total_loss / total_tokens, "token_acc": correct_tokens / total_tokens}
+    metrics["time"], metrics["data_time"] = time.perf_counter() - start, data_time
     if not training:
         metrics["exp_rate"] = correct_seqs / num_seqs
+        metrics["decode_time"] = decode_time
     return metrics
 
 
@@ -137,6 +153,7 @@ def main():
         scale_aug=cfg.SCALE_AUG,
         max_height=cfg.MAX_HEIGHT,
         max_width=cfg.MAX_WIDTH,
+        num_workers=8,
     )
     train_ds = loaders["train"].dataset
     print(f"Vocab {len(vocab)} | train {len(train_ds)} | valid {len(loaders['valid'].dataset)}")
@@ -166,6 +183,11 @@ def main():
             f"epoch {epoch:3d} | lr {optimizer.param_groups[0]['lr']:.1e} "
             f"| train loss {train_m['loss']:.3f} | valid loss {valid_m['loss']:.3f} "
             f"| token acc {valid_m['token_acc']:.3f} | exp rate {valid_m['exp_rate']:.3f}"
+        )
+        print(
+            f"  time: train {train_m['time']:.0f}s (waiting on data {train_m['data_time']:.0f}s) "
+            f"| valid {valid_m['time']:.0f}s (waiting on data {valid_m['data_time']:.0f}s, "
+            f"greedy decode {valid_m['decode_time']:.0f}s)"
         )
 
         if valid_m["loss"] < best:

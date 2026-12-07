@@ -1,3 +1,4 @@
+import json
 import random
 import re
 from functools import partial
@@ -7,6 +8,10 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
+
+# A few full-dataset renders exceed PIL's decompression-bomb limit. They're our own parser's output and get
+# downscaled anyway, so turn the check off. Set at module level so DataLoader workers get it too.
+Image.MAX_IMAGE_PIXELS = None
 
 """
 ------------------------------------------------------------------------
@@ -138,6 +143,25 @@ def compute_mean_std(dataset: MathWritingDataset):
     return mean, (total_sq / count - mean**2) ** 0.5
 
 
+def cached_mean_std(dataset: MathWritingDataset, cache_path: Path):
+    """compute_mean_std, saved to disk and redone only if the images or size limits change."""
+    key = {
+        "num_images": len(dataset),
+        "num_bytes": sum(p.stat().st_size for p in dataset.png_paths),
+        "max_height": dataset.max_height,
+        "max_width": dataset.max_width,
+    }
+    if cache_path.exists():
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        if cache["key"] == key:
+            return cache["mean"], cache["std"]
+
+    print("Computing train mean/std (saved for later runs)...")
+    mean, std = compute_mean_std(dataset)
+    cache_path.write_text(json.dumps({"key": key, "mean": mean, "std": std}), encoding="utf-8")
+    return mean, std
+
+
 """
 ------------------------------------------------------------------------
 BATCHING
@@ -186,8 +210,9 @@ def build_dataloaders(data_root: Path, batch_size=8, num_workers=4, normalize=Fa
 
     pad_value = 0.0
     if normalize:
-        mean, std = compute_mean_std(
-            MathWritingDataset(data_root / "train", vocab, **dataset_kwargs)
+        mean, std = cached_mean_std(
+            MathWritingDataset(data_root / "train", vocab, **dataset_kwargs),
+            data_root / "mean_std.json",
         )
         dataset_kwargs.update(mean=mean, std=std)
         pad_value = -mean / std  # background (0) after normalization
@@ -202,6 +227,7 @@ def build_dataloaders(data_root: Path, batch_size=8, num_workers=4, normalize=Fa
             batch_size=batch_size,
             shuffle=(split == "train"),
             num_workers=num_workers,
+            persistent_workers=num_workers > 0,  # restarting workers every epoch is slow on Windows/macOS
             pin_memory=pin_memory,
             collate_fn=collate,
         )
