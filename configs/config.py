@@ -40,6 +40,8 @@ TRAINING
 """
 # Paths
 DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
+FULL_DATA_DIR = "./data/mathwriting_full"
+FULL = False                          # train on FULL_DATA_DIR; train.py --full / --no-full overrides this
 OUT_DIR = "./checkpoints"             # vocab.txt, best.pt and last.pt are saved in OUT_DIR/<model>/
 RESUME = False                        # continue training from OUT_DIR/<model>/last.pt
 

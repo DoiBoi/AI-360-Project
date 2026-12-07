@@ -100,12 +100,20 @@ def parse_args():
     parser.add_argument(
         "--model", choices=MODELS, default=cfg.MODEL, help="model to train (default: %(default)s, from config.py)"
     )
+    parser.add_argument(
+        "--full", action=argparse.BooleanOptionalAction, default=cfg.FULL, help="train on the full dataset"
+    )
     return parser.parse_args()
 
 
 def main():
-    cfg.MODEL = parse_args().model  # written back to cfg so checkpoints record the model actually used
-    out_dir = Path(cfg.OUT_DIR) / cfg.MODEL  # one folder per model, so runs don't overwrite each other
+    args = parse_args()
+    # Written back to cfg so checkpoints record what was actually used
+    cfg.MODEL, cfg.FULL = args.model, args.full
+    if cfg.FULL:
+        cfg.DATA_DIR = cfg.FULL_DATA_DIR
+    # One folder per model and dataset, so runs don't overwrite each other
+    out_dir = Path(cfg.OUT_DIR) / (f"{cfg.MODEL}_full" if cfg.FULL else cfg.MODEL)
     last_path = out_dir / "last.pt"
     # Bail before anything is written to out_dir, so a typo'd path can't clobber a real run
     if cfg.RESUME and not last_path.exists():
