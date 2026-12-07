@@ -41,7 +41,7 @@ TRAINING
 # Paths
 DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
 OUT_DIR = "./checkpoints"             # where vocab.txt, best.pt and last.pt are saved
-RESUME = False                        # continue training from OUT_DIR/last.pt if it exists
+RESUME = True                        # continue training from OUT_DIR/last.pt if it exists
 
 # Data
 MAX_HEIGHT = 256    # larger images are downscaled to fit
