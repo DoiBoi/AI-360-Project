@@ -7,6 +7,9 @@ from tqdm import tqdm
 from configs import config as cfg
 from src.data.dataset import build_dataloaders
 from src.model.comer import CoMER
+from src.model.hybrid import HybridCNNTransformer
+
+MODELS = {"comer": CoMER, "hybrid": HybridCNNTransformer}
 
 """
 ------------------------------------------------------------------------
@@ -109,7 +112,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     vocab.save(out_dir / "vocab.txt")
 
-    model = CoMER(vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
+    print("Model:", cfg.MODEL)
+    model = MODELS[cfg.MODEL](vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
     loss_fn = nn.CrossEntropyLoss(ignore_index=vocab.pad_idx, label_smoothing=cfg.LABEL_SMOOTHING)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.LR, weight_decay=cfg.WEIGHT_DECAY)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg.EPOCHS)

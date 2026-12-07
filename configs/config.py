@@ -61,6 +61,7 @@ GRAD_CLIP = 1.0
 MODEL
 ------------------------------------------------------------------------
 """
+MODEL = "comer"         # "comer" or "hybrid"
 D_MODEL = 256           # feature size shared by encoder and decoder
 
 # DenseNet backbone (CoMER + hybrid)
