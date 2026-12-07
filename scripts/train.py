@@ -67,7 +67,7 @@ def save_checkpoint(path: Path, model, optimizer, scheduler, epoch, best, train_
         {
             "model": model.state_dict(),
             "optimizer": optimizer.state_dict(),  # AdamW moment estimates, needed to resume training
-            "scheduler": scheduler.state_dict(),  # position in the cosine LR schedule
+            "scheduler": scheduler.state_dict(),  # plateau counter and best loss seen by the LR scheduler
             "epoch": epoch,
             "best": best,  # lowest valid loss so far, so resuming doesn't overwrite a better best.pt
             "config": {k: v for k, v in vars(cfg).items() if k.isupper()},  # settings used for this run
@@ -122,7 +122,9 @@ def main():
     model = MODELS[cfg.MODEL](vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
     loss_fn = nn.CrossEntropyLoss(ignore_index=vocab.pad_idx, label_smoothing=cfg.LABEL_SMOOTHING)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.LR, weight_decay=cfg.WEIGHT_DECAY)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg.EPOCHS)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="min", factor=cfg.LR_FACTOR, patience=cfg.LR_PATIENCE, min_lr=cfg.MIN_LR
+    )
 
     start_epoch, best = 1, float("inf")
     if cfg.RESUME:
@@ -133,9 +135,10 @@ def main():
     for epoch in range(start_epoch, cfg.EPOCHS + 1):
         train_m = run_epoch(model, loaders["train"], loss_fn, device, optimizer)
         valid_m = run_epoch(model, loaders["valid"], loss_fn, device)
-        scheduler.step()
+        scheduler.step(valid_m["loss"])
         print(
-            f"epoch {epoch:3d} | train loss {train_m['loss']:.3f} | valid loss {valid_m['loss']:.3f} "
+            f"epoch {epoch:3d} | lr {optimizer.param_groups[0]['lr']:.1e} "
+            f"| train loss {train_m['loss']:.3f} | valid loss {valid_m['loss']:.3f} "
             f"| token acc {valid_m['token_acc']:.3f} | exp rate {valid_m['exp_rate']:.3f}"
         )
 
