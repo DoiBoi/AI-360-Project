@@ -178,7 +178,7 @@ DATALOADERS
 ------------------------------------------------------------------------
 """
 
-def build_dataloaders(data_root: Path, batch_size=8, num_workers=0, normalize=False, scale_aug=None, **dataset_kwargs):
+def build_dataloaders(data_root: Path, batch_size=8, num_workers=4, normalize=False, scale_aug=None, pin_memory=True, **dataset_kwargs):
     data_root = Path(data_root)
     vocab = Vocab.from_dir(data_root / "train")
 
@@ -200,6 +200,7 @@ def build_dataloaders(data_root: Path, batch_size=8, num_workers=0, normalize=Fa
             batch_size=batch_size,
             shuffle=(split == "train"),
             num_workers=num_workers,
+            pin_memory=pin_memory,
             collate_fn=collate,
         )
     return loaders, vocab
