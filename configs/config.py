@@ -47,7 +47,7 @@ RESUME = False                        # continue training from OUT_DIR/last.pt i
 MAX_HEIGHT = 256    # larger images are downscaled to fit
 MAX_WIDTH = 1024
 NORMALIZE = True    # standardize pixels with train mean/std
-SCALE_AUG = (0.7, 1.4)  # random resize range for train images (as in CoMER); None to disable
+SCALE_AUG = (0.7, 1.4)  # random resize range for train images. None to disable
 
 # Optimization
 EPOCHS = 50
@@ -67,10 +67,10 @@ MIN_LR = 1e-6
 MODEL
 ------------------------------------------------------------------------
 """
-MODEL = "comer"         # "comer" or "hybrid"
+MODEL = "densenet"      # "densenet" or "hybrid"
 D_MODEL = 256           # feature size shared by encoder and decoder
 
-# DenseNet backbone (CoMER + hybrid)
+# DenseNet backbone (densenet + hybrid)
 GROWTH_RATE = 24        # channels added by each dense layer
 DENSE_LAYERS = 16       # layers per dense block
 REDUCTION = 0.5         # channel compression in transition layers
@@ -80,7 +80,7 @@ ENC_DROPOUT = 0.2
 ENC_HEADS = 8
 ENC_LAYERS = 3
 
-# Decoder (CoMER + hybrid)
+# Decoder (densenet + hybrid)
 DEC_HEADS = 8
 DEC_LAYERS = 3
 DEC_DROPOUT = 0.1

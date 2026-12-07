@@ -7,10 +7,10 @@ from tqdm import tqdm
 
 from configs import config as cfg
 from src.data.dataset import build_dataloaders
-from src.model.comer import CoMER
+from src.model.densenet import DenseNetTransformer
 from src.model.hybrid import HybridCNNTransformer
 
-MODELS = {"comer": CoMER, "hybrid": HybridCNNTransformer}
+MODELS = {"densenet": DenseNetTransformer, "hybrid": HybridCNNTransformer}
 
 """
 ------------------------------------------------------------------------

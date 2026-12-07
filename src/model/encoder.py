@@ -5,7 +5,7 @@ from torch import Tensor, nn
 
 """ 
 ------------------------------------------------------------------------
-CoMER STYLE ENCODER 
+DENSENET BACKBONE
 ------------------------------------------------------------------------
 """
 
@@ -127,7 +127,7 @@ ENCODERS
 ------------------------------------------------------------------------
 """
 
-class CoMEREncoder(nn.Module):
+class DenseNetEncoder(nn.Module):
     """DenseNet -> 1x1 proj to d_model -> 2D pos enc -> LayerNorm."""
     def __init__(self, d_model=256, growth_rate=24, num_layers=16, reduction=0.5, dropout=0.2):
         super().__init__()

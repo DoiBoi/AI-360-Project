@@ -2,7 +2,7 @@ from torch import nn
 
 from configs import config as cfg
 
-from .decoder import CoMERDecoder
+from .decoder import TransformerTokenDecoder
 from .encoder import CNNTransformerEncoder
 
 
@@ -18,7 +18,7 @@ class HybridCNNTransformer(nn.Module):
             nhead=cfg.ENC_HEADS,
             num_transformer_layers=cfg.ENC_LAYERS,
         )
-        self.decoder = CoMERDecoder(
+        self.decoder = TransformerTokenDecoder(
             vocab_size,
             pad_idx=pad_idx,
             d_model=cfg.D_MODEL,
