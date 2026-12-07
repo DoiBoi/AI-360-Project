@@ -40,8 +40,8 @@ TRAINING
 """
 # Paths
 DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
-OUT_DIR = "./checkpoints"             # where vocab.txt, best.pt and last.pt are saved
-RESUME = False                        # continue training from OUT_DIR/last.pt if it exists
+OUT_DIR = "./checkpoints"             # vocab.txt, best.pt and last.pt are saved in OUT_DIR/<model>/
+RESUME = False                        # continue training from OUT_DIR/<model>/last.pt
 
 # Data
 MAX_HEIGHT = 256    # larger images are downscaled to fit
@@ -67,7 +67,7 @@ MIN_LR = 1e-6
 MODEL
 ------------------------------------------------------------------------
 """
-MODEL = "hybrid"         # "comer" or "hybrid"
+MODEL = "hybrid"         # "densenet" or "hybrid"; train.py --model overrides this
 D_MODEL = 256           # feature size shared by encoder and decoder
 
 # DenseNet backbone (densenet + hybrid)

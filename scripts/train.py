@@ -1,3 +1,4 @@
+import argparse
 import sys
 from pathlib import Path
 
@@ -94,8 +95,17 @@ MAIN
 ------------------------------------------------------------------------
 """
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Train a model; other settings come from configs/config.py.")
+    parser.add_argument(
+        "--model", choices=MODELS, default=cfg.MODEL, help="model to train (default: %(default)s, from config.py)"
+    )
+    return parser.parse_args()
+
+
 def main():
-    out_dir = Path(cfg.OUT_DIR)
+    cfg.MODEL = parse_args().model  # written back to cfg so checkpoints record the model actually used
+    out_dir = Path(cfg.OUT_DIR) / cfg.MODEL  # one folder per model, so runs don't overwrite each other
     last_path = out_dir / "last.pt"
     # Bail before anything is written to out_dir, so a typo'd path can't clobber a real run
     if cfg.RESUME and not last_path.exists():
