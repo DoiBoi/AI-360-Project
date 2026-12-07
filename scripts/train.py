@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import torch
@@ -7,6 +8,9 @@ from tqdm import tqdm
 from configs import config as cfg
 from src.data.dataset import build_dataloaders
 from src.model.comer import CoMER
+from src.model.hybrid import HybridCNNTransformer
+
+MODELS = {"comer": CoMER, "hybrid": HybridCNNTransformer}
 
 """
 ------------------------------------------------------------------------
@@ -91,6 +95,12 @@ MAIN
 """
 
 def main():
+    out_dir = Path(cfg.OUT_DIR)
+    last_path = out_dir / "last.pt"
+    # Bail before anything is written to out_dir, so a typo'd path can't clobber a real run
+    if cfg.RESUME and not last_path.exists():
+        sys.exit(f"RESUME is on but {last_path} doesn't exist.")
+
     cfg.seed_everything(cfg.SEED)
     device = cfg.get_device()
     print("Device:", device)
@@ -105,23 +115,20 @@ def main():
     train_ds = loaders["train"].dataset
     print(f"Vocab {len(vocab)} | train {len(train_ds)} | valid {len(loaders['valid'].dataset)}")
 
-    out_dir = Path(cfg.OUT_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
     vocab.save(out_dir / "vocab.txt")
 
-    model = CoMER(vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
+    print("Model:", cfg.MODEL)
+    model = MODELS[cfg.MODEL](vocab_size=len(vocab), pad_idx=vocab.pad_idx).to(device)
     loss_fn = nn.CrossEntropyLoss(ignore_index=vocab.pad_idx, label_smoothing=cfg.LABEL_SMOOTHING)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.LR, weight_decay=cfg.WEIGHT_DECAY)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg.EPOCHS)
 
     start_epoch, best = 1, float("inf")
-    last_path = out_dir / "last.pt"
-    if cfg.RESUME and last_path.exists():
+    if cfg.RESUME:
         done, best = load_checkpoint(last_path, model, optimizer, scheduler, device)
         start_epoch = done + 1
         print(f"Resumed from epoch {done} (best valid loss {best:.3f})")
-    elif cfg.RESUME:
-        print(f"RESUME is on but {last_path} doesn't exist; starting from scratch")
 
     for epoch in range(start_epoch, cfg.EPOCHS + 1):
         train_m = run_epoch(model, loaders["train"], loss_fn, device, optimizer)
