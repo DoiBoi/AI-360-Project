@@ -1,3 +1,4 @@
+import random
 import re
 from pathlib import Path
 
@@ -86,6 +87,7 @@ class MathWritingDataset(Dataset):
         max_width=1024,
         mean=None,
         std=None,
+        scale_aug=None,
     ):
         self.png_paths = sorted(Path(split_dir).glob("*.png"))
         self.vocab = vocab
@@ -93,6 +95,7 @@ class MathWritingDataset(Dataset):
         self.max_width = max_width
         self.mean = mean
         self.std = std
+        self.scale_aug = scale_aug  # (lo, hi) random resize factor, or None to disable
 
     def __len__(self):
         return len(self.png_paths)
@@ -101,9 +104,11 @@ class MathWritingDataset(Dataset):
         png_path = self.png_paths[idx]
         img = Image.open(png_path).convert("L")
 
-        # Only downscale oversized images; upscaling would undo the parser's consistent stroke scale
-        ratio = min(1.0, self.max_height / img.height, self.max_width / img.width)
-        if ratio < 1.0:
+        # Random rescale (CoMER-style) so the model sees varied stroke sizes; train split only
+        ratio = random.uniform(*self.scale_aug) if self.scale_aug else 1.0
+        # Without augmentation, only downscale oversized images; upscaling would undo the parser's consistent stroke scale
+        ratio = min(ratio, self.max_height / img.height, self.max_width / img.width)
+        if ratio != 1.0:
             new_size = (
                 max(1, round(img.width * ratio)),
                 max(1, round(img.height * ratio)),
@@ -173,7 +178,7 @@ DATALOADERS
 ------------------------------------------------------------------------
 """
 
-def build_dataloaders(data_root: Path, batch_size=8, num_workers=0, normalize=False, **dataset_kwargs):
+def build_dataloaders(data_root: Path, batch_size=8, num_workers=0, normalize=False, scale_aug=None, **dataset_kwargs):
     data_root = Path(data_root)
     vocab = Vocab.from_dir(data_root / "train")
 
@@ -188,7 +193,8 @@ def build_dataloaders(data_root: Path, batch_size=8, num_workers=0, normalize=Fa
     collate = make_collate_fn(vocab.pad_idx, pad_value)
     loaders = {}
     for split in ["train", "valid", "test"]:
-        ds = MathWritingDataset(data_root / split, vocab, **dataset_kwargs)
+        aug = scale_aug if split == "train" else None
+        ds = MathWritingDataset(data_root / split, vocab, scale_aug=aug, **dataset_kwargs)
         loaders[split] = DataLoader(
             ds,
             batch_size=batch_size,

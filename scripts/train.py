@@ -109,6 +109,7 @@ def main():
         cfg.DATA_DIR,
         batch_size=cfg.BATCH_SIZE,
         normalize=cfg.NORMALIZE,
+        scale_aug=cfg.SCALE_AUG,
         max_height=cfg.MAX_HEIGHT,
         max_width=cfg.MAX_WIDTH,
     )

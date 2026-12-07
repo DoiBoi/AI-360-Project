@@ -47,6 +47,7 @@ RESUME = False                        # continue training from OUT_DIR/last.pt i
 MAX_HEIGHT = 256    # larger images are downscaled to fit
 MAX_WIDTH = 1024
 NORMALIZE = True    # standardize pixels with train mean/std
+SCALE_AUG = (0.7, 1.4)  # random resize range for train images (as in CoMER); None to disable
 
 # Optimization
 EPOCHS = 50
