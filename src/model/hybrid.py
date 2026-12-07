@@ -1,3 +1,4 @@
+import torch
 from torch import nn
 
 from configs import config as cfg
@@ -31,3 +32,8 @@ class HybridCNNTransformer(nn.Module):
     def forward(self, images, image_mask, tgt_in):
         feat, mask = self.encoder(images, image_mask)
         return self.decoder(feat, mask, tgt_in)
+
+    @torch.no_grad()
+    def greedy_decode(self, images, image_mask, max_len=200):
+        feat, mask = self.encoder(images, image_mask)
+        return self.decoder.greedy_decode(feat, mask, max_len)
