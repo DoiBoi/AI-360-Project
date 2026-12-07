@@ -7,10 +7,10 @@ from tqdm import tqdm
 
 from configs import config as cfg
 from src.data.dataset import build_dataloaders
-from src.model.comer import CoMER
+from src.model.densenet import DenseNetTransformer
 from src.model.hybrid import HybridCNNTransformer
 
-MODELS = {"comer": CoMER, "hybrid": HybridCNNTransformer}
+MODELS = {"densenet": DenseNetTransformer, "hybrid": HybridCNNTransformer}
 
 """
 ------------------------------------------------------------------------
@@ -109,6 +109,7 @@ def main():
         cfg.DATA_DIR,
         batch_size=cfg.BATCH_SIZE,
         normalize=cfg.NORMALIZE,
+        scale_aug=cfg.SCALE_AUG,
         max_height=cfg.MAX_HEIGHT,
         max_width=cfg.MAX_WIDTH,
     )

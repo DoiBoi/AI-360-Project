@@ -3,7 +3,7 @@ from torch import Tensor, nn
 
 """ 
 ------------------------------------------------------------------------
-CoMER STYLE DECODER 
+DECODER BLOCKS 
 ------------------------------------------------------------------------
 """
 
@@ -36,11 +36,6 @@ class WordEmbedding(nn.Module):
         return self.norm(self.pos_enc(self.embed_norm(self.embed(tokens))))
 
 
-""" 
-------------------------------------------------------------------------
-CUSTOM DECODER BLOCKS
-------------------------------------------------------------------------
-"""
 class TransformerDecoderBlock(nn.Module):
     """Stack of pre-norm decoder layers: causal self-attn -> cross-attn over image feat -> FFN."""
 
@@ -57,21 +52,13 @@ class TransformerDecoderBlock(nn.Module):
             tgt_key_padding_mask=tgt_pad_mask, memory_key_padding_mask=memory_pad_mask,
         )
 
-
-# CoMER: Attention Refinement Module (ARM) / coverage attention.
-# CoMER replaces the plain cross-attn with one that subtracts a coverage term built from the
-# cumulative sum of past attention weights (conv over the (h, w) map). nn.TransformerDecoderLayer
-# doesn't expose its attention weights, so this needs a custom decoder layer with its own
-# nn.MultiheadAttention for cross-attn.
-
-
 """ 
 ------------------------------------------------------------------------
 DECODERS
 ------------------------------------------------------------------------
 """
 
-class CoMERDecoder(nn.Module):
+class TransformerTokenDecoder(nn.Module):
     """Token embed + 1D pos enc -> Transformer decoder over flattened image feat -> vocab logits."""
 
     def __init__(self, vocab_size: int, pad_idx=0, bos_idx=1, eos_idx=2, d_model=256, nhead=8, num_layers=3, dropout=0.1, max_len=512):

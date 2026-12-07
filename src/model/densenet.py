@@ -2,21 +2,21 @@ from torch import nn
 
 from configs import config as cfg
 
-from .decoder import CoMERDecoder
-from .encoder import CoMEREncoder
+from .decoder import TransformerTokenDecoder
+from .encoder import DenseNetEncoder
 
 
-class CoMER(nn.Module):
+class DenseNetTransformer(nn.Module):
     def __init__(self, vocab_size, pad_idx):
         super().__init__()
-        self.encoder = CoMEREncoder(
+        self.encoder = DenseNetEncoder(
             d_model=cfg.D_MODEL,
             growth_rate=cfg.GROWTH_RATE,
             num_layers=cfg.DENSE_LAYERS,
             reduction=cfg.REDUCTION,
             dropout=cfg.ENC_DROPOUT,
         )
-        self.decoder = CoMERDecoder(
+        self.decoder = TransformerTokenDecoder(
             vocab_size,
             pad_idx=pad_idx,
             d_model=cfg.D_MODEL,
