@@ -108,6 +108,17 @@ class ImgPosEnc(nn.Module):
 CUSTOM ENCODER BLOCKS
 ------------------------------------------------------------------------
 """
+class TransformerEncoderBlock(nn.Module):
+    def __init__(self, d_model=256, nhead=8, num_layers=3, dropout=0.1):
+        super().__init__()
+        layer = nn.TransformerEncoderLayer(d_model, nhead, dim_feedforward=4 * d_model, dropout=dropout, batch_first=True, norm_first=True)
+        self.encoder = nn.TransformerEncoder(layer, num_layers, norm=nn.LayerNorm(d_model))
+
+    def forward(self, x, mask):  # x: (B, C, H, W), mask: (B, H, W), True = padding
+        B, C, H, W = x.shape
+        x = x.flatten(2).transpose(1, 2)  # (B, H*W, C)
+        x = self.encoder(x, src_key_padding_mask=mask.flatten(1))
+        return x.transpose(1, 2).reshape(B, C, H, W)
 
 
 """ 
@@ -129,6 +140,23 @@ class CoMEREncoder(nn.Module):
         feat, mask = self.backbone(images, image_mask)
         feat = self.proj(feat).permute(0, 2, 3, 1)  # (B, h, w, d_model)
         feat = self.norm(self.pos_enc(feat, mask))
-        return feat, mask  # decoder: feat.flatten(1, 2) -> (B, h*w, d), mask.flatten(1)
+        return feat, mask
 
 
+
+class EncoderWithTransformer(nn.Module):
+    """DenseNet -> 1x1 proj to d_model -> 2D pos enc -> LayerNorm -> Transformer encoder."""
+    def __init__(self, d_model=256, growth_rate=24, num_layers=16, reduction=0.5, dropout=0.2, nhead=8, num_transformer_layers=3):
+        super().__init__()
+        self.backbone = DenseNet(growth_rate, num_layers, reduction, dropout)
+        self.proj = nn.Conv2d(self.backbone.out_channels, d_model, 1)
+        self.pos_enc = ImgPosEnc(d_model)
+        self.norm = nn.LayerNorm(d_model)
+        self.transformer = TransformerEncoderBlock(d_model, nhead, num_transformer_layers, dropout)
+
+    def forward(self, images: Tensor, image_mask: Tensor):
+        feat, mask = self.backbone(images, image_mask)
+        feat = self.proj(feat).permute(0, 2, 3, 1)  # (B, h, w, d_model)
+        feat = self.norm(self.pos_enc(feat, mask))
+        feat = self.transformer(feat.permute(0, 3, 1, 2), mask)  # (B, d_model, h, w)
+        return feat.permute(0, 2, 3, 1), mask
