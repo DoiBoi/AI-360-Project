@@ -41,7 +41,7 @@ TRAINING
 # Paths
 DATA_DIR = "./data/mini_mathwriting"  # folder with train/valid/test splits
 OUT_DIR = "./checkpoints"             # where vocab.txt, best.pt and last.pt are saved
-RESUME = True                        # continue training from OUT_DIR/last.pt if it exists
+RESUME = False                        # continue training from OUT_DIR/last.pt if it exists
 
 # Data
 MAX_HEIGHT = 256    # larger images are downscaled to fit
@@ -61,7 +61,7 @@ GRAD_CLIP = 1.0
 MODEL
 ------------------------------------------------------------------------
 """
-MODEL = "comer"         # "comer" or "hybrid"
+MODEL = "hybrid"         # "comer" or "hybrid"
 D_MODEL = 256           # feature size shared by encoder and decoder
 
 # DenseNet backbone (CoMER + hybrid)
