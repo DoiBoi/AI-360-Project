@@ -57,4 +57,5 @@ outputs/
 
 
 # Jupyer Notebook
+/notebooks
 project-stuff-in-jupyter.ipynb

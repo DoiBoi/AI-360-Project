@@ -103,9 +103,28 @@ def save_checkpoint(path: Path, model, optimizer, scheduler, epoch, best, train_
     )
 
 
+# Settings that may change between a run and its resume; any other difference aborts the resume
+RESUMABLE_KEYS = {"EPOCHS", "RESUME", "OUT_DIR", "NUM_WORKERS"}
+
+
+def check_resume_config(saved: dict):
+    """Exit if the current config differs from the checkpoint's in anything outside RESUMABLE_KEYS."""
+    current = {k: v for k, v in vars(cfg).items() if k.isupper()}
+    # Keys only one side has (e.g. a setting added to config.py after the checkpoint) can't be compared
+    diffs = [
+        f"  {k}: checkpoint {saved[k]!r} -> now {current[k]!r}"
+        for k in sorted(saved.keys() & current.keys() - RESUMABLE_KEYS)
+        if saved[k] != current[k]
+    ]
+    if diffs:
+        sys.exit("Config differs from the checkpoint being resumed:\n" + "\n".join(diffs)
+                 + "\nRestore these settings, or set RESUME = False to start a new run.")
+
+
 def load_checkpoint(path: Path, model, optimizer, scheduler, device):
     """Restore training state in place; returns (last finished epoch, best valid loss)."""
     ckpt = torch.load(path, map_location=device)
+    check_resume_config(ckpt["config"])
     model.load_state_dict(ckpt["model"])
     optimizer.load_state_dict(ckpt["optimizer"])
     scheduler.load_state_dict(ckpt["scheduler"])
