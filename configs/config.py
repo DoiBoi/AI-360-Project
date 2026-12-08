@@ -56,7 +56,7 @@ NUM_WORKERS = 2 # DataLoader workers for train/valid/test. 0 = main process (deb
 
 # Optimization
 EPOCHS = 10
-BATCH_SIZE = 8
+BATCH_SIZE = 12
 LR = 1e-4
 WEIGHT_DECAY = 1e-4
 LABEL_SMOOTHING = 0.1
