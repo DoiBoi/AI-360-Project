@@ -1,4 +1,5 @@
 import argparse
+import csv
 import sys
 import time
 from functools import partial
@@ -103,6 +104,32 @@ def save_checkpoint(path: Path, model, optimizer, scheduler, epoch, best, train_
     )
 
 
+# Per-epoch metrics written to OUT_DIR/<model>/history.csv, for plotting training curves
+HISTORY_FIELDS = ["epoch", "lr", "train_loss", "train_token_acc", "valid_loss", "valid_token_acc", "valid_exp_rate"]
+
+
+def start_history(path: Path, start_epoch: int):
+    """New run: write a fresh header. Resume: drop rows past the last finished epoch so none repeat."""
+    rows = []
+    if start_epoch > 1 and path.exists():
+        with open(path, newline="") as f:
+            rows = [r for r in csv.DictReader(f) if int(r["epoch"]) < start_epoch]
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, HISTORY_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def append_history(path: Path, epoch, lr, train_m, valid_m):
+    with open(path, "a", newline="") as f:
+        csv.DictWriter(f, HISTORY_FIELDS).writerow({
+            "epoch": epoch, "lr": lr,
+            "train_loss": train_m["loss"], "train_token_acc": train_m["token_acc"],
+            "valid_loss": valid_m["loss"], "valid_token_acc": valid_m["token_acc"],
+            "valid_exp_rate": valid_m["exp_rate"],
+        })
+
+
 # Settings that may change between a run and its resume; any other difference aborts the resume
 RESUMABLE_KEYS = {"EPOCHS", "RESUME", "OUT_DIR", "NUM_WORKERS"}
 
@@ -196,6 +223,8 @@ def main():
         done, best = load_checkpoint(last_path, model, optimizer, scheduler, device)
         start_epoch = done + 1
         print(f"Resumed from epoch {done} (best valid loss {best:.3f})")
+    history_path = out_dir / "history.csv"
+    start_history(history_path, start_epoch)
 
     for epoch in range(start_epoch, cfg.EPOCHS + 1):
         train_m = run_epoch(model, loaders["train"], loss_fn, device, optimizer)
@@ -219,6 +248,7 @@ def main():
 
         # Every epoch, so a crash loses at most one epoch
         save_checkpoint(last_path, model, optimizer, scheduler, epoch, best, train_ds, valid_m)
+        append_history(history_path, epoch, optimizer.param_groups[0]["lr"], train_m, valid_m)
 
 
 if __name__ == "__main__":
