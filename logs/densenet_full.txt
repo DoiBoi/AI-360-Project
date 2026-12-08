@@ -1,0 +1,10 @@
+Resumed from epoch 1 (best valid loss 1.151); epoch 1's line was not in the saved output.
+epoch   2 | lr 1.0e-04 | train loss 1.065 | valid loss 1.057 | token acc 0.947 | exp rate 0.517
+epoch   3 | lr 1.0e-04 | train loss 1.018 | valid loss 1.068 | token acc 0.944 | exp rate 0.474
+epoch   4 | lr 1.0e-04 | train loss 0.991 | valid loss 1.025 | token acc 0.954 | exp rate 0.551
+epoch   5 | lr 1.0e-04 | train loss 0.975 | valid loss 0.999 | token acc 0.963 | exp rate 0.615
+epoch   6 | lr 1.0e-04 | train loss 0.963 | valid loss 0.996 | token acc 0.963 | exp rate 0.611
+epoch   7 | lr 1.0e-04 | train loss 0.955 | valid loss 0.987 | token acc 0.966 | exp rate 0.634
+epoch   8 | lr 1.0e-04 | train loss 0.948 | valid loss 0.983 | token acc 0.967 | exp rate 0.647
+epoch   9 | lr 1.0e-04 | train loss 0.942 | valid loss 0.976 | token acc 0.969 | exp rate 0.660
+epoch  10 | lr 1.0e-04 | train loss 0.937 | valid loss 0.977 | token acc 0.969 | exp rate 0.659
