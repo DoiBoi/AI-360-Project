@@ -63,22 +63,15 @@ This template is for guidance, and you can decide the exact details to include, 
 
 % ==================================================
 \begin{abstract}
-\noindent
-Provide a short summary of your project. Approximately 5-7 sentences in length total -- think of this as an abstract of the paper. 
 
-\begin{itemize}[noitemsep]
-    \item What problem were you trying to solve? [1 sentence]
-    \item Why is it interesting / important? [1 sentence]
-    \item How does it relate to prior work / what was learned in class? [1 sentence]
-    \item What did you find? What did key experimental results shown? [~2 sentences]
-\end{itemize}
 \blue{
 In this project, we aim to convert images of handwritten mathematical expressions into accurate
 \LaTeX{} code. This problem matters because students often work through math on paper, and
 retyping every expression by hand to digitize it is slow and error-prone. Our approach builds on
 the encoder--decoder architectures covered in class, using a convolutional encoder to extract visual
 features and an attention-based decoder to generate \LaTeX{} tokens, following prior work on
-image-to-markup generation and datasets such as CROHME.
+image-to-markup generation and datasets such as CROHME.\\
+
 
 [STILL HAVE TO DO: Summarize findings and analysis in 1-2 sentences.]
 
@@ -89,7 +82,7 @@ image-to-markup generation and datasets such as CROHME.
 \section{Group Composition}
 
 \begin{center}
-\begin{tabularx}{\textwidth}{l l}
+\begin{tabularx}{\textwidth}{X l}
     \toprule
     \textbf{Team Member} &
     \textbf{Student ID} \\
@@ -115,17 +108,10 @@ Describe the problem that your project was aiming to address in 1 paragraph and 
 
 Summarize your findings and analysis in 1-2 sentences.
 
+\blue{STILL HAVE TO DO: Summarize findings and analysis in 1-2 sentences.}
+
 % ==================================================
 \section{Related Work and Background}
-
-Briefly discuss relevant prior work, existing methods, and
-approaches related to your problem. Identify the most relevant paper(s).
-
-\begin{itemize}[noitemsep]
-    \item How did your proposed project relate to existing work.
-    \item Which specific methods or ideas you built on and from where?
-    \item In which ways, if any, did you modify those methods? 
-\end{itemize}
 
 \blue{
     Most modern approaches to handwritten math recognition use an encoder--decoder framework.
@@ -144,17 +130,6 @@ approaches related to your problem. Identify the most relevant paper(s).
 
 % ==================================================
 \section{Proposed Model and Methodology}\label{sec:method}
-
-Describe your approach (this need to include a full definition of the model, training objectives/loses, design, etc.). This may include figures, like architectural design(s), and needs to have enough detail for someone who is reasonably versed in deep learning to understand without needing to read relevant references. In other words, if you are building on an existing approach, this may require a short summary of it first. 
-
-The following information needs to be clear: 
-\begin{itemize} [noitemsep]
-    \item Input representation and preprocessing, including dimensionality of the data. 
-    \item Model architecture and key components.
-    \item Training objective or loss function, if applicable.
-    \item Inference procedure.
-\end{itemize}
-Clearly identify what you built yourself vs. what you borrowed from prior work, including, whether you trained models from scratch, fine-tuned them or something else.
 
 \blue{
     We treat handwritten math recognition as image-to-sequence translation: given an image $x$ of a
@@ -212,14 +187,6 @@ Clearly identify what you built yourself vs. what you borrowed from prior work, 
 % ==================================================
 \section{Experiments and Analysis}
 
-{\bf Datasets.} Describe the datasets you used for training, validation, and testing. Specify:
-\begin{itemize}[noitemsep]
-    \item Dataset name and source (include a URL or citation).
-    \item Sizes (number of samples) of the train, validation, test splits.  
-    \item Any preprocessing or data augmentation required.
-    \item Access restrictions, licensing, or computational considerations.
-\end{itemize}
-
 \blue{
     \textbf{Dataset Details:} The MathWriting dataset~\cite{gervais2024mathwriting} consists of 230k real plus about
     400k synthetic expressions, with official train/val/test splits. It contains both handwritten 
@@ -231,31 +198,17 @@ Clearly identify what you built yourself vs. what you borrowed from prior work, 
     we render all 253k human-written samples to PNG once before training. On our RTX 3070, one epoch over the full
     training set takes about 53 minutes, plus about 5 minutes for validation.
 
+
     \textbf{Preprocessing:} We rendered the strokes into grayscale images, scaled to a median stroke size of 32 pixels, and applied random resizing during training. 
     Images larger than 256x1024 pixels were downscaled. Labels were tokenized into LaTeX commands, escaped symbols, and single characters.
-}
 
-{\bf Baselines and Metrics.} Describe how you will determine whether your approach is successful. Specify:
-\begin{itemize}[noitemsep]
-    \item Baseline methods or reference models.
-    \item Evaluation metrics appropriate to the task.
-\end{itemize}
 
-\blue{
     \textbf{Baselines:} We compare our hybrid encoder model against the DenseNet-only encoder, which follows the design of BTTR and CoMER.
-    
+
+
     \textbf{Metrics:} We report expression recognition rate (ExpRate), the fraction of predicted sequences that exactly match the ground truth, 
     and token-level accuracy.
-}
 
-{\bf Evaluation.} Describe the experiments you conducted. 
-\begin{itemize}[noitemsep]
-    \item Describe experimental setup
-    \item Report results in appropriate formats (e.g., tables, plots, etc.). 
-    \item Visualize qualitative results if appropriate.
-\end{itemize}
-
-\blue{
     \textbf{Experimental setup:} We train both models (the DenseNet-only baseline and our hybrid
     CNN + Transformer encoder) under identical settings, so that the only difference between them is
     the 3 Transformer encoder layers. We use two training sets. 
@@ -284,15 +237,16 @@ Clearly identify what you built yourself vs. what you borrowed from prior work, 
 
     \begin{table}[h]
     \centering
+    \small
     \begin{tabular}{l l c c c c}
         \toprule
         \textbf{Model} & \textbf{Train data} & \textbf{Epochs} & \textbf{Params} &
         \textbf{Token Acc.\ (\%)} & \textbf{ExpRate (\%)} \\
         \midrule
-        DenseNet (baseline) & \small{Mini Mathwriting}  & 50 & 6.5M & 88.4 & 28.9 \\
-        Hybrid (ours)       & \small{Mini Mathwriting}  & 50 & 8.8M & 88.2 & 28.9 \\
-        DenseNet (baseline) & \small{Full Mathwriting}  & 10 & 6.5M & 96.9 & 66.0 \\
-        Hybrid (ours)       & \small{Full Mathwriting}  & \blue{--} & 8.8M & \blue{--} & \blue{--} \\
+        DenseNet (baseline) & Mini MathWriting  & 50 & 6.5M & 88.4 & 28.9 \\
+        Hybrid (ours)       & Mini MathWriting  & 50 & 8.8M & 88.2 & 28.9 \\
+        DenseNet (baseline) & Full MathWriting  & 10 & 6.5M & 96.9 & 66.0 \\
+        Hybrid (ours)       & Full MathWriting  & \blue{--} & 8.8M & \blue{--} & \blue{--} \\
         \bottomrule
     \end{tabular}
     \caption{Recognition results on the MathWriting validation split.}
@@ -312,14 +266,12 @@ Clearly identify what you built yourself vs. what you borrowed from prior work, 
         \includegraphics[width=\textwidth]{figures/training_curves_mini.pdf}
         \caption{Training curves on the mini MathWriting split (4{,}000 training images). Dashed lines
         are training metrics and solid lines are validation metrics. Token accuracy is measured with
-        teacher forcing; ExpRate uses greedy decoding.}
+        teacher forcing. ExpRate uses greedy decoding.}
         \label{fig:curves_mini}
     \end{figure}
     
-    \textbf{NOTE:} We have not yet finished training the hybrid model on the full MathWriting dataset, so those results 
-    are left blank in Table~\ref{tab:results} and have not been plotted.
 
-    \textbf{Qualitative results:} [Still have to show test images with the ground-truth \LaTeX{} and
+    \textbf{Qualitative results:} [STILL HAVE TO SHOW test images with the ground-truth \LaTeX{} and
     each model's prediction (one success and one failure)]
 }
 
@@ -345,8 +297,6 @@ Write a short paragraph describing your project experience and reflecting on it.
 
 % ==================================================
 \section{Division of Work}
-
-Describe who did what on the team. 
 
 \begin{center}
 \begin{tabularx}{\textwidth}{l X X}
