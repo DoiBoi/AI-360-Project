@@ -6,10 +6,13 @@ import pytest
 import torch
 from PIL import Image
 
+from configs import config as cfg
 from configs.config import seed_everything
 from src.data.parser import parse_mathwriting_inkml, render_strokes_to_png
-from src.model.decoder import CoMERDecoder
-from src.model.encoder import CNNTransformerEncoder, CoMEREncoder
+from src.model.decoder import TransformerTokenDecoder
+from src.model.encoder import CNNTransformerEncoder, DenseNetEncoder
+from src.model.densenet import DenseNetTransformer
+from src.model.hybrid import HybridCNNTransformer
 
 """
 ------------------------------------------------------------------------
@@ -32,7 +35,7 @@ ENCODERS
 """
 
 both_encoders = pytest.mark.parametrize(
-    "encoder_cls", [CoMEREncoder, CNNTransformerEncoder]
+    "encoder_cls", [DenseNetEncoder, CNNTransformerEncoder]
 )
 
 
@@ -82,7 +85,7 @@ PAD, BOS, EOS = 0, 1, 2
 # A tiny decoder in eval mode (no dropout), plus fake encoder output for 2 images
 def make_decoder_and_features():
     torch.manual_seed(0)
-    decoder = CoMERDecoder(vocab_size=20, d_model=32, nhead=4, num_layers=2).eval()
+    decoder = TransformerTokenDecoder(vocab_size=20, d_model=32, nhead=4, num_layers=2).eval()
     feat = torch.rand(2, 4, 6, 32)
     mask = torch.zeros(2, 4, 6, dtype=torch.bool)
     mask[1, :, 3:] = True  # right half of the second image is padding
@@ -144,6 +147,104 @@ def test_greedy_decode_stops_at_eos():
     decoder.proj.bias.data = torch.eye(20)[EOS]  # always predicts EOS
 
     assert decoder.greedy_decode(feat, mask, max_len=3).tolist() == [[BOS, EOS]] * 2
+
+
+"""
+------------------------------------------------------------------------
+FULL MODELS
+------------------------------------------------------------------------
+"""
+
+both_models = pytest.mark.parametrize(
+    "model_cls", [DenseNetTransformer, HybridCNNTransformer]
+)
+
+
+# The models read their sizes from the config, so shrink it to keep the tests fast
+@pytest.fixture
+def tiny_config(monkeypatch):
+    sizes = dict(D_MODEL=32, GROWTH_RATE=4, DENSE_LAYERS=2, MAX_LEN=32)
+    sizes.update(ENC_HEADS=4, ENC_LAYERS=1, DEC_HEADS=4, DEC_LAYERS=1)
+    sizes.update(ENC_DROPOUT=0.0, DEC_DROPOUT=0.0)
+    for name, value in sizes.items():
+        monkeypatch.setattr(cfg, name, value)
+
+
+def make_model(model_cls, seed=0):
+    torch.manual_seed(seed)
+    return model_cls(vocab_size=20, pad_idx=PAD)
+
+
+# Two fake images (the second is half padding) with labels of different lengths
+def make_batch():
+    torch.manual_seed(0)
+    images = torch.rand(2, 1, 64, 64)
+    image_mask = torch.zeros(2, 64, 64, dtype=torch.bool)
+    image_mask[1, :, 32:] = True
+    images[1, :, :, 32:] = 0.0
+    labels = torch.tensor([[BOS, 5, 6, 7, EOS], [BOS, 8, EOS, PAD, PAD]])
+    return images, image_mask, labels
+
+
+@both_models
+def test_model_can_overfit_one_batch(tiny_config, model_cls):
+    model = make_model(model_cls)
+    images, image_mask, labels = make_batch()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-3)
+    loss_fn = torch.nn.CrossEntropyLoss(ignore_index=PAD)
+
+    for _ in range(50):
+        logits = model(images, image_mask, labels[:, :-1])
+        loss = loss_fn(logits.flatten(0, 1), labels[:, 1:].flatten())
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+    assert logits.shape == (2, 4, 20)  # batch, tokens, vocab
+    assert loss.item() < 0.1
+
+    # Reads back the labels, including <pad> after the shorter one ends
+    preds = model.eval().greedy_decode(images, image_mask, max_len=10)
+    assert preds.tolist() == labels.tolist()
+
+
+@both_models
+def test_model_greedy_decode_matches_forward(tiny_config, model_cls):
+    model = make_model(model_cls).eval()
+    model.decoder.proj.bias.data[[PAD, EOS]] = -100.0  # never stop early
+    images, image_mask, _ = make_batch()
+
+    preds = model.greedy_decode(images, image_mask, max_len=6)
+    logits = model(images, image_mask, preds[:, :-1])
+
+    assert preds.shape == (2, 7)  # <bos> + 6 tokens
+    assert torch.equal(logits.argmax(-1), preds[:, 1:])
+
+
+@both_models
+def test_model_checkpoint_round_trip(tiny_config, model_cls, tmp_path):
+    model, loaded = make_model(model_cls, seed=0), make_model(model_cls, seed=1)
+    images, image_mask, labels = make_batch()
+    model(images, image_mask, labels)  # in train mode, so the BatchNorm stats change too
+    model.eval(), loaded.eval()
+    expected = model(images, image_mask, labels)
+    assert not torch.allclose(loaded(images, image_mask, labels), expected)
+
+    torch.save(model.state_dict(), tmp_path / "model.pt")
+    loaded.load_state_dict(torch.load(tmp_path / "model.pt"))
+
+    assert torch.allclose(loaded(images, image_mask, labels), expected)
+
+
+@both_models
+def test_model_uses_the_image(tiny_config, model_cls):
+    model = make_model(model_cls).eval()
+    images, image_mask, labels = make_batch()
+
+    before = model(images, image_mask, labels)
+    after = model(1 - images, image_mask, labels)
+
+    assert not torch.allclose(before, after, atol=1e-5)
 
 
 """
