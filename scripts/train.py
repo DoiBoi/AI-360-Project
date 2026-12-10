@@ -1,4 +1,5 @@
 import argparse
+import csv
 import sys
 import time
 from functools import partial
@@ -103,9 +104,54 @@ def save_checkpoint(path: Path, model, optimizer, scheduler, epoch, best, train_
     )
 
 
+# Per-epoch metrics written to OUT_DIR/<model>/history.csv, for plotting training curves
+HISTORY_FIELDS = ["epoch", "lr", "train_loss", "train_token_acc", "valid_loss", "valid_token_acc", "valid_exp_rate"]
+
+
+def start_history(path: Path, start_epoch: int):
+    """New run: write a fresh header. Resume: drop rows past the last finished epoch so none repeat."""
+    rows = []
+    if start_epoch > 1 and path.exists():
+        with open(path, newline="") as f:
+            rows = [r for r in csv.DictReader(f) if int(r["epoch"]) < start_epoch]
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, HISTORY_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def append_history(path: Path, epoch, lr, train_m, valid_m):
+    with open(path, "a", newline="") as f:
+        csv.DictWriter(f, HISTORY_FIELDS).writerow({
+            "epoch": epoch, "lr": lr,
+            "train_loss": train_m["loss"], "train_token_acc": train_m["token_acc"],
+            "valid_loss": valid_m["loss"], "valid_token_acc": valid_m["token_acc"],
+            "valid_exp_rate": valid_m["exp_rate"],
+        })
+
+
+# Settings that may change between a run and its resume; any other difference aborts the resume
+RESUMABLE_KEYS = {"EPOCHS", "RESUME", "OUT_DIR", "NUM_WORKERS"}
+
+
+def check_resume_config(saved: dict):
+    """Exit if the current config differs from the checkpoint's in anything outside RESUMABLE_KEYS."""
+    current = {k: v for k, v in vars(cfg).items() if k.isupper()}
+    # Keys only one side has (e.g. a setting added to config.py after the checkpoint) can't be compared
+    diffs = [
+        f"  {k}: checkpoint {saved[k]!r} -> now {current[k]!r}"
+        for k in sorted(saved.keys() & current.keys() - RESUMABLE_KEYS)
+        if saved[k] != current[k]
+    ]
+    if diffs:
+        sys.exit("Config differs from the checkpoint being resumed:\n" + "\n".join(diffs)
+                 + "\nRestore these settings, or set RESUME = False to start a new run.")
+
+
 def load_checkpoint(path: Path, model, optimizer, scheduler, device):
     """Restore training state in place; returns (last finished epoch, best valid loss)."""
     ckpt = torch.load(path, map_location=device)
+    check_resume_config(ckpt["config"])
     model.load_state_dict(ckpt["model"])
     optimizer.load_state_dict(ckpt["optimizer"])
     scheduler.load_state_dict(ckpt["scheduler"])
@@ -138,7 +184,8 @@ def main():
     # One folder per model and dataset, so runs don't overwrite each other
     out_dir = Path(cfg.OUT_DIR) / (f"{cfg.MODEL}_full" if cfg.FULL else cfg.MODEL)
     last_path = out_dir / "last.pt"
-    # Bail before anything is written to out_dir, so a typo'd path can't clobber a real run
+    
+    # Bail before anything is written to out_dir if resume is requested but last.pt doesn't exist
     if cfg.RESUME and not last_path.exists():
         sys.exit(f"RESUME is on but {last_path} doesn't exist.")
 
@@ -153,8 +200,10 @@ def main():
         scale_aug=cfg.SCALE_AUG,
         max_height=cfg.MAX_HEIGHT,
         max_width=cfg.MAX_WIDTH,
-        num_workers=8,
+        num_workers=cfg.NUM_WORKERS,
+        pin_memory=(device.type == "cuda")
     )
+
     train_ds = loaders["train"].dataset
     print(f"Vocab {len(vocab)} | train {len(train_ds)} | valid {len(loaders['valid'].dataset)}")
 
@@ -174,6 +223,8 @@ def main():
         done, best = load_checkpoint(last_path, model, optimizer, scheduler, device)
         start_epoch = done + 1
         print(f"Resumed from epoch {done} (best valid loss {best:.3f})")
+    history_path = out_dir / "history.csv"
+    start_history(history_path, start_epoch)
 
     for epoch in range(start_epoch, cfg.EPOCHS + 1):
         train_m = run_epoch(model, loaders["train"], loss_fn, device, optimizer)
@@ -197,6 +248,7 @@ def main():
 
         # Every epoch, so a crash loses at most one epoch
         save_checkpoint(last_path, model, optimizer, scheduler, epoch, best, train_ds, valid_m)
+        append_history(history_path, epoch, optimizer.param_groups[0]["lr"], train_m, valid_m)
 
 
 if __name__ == "__main__":
