@@ -54,3 +54,5 @@ outputs/
 
 # macOS
 .DS_Store
+
+checkpoints.zip
