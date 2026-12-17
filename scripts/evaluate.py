@@ -49,6 +49,50 @@ def build_split_loader(split_dir: Path, vocab: Vocab, ckpt, batch_size=cfg.BATCH
     )
 
 
+def edit_distance(a, b):
+    """Fewest token insertions, deletions and substitutions that turn list a into list b."""
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i]
+        for j, y in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
+        prev = cur
+    return prev[-1]
+
+
+class EditDistanceCounter:
+    """Collects the token edit distance of every prediction. Pass it to run_epoch as on_decode."""
+
+    def __init__(self, vocab: Vocab):
+        self.vocab = vocab
+        self.distances = []
+        self.truth_tokens = 0
+
+    def _tokens(self, ids):
+        tokens = []
+        for i in ids[1:]:  # skip <bos>; stop at <eos> (everything after it is padding)
+            if i in (self.vocab.eos_idx, self.vocab.pad_idx):
+                break
+            tokens.append(i)
+        return tokens
+
+    def __call__(self, preds, labels):
+        for pred, truth in zip(preds.tolist(), labels.tolist()):
+            pred, truth = self._tokens(pred), self._tokens(truth)
+            self.distances.append(edit_distance(pred, truth))
+            self.truth_tokens += len(truth)
+
+    def metrics(self):
+        """The CROHME-style scores: share of expressions with at most 0, 1 or 2 wrong tokens."""
+        count = len(self.distances)
+        return {
+            "exp_rate_le0": sum(d <= 0 for d in self.distances) / count,
+            "exp_rate_le1": sum(d <= 1 for d in self.distances) / count,
+            "exp_rate_le2": sum(d <= 2 for d in self.distances) / count,
+            "token_error_rate": sum(self.distances) / self.truth_tokens,  # edit distance per true token
+        }
+
+
 @torch.no_grad()
 def show_examples(model, loader, vocab, device, count):
     """Print the first `count` images' true LaTeX next to what the model read."""
@@ -91,12 +135,17 @@ def main():
 
     # Same loss as training, so it can be compared with the valid loss in the training log
     loss_fn = nn.CrossEntropyLoss(ignore_index=vocab.pad_idx, label_smoothing=cfg.LABEL_SMOOTHING)
-    metrics = run_epoch(model, loader, loss_fn, device)
+    edits = EditDistanceCounter(vocab)
+    metrics = run_epoch(model, loader, loss_fn, device, on_decode=edits)
+    metrics.update(edits.metrics())
 
-    print(f"  exp rate   {metrics['exp_rate']:.4f}  (whole expression exactly right)")
-    print(f"  token acc  {metrics['token_acc']:.4f}  (teacher forced)")
-    print(f"  loss       {metrics['loss']:.4f}")
-    print(f"  time       {metrics['time']:.0f}s")
+    print(f"  exp rate        {metrics['exp_rate']:.4f}  (whole expression exactly right)")
+    print(f"  exp rate <=1    {metrics['exp_rate_le1']:.4f}  (at most 1 wrong token)")
+    print(f"  exp rate <=2    {metrics['exp_rate_le2']:.4f}  (at most 2 wrong tokens)")
+    print(f"  token error     {metrics['token_error_rate']:.4f}  (edit distance per true token)")
+    print(f"  token acc       {metrics['token_acc']:.4f}  (teacher forced)")
+    print(f"  loss            {metrics['loss']:.4f}")
+    print(f"  time            {metrics['time']:.0f}s")
 
     result = {"model": args.model, "full": args.full, "checkpoint": args.checkpoint, "epoch": ckpt["epoch"],
               "split": args.split, "num_images": num_images, **metrics}
