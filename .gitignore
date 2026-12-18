@@ -55,7 +55,4 @@ outputs/
 # macOS
 .DS_Store
 
-
-# Jupyer Notebook
-/notebooks
-project-stuff-in-jupyter.ipynb
+checkpoints.zip

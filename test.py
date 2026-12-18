@@ -1,6 +1,7 @@
 """Test suite. Run from the repo root with: python test.py"""
 
 import sys
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -8,6 +9,10 @@ from PIL import Image
 
 from configs import config as cfg
 from configs.config import seed_everything
+from scripts.evaluate import EditDistanceCounter, build_split_loader, edit_distance, load_run
+from scripts.predict import join_latex, load_image, predict
+from scripts.train import MODELS, run_epoch, save_checkpoint
+from src.data.dataset import Vocab
 from src.data.parser import parse_mathwriting_inkml, render_strokes_to_png
 from src.model.decoder import TransformerTokenDecoder
 from src.model.encoder import CNNTransformerEncoder, DenseNetEncoder
@@ -245,6 +250,166 @@ def test_model_uses_the_image(tiny_config, model_cls):
     after = model(1 - images, image_mask, labels)
 
     assert not torch.allclose(before, after, atol=1e-5)
+
+
+"""
+------------------------------------------------------------------------
+EVALUATION (running a trained model over a split)
+------------------------------------------------------------------------
+"""
+
+CPU = torch.device("cpu")
+both_model_names = pytest.mark.parametrize("model_name", ["densenet", "hybrid"])
+
+
+# A split of tiny images, each with a black square of ink, and one label file per image
+def write_split(split_dir, labels):
+    split_dir.mkdir()
+    for i, latex in enumerate(labels):
+        img = Image.new("L", (30 + 10 * i, 24), 255)  # different widths, so batches need padding
+        img.paste(0, (2, 2, 6, 6))
+        img.save(split_dir / f"{i}.png")
+        (split_dir / f"{i}.txt").write_text(latex, encoding="utf-8")
+
+
+# Saves a tiny untrained model the way train.py does. always_eos makes it answer with an empty expression every time,
+# never_stop makes it keep writing until it hits the length limit.
+def save_tiny_run(out_dir, model_name, vocab, always_eos=False, never_stop=False, mean=0.1, std=0.5):
+    out_dir.mkdir()
+    model = MODELS[model_name](vocab_size=len(vocab), pad_idx=vocab.pad_idx)
+    if never_stop:
+        model.decoder.proj.bias.data[[vocab.pad_idx, vocab.eos_idx]] = -100.0
+    if always_eos:
+        torch.nn.init.zeros_(model.decoder.proj.weight)
+        model.decoder.proj.bias.data = torch.eye(len(vocab))[vocab.eos_idx]
+    optimizer = torch.optim.AdamW(model.parameters())
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer)
+    train_ds = SimpleNamespace(mean=mean, std=std)
+    vocab.save(out_dir / "vocab.txt")
+    save_checkpoint(out_dir / "best.pt", model, optimizer, scheduler, 7, 1.0, train_ds, {})
+    return model
+
+
+@both_model_names
+def test_load_run_restores_model_vocab_and_stats(tiny_config, model_name, tmp_path):
+    vocab = Vocab(["x", "y"])
+    saved = save_tiny_run(tmp_path / "run", model_name, vocab).eval()
+    images, image_mask, _ = make_batch()
+    labels = torch.tensor([[BOS, 4, 5, EOS], [BOS, 5, EOS, PAD]])  # ids that exist in this 6-token vocab
+
+    loaded, loaded_vocab, ckpt = load_run(tmp_path / "run", model_name, "best", CPU)
+
+    assert loaded_vocab.itos == vocab.itos
+    assert (ckpt["epoch"], ckpt["mean"], ckpt["std"]) == (7, 0.1, 0.5)
+    assert torch.allclose(loaded.eval()(images, image_mask, labels), saved(images, image_mask, labels))
+
+
+def test_split_loader_normalizes_like_training_and_keeps_file_order(tiny_config, tmp_path):
+    vocab = Vocab(["x", "y"])
+    write_split(tmp_path / "test", ["x", "x y"])
+    save_tiny_run(tmp_path / "run", "densenet", vocab)
+    _, _, ckpt = load_run(tmp_path / "run", "densenet", "best", CPU)
+
+    images, image_mask, labels = next(iter(build_split_loader(tmp_path / "test", vocab, ckpt, 2, 0)))
+
+    assert images.shape == (2, 1, 24, 40) and image_mask.shape == (2, 24, 40)  # padded to the wider image
+    assert images[0, 0, 2, 2].item() == pytest.approx((1 - 0.1) / 0.5)  # ink: inverted, then mean/std
+    assert images[0, 0, 20, 35].item() == pytest.approx(-0.1 / 0.5)  # padding matches normalized background
+    assert image_mask[0, 0, 35] and not image_mask[1, 0, 35]
+    # <bos> x <eos>, then <bos> x y <eos> (file 0 is shorter, so it is padded)
+    assert labels.tolist() == [[1, 4, 2, 0], [1, 4, 5, 2]]
+
+
+@both_model_names
+def test_run_epoch_over_split_counts_whole_expressions(tiny_config, model_name, tmp_path):
+    vocab = Vocab(["x"])
+    # The saved model always answers with an empty expression, so exactly the two empty labels are right
+    write_split(tmp_path / "test", ["", "x", "", "x"])
+    save_tiny_run(tmp_path / "run", model_name, vocab, always_eos=True)
+    model, vocab, ckpt = load_run(tmp_path / "run", model_name, "best", CPU)
+    loader = build_split_loader(tmp_path / "test", vocab, ckpt, 3, 0)  # 3 + 1, so a short last batch is covered
+    loss_fn = torch.nn.CrossEntropyLoss(ignore_index=vocab.pad_idx)
+
+    metrics = run_epoch(model, loader, loss_fn, CPU)
+
+    assert metrics["exp_rate"] == 0.5
+    assert 0.0 <= metrics["token_acc"] <= 1.0 and metrics["loss"] > 0
+
+
+def test_edit_distance_counts_insertions_deletions_and_substitutions():
+    assert edit_distance([], []) == 0
+    assert edit_distance([1, 2, 3], [1, 2, 3]) == 0
+    assert edit_distance([1, 2, 3], [1, 9, 3]) == 1  # substitution
+    assert edit_distance([1, 2, 3], [1, 3]) == 1  # deletion
+    assert edit_distance([1, 3], [1, 2, 3]) == 1  # insertion
+    assert edit_distance([], [1, 2, 3]) == 3
+    assert edit_distance([1, 2, 3, 4], [4, 3, 2, 1]) == 4
+
+
+@both_model_names
+def test_edit_distance_scores_through_run_epoch(tiny_config, model_name, tmp_path):
+    vocab = Vocab(["x"])
+    # The saved model always answers with an empty expression: right for "" and one token short for "x"
+    write_split(tmp_path / "test", ["", "x", "", "x"])
+    save_tiny_run(tmp_path / "run", model_name, vocab, always_eos=True)
+    model, vocab, ckpt = load_run(tmp_path / "run", model_name, "best", CPU)
+    loader = build_split_loader(tmp_path / "test", vocab, ckpt, 3, 0)
+    loss_fn = torch.nn.CrossEntropyLoss(ignore_index=vocab.pad_idx)
+    edits = EditDistanceCounter(vocab)
+
+    metrics = run_epoch(model, loader, loss_fn, CPU, on_decode=edits)
+
+    assert edits.distances == [0, 1, 0, 1]
+    assert edits.metrics() == {"exp_rate_le0": 0.5, "exp_rate_le1": 1.0, "exp_rate_le2": 1.0, "token_error_rate": 1.0}
+    assert edits.metrics()["exp_rate_le0"] == metrics["exp_rate"]  # agrees with run_epoch's own exact-match count
+
+
+def test_join_latex_only_spaces_a_command_from_a_following_letter():
+    assert join_latex(r"\frac { \partial f } { \partial \xi ^ { i } }".split()) == r"\frac{\partial f}{\partial\xi^{i}}"
+    assert join_latex(["x", "_", "{", "1", "}", "\\alpha", "2"]) == "x_{1}\\alpha2"
+    assert join_latex([]) == ""
+
+
+@both_model_names
+def test_predict_matches_decoding_the_loader_batch(tiny_config, model_name, tmp_path):
+    vocab = Vocab(["x", "y"])
+    write_split(tmp_path / "test", ["x"])
+    save_tiny_run(tmp_path / "run", model_name, vocab, never_stop=True)
+    model, vocab, ckpt = load_run(tmp_path / "run", model_name, "best", CPU)
+    images, image_mask, _ = next(iter(build_split_loader(tmp_path / "test", vocab, ckpt, 1, 0)))
+    ids = model.eval().greedy_decode(images, image_mask, max_len=cfg.MAX_LEN - 1)[0].tolist()
+    assert len(ids) == cfg.MAX_LEN  # never stopped, so the comparison below isn't an empty string against an empty string
+
+    latex = predict(model, vocab, ckpt, load_image(tmp_path / "test" / "0.png", tmp_path), CPU)
+
+    assert latex == join_latex(vocab.decode(ids).split())
+
+
+def test_load_image_renders_inkml_like_the_training_images(tmp_path):
+    path = write_inkml(tmp_path / "a.inkml", '<annotation type="label">x</annotation>')
+
+    img = load_image(path, tmp_path)
+
+    assert img.mode == "L" and img.getextrema()[0] < 50  # dark ink on a white page
+    assert img.getpixel((0, 0)) == 255
+
+
+def test_load_image_rejects_inkml_without_strokes(tmp_path):
+    path = tmp_path / "empty.inkml"
+    path.write_text('<ink xmlns="http://www.w3.org/2003/InkML"></ink>', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="no strokes"):
+        load_image(path, tmp_path)
+
+
+def test_load_image_puts_transparent_background_on_white(tmp_path):
+    img = Image.new("RGBA", (10, 10), (0, 0, 0, 0))  # fully transparent
+    img.putpixel((1, 1), (0, 0, 0, 255))  # one black ink pixel
+    img.save(tmp_path / "a.png")
+
+    loaded = load_image(tmp_path / "a.png", tmp_path)
+
+    assert loaded.getpixel((5, 5)) == 255 and loaded.getpixel((1, 1)) == 0
 
 
 """

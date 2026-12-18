@@ -82,6 +82,24 @@ DATASET
 ------------------------------------------------------------------------
 """
 
+def image_to_tensor(img: Image.Image, max_height, max_width, ratio=1.0, mean=None, std=None):
+    """Grayscale PIL image -> (1, H, W) float tensor, in the form the model trains on. Shared with predict.py."""
+    # Without augmentation, only downscale oversized images; upscaling would undo the parser's consistent stroke scale
+    ratio = min(ratio, max_height / img.height, max_width / img.width)
+    if ratio != 1.0:
+        new_size = (
+            max(1, round(img.width * ratio)),
+            max(1, round(img.height * ratio)),
+        )
+        img = img.resize(new_size, Image.LANCZOS)
+
+    # Invert to white strokes on black (padding value 0 = background), scale to [0, 1]
+    x = 1.0 - torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0)
+    if mean is not None and std is not None:
+        x = (x - mean) / std
+    return x.unsqueeze(0)  # (1, H, W)
+
+
 class MathWritingDataset(Dataset):
     """Pairs of <stem>.png / <stem>.txt in one split directory (e.g. mini_mathwriting/train)."""
 
@@ -112,20 +130,7 @@ class MathWritingDataset(Dataset):
 
         # Random rescale (CoMER-style) so the model sees varied stroke sizes; train split only
         ratio = random.uniform(*self.scale_aug) if self.scale_aug else 1.0
-        # Without augmentation, only downscale oversized images; upscaling would undo the parser's consistent stroke scale
-        ratio = min(ratio, self.max_height / img.height, self.max_width / img.width)
-        if ratio != 1.0:
-            new_size = (
-                max(1, round(img.width * ratio)),
-                max(1, round(img.height * ratio)),
-            )
-            img = img.resize(new_size, Image.LANCZOS)
-
-        # Invert to white strokes on black (padding value 0 = background), scale to [0, 1]
-        x = 1.0 - torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0)
-        if self.mean is not None and self.std is not None:
-            x = (x - self.mean) / self.std
-        x = x.unsqueeze(0)  # (1, H, W)
+        x = image_to_tensor(img, self.max_height, self.max_width, ratio, self.mean, self.std)
 
         latex = png_path.with_suffix(".txt").read_text(encoding="utf-8")
         ids = [self.vocab.bos_idx] + self.vocab.encode(latex) + [self.vocab.eos_idx]
