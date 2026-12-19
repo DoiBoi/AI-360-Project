@@ -90,3 +90,11 @@ DEC_HEADS = 8
 DEC_LAYERS = 3
 DEC_DROPOUT = 0.1
 MAX_LEN = 512           # longest token sequence the positional encoding supports
+
+# From fine-tuning
+LR = 9.5e-5
+WEIGHT_DECAY = 4.8e-4
+LABEL_SMOOTHING = 0.07
+ENC_DROPOUT = 0.16
+DEC_DROPOUT = 0.19
+BATCH_SIZE = 12
