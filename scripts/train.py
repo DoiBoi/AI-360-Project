@@ -23,8 +23,10 @@ TRAINING LOOP
 ------------------------------------------------------------------------
 """
 
-def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP):
-    """One pass over loader; trains if optimizer is given, otherwise evaluates."""
+def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP, on_decode=None):
+    """One pass over loader; trains if optimizer is given, otherwise evaluates.
+
+    on_decode(preds, labels), if given, is called with each evaluated batch's greedy predictions and true labels."""
     training = optimizer is not None
     model.train(training)
     total_loss, total_tokens, correct_tokens, correct_seqs, num_seqs = 0.0, 0, 0, 0, 0
@@ -65,6 +67,8 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, clip=cfg.GRAD_CLIP
                 with autocast():
                     preds = model.greedy_decode(images, image_mask, max_len=labels.size(1) - 1)
                 decode_time += time.perf_counter() - decode_start
+                if on_decode is not None:
+                    on_decode(preds, labels)
                 width = max(preds.size(1), labels.size(1))
                 preds = F.pad(preds, (0, width - preds.size(1)), value=loss_fn.ignore_index)
                 padded_labels = F.pad(labels, (0, width - labels.size(1)), value=loss_fn.ignore_index)
