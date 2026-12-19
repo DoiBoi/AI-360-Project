@@ -220,7 +220,13 @@ Summarize your findings and analysis in 1-2 sentences.
     to 0.96, which suggests the models begin to overfit the 4{,}000 training images. Validation
     ExpRate rises from near zero to about 29\% for both models by epoch 50. The hybrid model trails
     the DenseNet model slightly for the first 15 epochs and catches up afterwards. 
-    
+    Figure~\ref{fig:curves_full} shows both models trained for 10 epochs on the full split. With
+    roughly 230{,}000 training images, the gap between training and validation loss stays small
+    (about 0.04 at epoch 9, compared with 0.36 on the mini split), so the models no longer overfit.
+    The hybrid model learns faster early on: at epoch 3 its validation ExpRate is 57.7\% against
+    47.4\% for DenseNet. DenseNet catches up by epoch 8, and both models reach their lowest
+    validation loss at epoch 9, where the hybrid model scores 66.2\% ExpRate and DenseNet 66.0\%.
+    At epoch 10 the hybrid model's ExpRate drops to 63.5\%, while DenseNet holds at 65.9\%.
     
     \begin{figure}[h]
         \centering
@@ -230,16 +236,7 @@ Summarize your findings and analysis in 1-2 sentences.
         teacher forcing. ExpRate uses greedy decoding.}
         \label{fig:curves_mini}
     \end{figure}
-
-
-    Figure~\ref{fig:curves_full} shows both models trained for 10 epochs on the full split. With
-    roughly 230{,}000 training images, the gap between training and validation loss stays small
-    (about 0.04 at epoch 9, compared with 0.36 on the mini split), so the models no longer overfit.
-    The hybrid model learns faster early on: at epoch 3 its validation ExpRate is 57.7\% against
-    47.4\% for DenseNet. DenseNet catches up by epoch 8, and both models reach their lowest
-    validation loss at epoch 9, where the hybrid model scores 66.2\% ExpRate and DenseNet 66.0\%.
-    At epoch 10 the hybrid model's ExpRate drops to 63.5\%, while DenseNet holds at 65.9\%.
-
+    
     \begin{figure}[h]
         \centering
         \includegraphics[width=0.85\textwidth]{figures/training_curves_full.pdf}
