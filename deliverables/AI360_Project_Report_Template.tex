@@ -319,8 +319,13 @@ Write a short paragraph describing your project experience and reflecting on it.
 % ==================================================
 \section{Available Hardware and Computational Resources}
 
-Describe the computational resources that you used for the project. Include relevant details such as GPUs or other accelerators that were available (model and memory, if known) beyond colab.
-
+\blue{
+    \textbf{Hardware:} One team member trained locally on an NVIDIA RTX 3070 (8\,GB VRAM).
+    The other members used Google Colab with NVIDIA A100 (40\,GB) and T4 (16\,GB) GPUs.
+    The full-split models were trained on the 3070, where one epoch over the 230k training
+    images took about 53 minutes plus 5 minutes for validation. The mini-split models
+    train in a few minutes per run.
+}
 % ==================================================
 
 \blue{
