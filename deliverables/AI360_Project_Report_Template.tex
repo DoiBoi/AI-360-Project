@@ -6,6 +6,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage{xurl}
 \usepackage{hyperref}
@@ -72,9 +74,10 @@ the encoder--decoder architectures covered in class, using a convolutional encod
 features and an attention-based decoder to generate \LaTeX{} tokens, following prior work on
 image-to-markup generation and datasets such as CROHME.\\
 
-
-[STILL HAVE TO DO: Summarize findings and analysis in 1-2 sentences.]
-
+On the full MathWriting test set, adding Transformer layers on top of the DenseNet encoder gave a 
+small but consistent improvement, raising ExpRate from 53.5\% to 54.3\% and lowering token error 
+rate from 8.1\% to 7.6\%. Training on the full dataset instead of a 4k-image subset had a much larger 
+effect, roughly quadrupling ExpRate for both models (from about 13\% to 54\%).
 }
 \end{abstract}
 
@@ -147,7 +150,7 @@ Summarize your findings and analysis in 1-2 sentences.
     training, each image is randomly rescaled by a factor in $[0.7, 1.4]$, which was the case in CoMER. 
     Inputs are capped at $256 \times 1024$ pixels and zero-padded within a batch, with a mask marking padded
     pixels so attention ignores them. Labels are split into \LaTeX{} commands, escaped symbols, and single characters, 
-    giving a vocabulary of about 200 tokens.
+    giving a vocabulary of 202 tokens on the mini split and 230 on the full split.
 
     {\bf Encoder:} The backbone is the DenseNet-B~\cite{zhang2017wap} used in BTTR and CoMER: a stride-2
     convolution and max-pool, then three dense blocks (16 bottleneck layers each, growth rate 24)
@@ -191,7 +194,7 @@ Summarize your findings and analysis in 1-2 sentences.
     \textbf{Dataset Details:} The MathWriting dataset~\cite{gervais2024mathwriting} consists of 230k real plus about
     400k synthetic expressions, with official train/val/test splits. It contains both handwritten 
     strokes plus their LaTeX. We use only the human-written expressions: 229{,}864 training, 15{,}674 validation,
-    and 7{,}644 test. We also use a random 4{,}000/1{,}000/1{,}000 subset of these for faster experiments (see Evaluation). We had to render the strokes into images for our model, and standardize the latex code for consistency. 
+    and 7{,}644 test. We also use a random 4{,}000/1{,}000/1{,}000 subset of these for faster experiments (see Evaluation). We render the strokes into images for our model and use the dataset's normalized \LaTeX{} labels (\texttt{normalizedLabel}) as they are. 
     The CROHME dataset~\cite{mahdavi2019crohme} is smaller, with 8k training and 1k test samples, and is a standard benchmark for handwritten math recognition. 
     MathWriting provides substantially more training data than CROHME, which reduces overfitting, and we plan to evaluate on CROHME for direct comparison with published results.  
     Both datasets are publicly available for research purposes. Because MathWriting stores pen strokes rather than images,
@@ -207,7 +210,8 @@ Summarize your findings and analysis in 1-2 sentences.
 
 
     \textbf{Metrics:} We report expression recognition rate (ExpRate), the fraction of predicted sequences that exactly match the ground truth, 
-    and token-level accuracy.
+    along with ExpRate allowing at most one ($\leq$1) or two ($\leq$2) token-level errors. We also report token error rate,
+    the token-level edit distance between prediction and ground truth divided by the ground-truth length (lower is better), and token-level accuracy.
 
     \textbf{Experimental setup:} We train both models (the DenseNet-only baseline and our hybrid
     CNN + Transformer encoder) under identical settings, so that the only difference between them is
@@ -226,31 +230,31 @@ Summarize your findings and analysis in 1-2 sentences.
     On the RTX 3070, one epoch on the mini split takes about 55 seconds of training plus 20 seconds of validation for
     either model, and one epoch on the full split takes about 53 minutes plus 5 minutes of validation. 
     After each epoch, we measure validation loss, token accuracy, and ExpRate (with greedy decoding, so the model reads back its own predictions).
-    We keep the checkpoint with the lowest validation loss. The results below are on the validation split; we will
-    report test-split scores for these checkpoints once evaluation is complete.
+    We keep the checkpoint with the lowest validation loss.
 
-    \textbf{Training Results:} Table~\ref{tab:results} shows the results of both models on the mini and full MathWriting splits. 
-    The DenseNet baseline achieves 88.4\% token accuracy and 28.9\% ExpRate on the mini split, while our hybrid model achieves 88.2\% 
-    token accuracy and 28.9\% ExpRate, indicating that the hybrid encoder does not improve performance on this small dataset. On the full
-    MathWriting split, the DenseNet baseline achieves 96.9\% token accuracy and 66.0\% ExpRate, while we have not yet completed training 
-    the hybrid model on this larger dataset, so those results are left blank.
+    \textbf{Training Results:} Table~\ref{tab:results} shows test-set results for both models on the mini and full
+    MathWriting splits. On the mini split, the two models are nearly tied: the DenseNet baseline reaches 13.0\% ExpRate and 84.3\% token accuracy, 
+    compared with 12.8\% and 84.0\% for the hybrid, indicating that the hybrid encoder does not help on this small dataset. On the full split, the 
+    hybrid outperforms the baseline on every metric, reaching 54.3\% vs.\ 53.5\% ExpRate, 72.4\% vs.\ 70.8\% ExpRate with at most one error, and a 
+    lower token error rate (7.6\% vs.\ 8.1\%). Training on the full data has a much larger effect than the encoder change, roughly quadrupling ExpRate for both models.
 
     \begin{table}[h]
-    \centering
-    \small
-    \begin{tabular}{l l c c c c}
-        \toprule
-        \textbf{Model} & \textbf{Train data} & \textbf{Epochs} & \textbf{Params} &
-        \textbf{Token Acc.\ (\%)} & \textbf{ExpRate (\%)} \\
-        \midrule
-        DenseNet (baseline) & Mini MathWriting  & 50 & 6.5M & 88.4 & 28.9 \\
-        Hybrid (ours)       & Mini MathWriting  & 50 & 8.8M & 88.2 & 28.9 \\
-        DenseNet (baseline) & Full MathWriting  & 10 & 6.5M & 96.9 & 66.0 \\
-        Hybrid (ours)       & Full MathWriting  & \blue{--} & 8.8M & \blue{--} & \blue{--} \\
-        \bottomrule
-    \end{tabular}
-    \caption{Recognition results on the MathWriting validation split.}
-    \label{tab:results}
+        \centering
+        \small
+        \begin{tabular}{llccccc}
+            \toprule
+            Split & Model & ExpRate & $\leq$1 & $\leq$2 & Token err.\ $\downarrow$ & Token acc. \\
+            \midrule
+            \multirow{2}{*}{Mini} & DenseNet & \textbf{13.0} & \textbf{24.0} & 33.5 & 31.2 & \textbf{84.3} \\
+                                & Hybrid   & 12.8 & 23.9 & \textbf{34.4} & \textbf{29.3} & 84.0 \\
+            \midrule
+            \multirow{2}{*}{Full} & DenseNet & 53.5 & 70.8 & 79.7 & 8.1 & 95.9 \\
+                                & Hybrid   & \textbf{54.3} & \textbf{72.4} & \textbf{81.3} & \textbf{7.6} & \textbf{96.0} \\
+            \bottomrule
+        \end{tabular}
+        \caption{Test-set results (\%) on the mini (1,000 images) and full (7,644 images) MathWriting test splits. $\leq$1 and $\leq$2 
+        are ExpRate allowing at most one or two token errors. Lower is better for token error rate. Best result per split in bold.}
+        \label{tab:results}
     \end{table}
 
     \textbf{Training curves:} Figure~\ref{fig:curves_mini} shows both models trained for 50 epochs
@@ -263,7 +267,7 @@ Summarize your findings and analysis in 1-2 sentences.
     
     \begin{figure}[h]
         \centering
-        \includegraphics[width=\textwidth]{figures/training_curves_mini.pdf}
+        \includegraphics[width=0.85\textwidth]{figures/training_curves_mini.pdf}
         \caption{Training curves on the mini MathWriting split (4{,}000 training images). Dashed lines
         are training metrics and solid lines are validation metrics. Token accuracy is measured with
         teacher forcing. ExpRate uses greedy decoding.}
@@ -281,7 +285,7 @@ Summarize your findings and analysis in 1-2 sentences.
 
     \begin{figure}[h]
         \centering
-        \includegraphics[width=\textwidth]{figures/training_curves_full.pdf}
+        \includegraphics[width=0.85\textwidth]{figures/training_curves_full.pdf}
         \caption{Training curves on the full MathWriting split. Dashed lines are training metrics
         and solid lines are validation metrics. DenseNet's curves start at epoch 2 because only the
         validation loss of its first epoch was logged.}
@@ -299,18 +303,18 @@ Summarize your findings and analysis in 1-2 sentences.
     are of these kinds: look-alike characters (x and X, y and x, $\delta$ and d) and whole words
     written in math mode, which are rare in the training data.
 
-    \begin{figure}[h]
+    \begin{figure}[H]
         \centering
-        \small
+        \footnotesize
         \begin{tabular}{m{0.36\textwidth} m{0.56\textwidth}}
             \includegraphics[height=1.1cm]{figures/qual_success.png} &
             \textbf{Truth:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \newline
             \textbf{DenseNet:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \newline
-            \textbf{Hybrid:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \\ \addlinespace[1em]
+            \textbf{Hybrid:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \\ \addlinespace[0.4em]
             \includegraphics[height=1.1cm]{figures/qual_case.png} &
             \textbf{Truth:} \texttt{|\textbackslash{}overline\{x\}-x|\textbackslash{}le M} \newline
             \textbf{DenseNet:} \texttt{|\textbackslash{}overline\{X\}-X|\textbackslash{}le M} \newline
-            \textbf{Hybrid:} \texttt{|\textbackslash{}overline\{x\}-x|\textbackslash{}le M} \\ \addlinespace[1em]
+            \textbf{Hybrid:} \texttt{|\textbackslash{}overline\{x\}-x|\textbackslash{}le M} \\ \addlinespace[0.4em]
             \includegraphics[width=0.34\textwidth]{figures/qual_failure.png} &
             \textbf{Truth:} \texttt{\textbackslash{}Delta U\_\{system\}=Q} \newline
             \textbf{DenseNet:} \texttt{\textbackslash{}Delta U\_\{S\textbackslash{}times S+em\}=Q} \newline
