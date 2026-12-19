@@ -135,102 +135,59 @@ Summarize your findings and analysis in 1-2 sentences.
 \section{Proposed Model and Methodology}\label{sec:method}
 
 \blue{
-    We treat handwritten math recognition as image-to-sequence translation: given an image $x$ of a
-    handwritten expression, the model outputs its \LaTeX{} token sequence $y = (y_1, \dots, y_T)$.
-    A convolutional encoder turns the image into a grid of feature vectors, and a Transformer decoder
-    generates tokens one at a time while attending to that grid. We compare two encoders: a
-    DenseNet-only baseline following BTTR~\cite{zhao2021bttr} and CoMER~\cite{zhao2022comer}, and our
-    hybrid encoder, which adds Transformer self-attention layers on top of the DenseNet features. Both
-    models are trained from scratch on MathWriting.
+    We treat handwritten math recognition as image-to-sequence translation: given an image of a
+    handwritten expression, the model outputs its \LaTeX{} token sequence. A convolutional encoder
+    turns the image into a grid of features, and a Transformer decoder generates tokens one at a time
+    while attending to that grid. We compare two encoders: a DenseNet-only baseline following
+    BTTR~\cite{zhao2021bttr} and CoMER~\cite{zhao2022comer}, and our hybrid encoder, which adds
+    Transformer self-attention layers on top of the DenseNet features. Both are trained from scratch.
 
-    {\bf Preprocessing:} MathWriting stores each sample as pen strokes made of $(x, y)$
-    points, with a normalized \LaTeX{} label. Our renderer draws the strokes as 3-pixel anti-aliased
-    lines in a grayscale image, scaled so the median stroke size is 32 pixels, which keeps character
-    size consistent. Images are inverted (white on black, so padding is zero) and standardized. During
-    training, each image is randomly rescaled by a factor in $[0.7, 1.4]$, which was the case in CoMER. 
-    Inputs are capped at $256 \times 1024$ pixels and zero-padded within a batch, with a mask marking padded
-    pixels so attention ignores them. Labels are split into \LaTeX{} commands, escaped symbols, and single characters, 
-    giving a vocabulary of 202 tokens on the mini split and 230 on the full split.
+    {\bf Preprocessing:} MathWriting stores each sample as pen strokes with a normalized \LaTeX{}
+    label. We render the strokes into grayscale images, scaled so characters have a consistent size,
+    and randomly rescale them during training as in CoMER. Labels are split into \LaTeX{} commands,
+    escaped symbols and single characters (a vocabulary of 202 tokens on the mini split and 230 on
+    the full split).
 
-    {\bf Encoder:} The backbone is the DenseNet-B~\cite{zhang2017wap} used in BTTR and CoMER: a stride-2
-    convolution and max-pool, then three dense blocks (16 bottleneck layers each, growth rate 24)
-    separated by transition layers that halve the channels and resolution. The result is a
-    $684 \times \frac{H}{16} \times \frac{W}{16}$ feature map, which a $1 \times 1$ convolution projects
-    to $d = 256$ channels, followed by a 2D sinusoidal positional encoding and LayerNorm. The baseline
-    passes these features straight to the decoder. Our hybrid model flattens the grid into a
-    sequence (at most 1024 positions) and passes it through 3 Transformer encoder layers (8 heads,
-    feed-forward size 1024, dropout 0.2). A CNN only sees a local neighborhood, while self-attention
-    lets each position use context from the whole expression, such as relating a numerator to its
-    denominator or a superscript to its base.
+    {\bf Model:} Both models use the DenseNet backbone from BTTR and CoMER~\cite{zhang2017wap},
+    projected to 256 channels with a 2D positional encoding. The baseline passes these features
+    straight to the decoder. The hybrid adds 3 Transformer encoder layers, so each position can use
+    context from the whole expression (e.g.\ relating a numerator to its denominator), while a CNN
+    only sees a local neighborhood. The decoder is a 3-layer Transformer decoder following CoMER,
+    without its coverage attention or bidirectional training. The baseline has about 6.5M parameters
+    and the hybrid about 8.8M.
 
-    {\bf Decoder:} The decoder is a 3-layer pre-norm Transformer decoder (8 heads, feed-forward size
-    1024, dropout 0.1) with 256-dimensional token embeddings and a 1D sinusoidal positional encoding,
-    following CoMER. Each layer applies causal self-attention over previous tokens, cross-attention over
-    the encoder features, and a feed-forward network. A final linear layer outputs vocabulary logits.
-    Unlike CoMER, we use no coverage attention or bidirectional training. The baseline has about 6.5M
-    parameters and the hybrid about 8.8M.
+    {\bf Training and evaluation:} We train with teacher forcing and cross-entropy loss (label
+    smoothing 0.1) using AdamW, keep the checkpoint with the lowest validation loss, and decode
+    greedily at test time. We report ExpRate (exact matches), ExpRate with at most one or two token
+    errors, token error rate, and token accuracy.
 
-    {\bf Training and inference.} We train with teacher forcing and token-level cross-entropy with
-    label smoothing of 0.1,
-    \[
-        \mathcal{L} = -\frac{1}{T+1} \sum_{t=1}^{T+1} \log p_\theta(y_t \mid y_{<t}, x),
-    \]
-    where $y_{T+1}$ is \texttt{<eos>}. We use AdamW (learning rate and weight decay $10^{-4}$), batch
-    size 12, and gradient clipping at 1.0. The learning rate drops by $10\times$ after
-    5 epochs without validation improvement, and we keep the checkpoint with the lowest validation
-    loss. At test time we decode greedily from \texttt{<bos>} until \texttt{<eos>}. We report
-    expression recognition rate (ExpRate), the fraction of exact matches, and token accuracy.
-
-    {\bf What we built vs.\ borrowed.} The DenseNet backbone, positional encodings, embedding design,
-    scale augmentation come from BTTR and CoMER, and the Transformer layers 
-    are PyTorch built-ins. We implemented the ink renderer, tokenizer and data pipeline, the full model in PyTorch, 
-    the hybrid encoder, and the training loop.
+    {\bf What we built vs.\ borrowed:} The DenseNet backbone, positional encodings and scale
+    augmentation come from BTTR and CoMER, and the Transformer layers are PyTorch built-ins. We
+    implemented the ink renderer, tokenizer, data pipeline, full model, hybrid encoder and training loop.
 }
-
 % ==================================================
 \section{Experiments and Analysis}
 
-\blue{
-    \textbf{Dataset Details:} The MathWriting dataset~\cite{gervais2024mathwriting} consists of 230k real plus about
-    400k synthetic expressions, with official train/val/test splits. It contains both handwritten 
-    strokes plus their LaTeX. We use only the human-written expressions: 229{,}864 training, 15{,}674 validation,
-    and 7{,}644 test. We also use a random 4{,}000/1{,}000/1{,}000 subset of these for faster experiments (see Evaluation). We render the strokes into images for our model and use the dataset's normalized \LaTeX{} labels (\texttt{normalizedLabel}) as they are. 
-    The CROHME dataset~\cite{mahdavi2019crohme} is smaller, with 8k training and 1k test samples, and is a standard benchmark for handwritten math recognition. 
-    MathWriting provides substantially more training data than CROHME, which reduces overfitting, and we plan to evaluate on CROHME for direct comparison with published results.  
-    Both datasets are publicly available for research purposes. Because MathWriting stores pen strokes rather than images,
-    we render all 253k human-written samples to PNG once before training. On our RTX 3070, one epoch over the full
-    training set takes about 53 minutes, plus about 5 minutes for validation.
-
-
-    \textbf{Preprocessing:} We rendered the strokes into grayscale images, scaled to a median stroke size of 32 pixels, and applied random resizing during training. 
-    Images larger than 256x1024 pixels were downscaled. Labels were tokenized into LaTeX commands, escaped symbols, and single characters.
-
-
-    \textbf{Baselines:} We compare our hybrid encoder model against the DenseNet-only encoder, which follows the design of BTTR and CoMER.
-
-
-    \textbf{Metrics:} We report expression recognition rate (ExpRate), the fraction of predicted sequences that exactly match the ground truth, 
-    along with ExpRate allowing at most one ($\leq$1) or two ($\leq$2) token-level errors. We also report token error rate,
-    the token-level edit distance between prediction and ground truth divided by the ground-truth length (lower is better), and token-level accuracy.
-
-    \textbf{Experimental setup:} We train both models (the DenseNet-only baseline and our hybrid
-    CNN + Transformer encoder) under identical settings, so that the only difference between them is
-    the 3 Transformer encoder layers. We use two training sets. 
+    \blue{
+        \textbf{Dataset:} MathWriting~\cite{gervais2024mathwriting} contains about 230k human-written
+        and 400k synthetic expressions, stored as pen strokes with \LaTeX{} labels and official
+        train/val/test splits. We use only the human-written expressions (229{,}864 / 15{,}674 / 7{,}644)
+        and their normalized labels, rendering the strokes to images once before training. It is much
+        larger than the standard CROHME benchmark~\cite{mahdavi2019crohme} (about 8k training samples),
+        which helps reduce overfitting.
     
-    The first is a mini split of MathWriting: 4{,}000 training, 1{,}000 validation, and 1{,}000 test expressions, 
-    sampled at random (seed 42) from the official splits. We used it to develop and debug the pipeline and to compare
-    the two models quickly. The second is the full set of human-written MathWriting expressions: 229{,}864 training, 15{,}674 validation,
-    and 7{,}644 test. 
+        \textbf{Metrics:} We report ExpRate, the fraction of predictions that exactly match the ground
+        truth, and ExpRate allowing at most one ($\leq$1) or two ($\leq$2) token errors. We also report
+        token error rate (edit distance divided by ground-truth length, lower is better) and token accuracy.
     
-    Both models use the hyperparameters in Section~\ref{sec:method}: AdamW with learning rate $10^{-4}$, 
-    batch size 12, label smoothing 0.1, gradient clipping at 1.0, and learning-rate reduction on plateau. 
-    All runs use a fixed random seed (42) and deterministic GPU kernels, so results are reproducible. We train 
-    on a single NVIDIA T4 GPU on Google Colab, as well as on a local 3070. 
-    
-    On the RTX 3070, one epoch on the mini split takes about 55 seconds of training plus 20 seconds of validation for
-    either model, and one epoch on the full split takes about 53 minutes plus 5 minutes of validation. 
-    After each epoch, we measure validation loss, token accuracy, and ExpRate (with greedy decoding, so the model reads back its own predictions).
-    We keep the checkpoint with the lowest validation loss.
+        \textbf{Experimental setup:} We train the DenseNet baseline and the hybrid under identical
+        settings, so the only difference is the 3 Transformer encoder layers. Each model is trained on two
+        splits: a random mini subset (4{,}000 / 1{,}000 / 1{,}000, seed 42), used for development and
+        quick comparison, and the full human-written set. We use AdamW (learning rate $10^{-4}$), batch
+        size 12, label smoothing 0.1, gradient clipping at 1.0 and learning-rate reduction on plateau,
+        with a fixed seed and deterministic kernels for reproducibility. We keep the checkpoint with the
+        lowest validation loss. Training ran on an RTX 3070 and a Colab T4. On the 3070, a full-split
+        epoch takes about 58 minutes including validation, and a mini-split epoch takes about 75 seconds.
 
     \textbf{Training Results:} Table~\ref{tab:results} shows test-set results for both models on the mini and full
     MathWriting splits. On the mini split, the two models are nearly tied: the DenseNet baseline reaches 13.0\% ExpRate and 84.3\% token accuracy, 
