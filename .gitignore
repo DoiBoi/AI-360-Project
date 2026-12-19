@@ -56,3 +56,5 @@ outputs/
 .DS_Store
 
 checkpoints.zip
+
+project-stuff-in-jupyter.ipynb
