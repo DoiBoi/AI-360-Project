@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+% --------------------------------------------------
+% Formatting
+% --------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+
+\newcommand{\blue}[1]{{\color{cyan!60!black}#1}}
+\newcommand{\red}[1]{{\color{red}#1}}
+
+
+% --------------------------------------------------
+% Project Information
+% --------------------------------------------------
+\newcommand{\coursename}{AI 360: Deep Learning}
+\newcommand{\groupname}{JAE}
+\newcommand{\projecttitle}{LaTeXify} 
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{\coursename}}\\[0.4em]
+    {\LARGE \textbf{Group Project Final Report}}\\[1em]
+    {\large \projecttitle}\\[1em]
+    \textbf{Group:} \groupname\\
+\end{center}
+
+Please ensure your report $\leq$6 pages excluding references. 
+This template is for guidance, and you can decide the exact details to include, but we do require you to complete each of the tables and we strongly suggest keeping each section that we have provided in the template. Note, you should remove the actual text that is in each section; it is provided only as guidance. 
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+% ==================================================
+\begin{abstract}
+
+\blue{
+In this project, we aim to convert images of handwritten mathematical expressions into accurate
+\LaTeX{} code. This problem matters because students often work through math on paper, and
+retyping every expression by hand to digitize it is slow and error-prone. Our approach builds on
+the encoder--decoder architectures covered in class, using a convolutional encoder to extract visual
+features and an attention-based decoder to generate \LaTeX{} tokens, following prior work on
+image-to-markup generation and datasets such as CROHME.\\
+
+
+[STILL HAVE TO DO: Summarize findings and analysis in 1-2 sentences.]
+
+}
+\end{abstract}
+
+% ==================================================
+\section{Group Composition}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{X l}
+    \toprule
+    \textbf{Team Member} &
+    \textbf{Student ID} \\
+    \midrule
+    \blue{Eddie Yang} & \blue{24738544} \\
+    \blue{Alex Yang} & \blue{52656155}\\
+    \blue{Jordan Lieu} & \blue{33077652}\\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ==================================================
+\section{Introduction and Problem Definition}
+
+Describe the problem that your project was aiming to address in 1 paragraph and explain why it is interesting or important. Your introduction should address the following questions:
+\begin{itemize}[noitemsep]
+    \item What problem were you trying to solve?
+    \item What was the motivation and potential significance of this problem?
+    \item What made the problem suitable for a deep learning approach?
+    \item What was the specific research question or hypothesis you tried to investigate?
+\end{itemize}
+
+Summarize your findings and analysis in 1-2 sentences.
+
+\blue{STILL HAVE TO DO: Summarize findings and analysis in 1-2 sentences.}
+
+% ==================================================
+\section{Related Work and Background}
+
+\blue{
+    Most modern approaches to handwritten math recognition use an encoder--decoder framework.
+    Im2Markup~\cite{deng2017im2markup} first showed that a CNN encoder with an attention-based RNN
+    decoder can translate images directly into \LaTeX{}. WAP~\cite{zhang2017wap} adapted this to
+    handwriting and became a standard baseline. BTTR~\cite{zhao2021bttr} replaced the RNN with a
+    bidirectionally trained Transformer decoder, and CoMER~\cite{zhao2022comer} added coverage
+    attention to stop the model from skipping or repeating symbols. Large OCR models such as
+    TrOCR~\cite{li2023trocr} and Nougat~\cite{blecher2023nougat} perform well, but they are expensive
+    and not designed for handwritten math. Our work builds on BTTR/CoMER encoder–decoder design, replacing 
+    its CNN encoder with a hybrid CNN + Transformer encoder. We plan to evaluate on CROHME~\cite{mahdavi2019crohme} 
+    so our results can be compared directly with published work. We also train on the full MathWriting dataset~\cite{gervais2024mathwriting}, which
+    is larger than CROHME.
+}
+
+
+% ==================================================
+\section{Proposed Model and Methodology}\label{sec:method}
+
+\blue{
+    We treat handwritten math recognition as image-to-sequence translation: given an image $x$ of a
+    handwritten expression, the model outputs its \LaTeX{} token sequence $y = (y_1, \dots, y_T)$.
+    A convolutional encoder turns the image into a grid of feature vectors, and a Transformer decoder
+    generates tokens one at a time while attending to that grid. We compare two encoders: a
+    DenseNet-only baseline following BTTR~\cite{zhao2021bttr} and CoMER~\cite{zhao2022comer}, and our
+    hybrid encoder, which adds Transformer self-attention layers on top of the DenseNet features. Both
+    models are trained from scratch on MathWriting.
+
+    {\bf Preprocessing:} MathWriting stores each sample as pen strokes made of $(x, y)$
+    points, with a normalized \LaTeX{} label. Our renderer draws the strokes as 3-pixel anti-aliased
+    lines in a grayscale image, scaled so the median stroke size is 32 pixels, which keeps character
+    size consistent. Images are inverted (white on black, so padding is zero) and standardized. During
+    training, each image is randomly rescaled by a factor in $[0.7, 1.4]$, which was the case in CoMER. 
+    Inputs are capped at $256 \times 1024$ pixels and zero-padded within a batch, with a mask marking padded
+    pixels so attention ignores them. Labels are split into \LaTeX{} commands, escaped symbols, and single characters, 
+    giving a vocabulary of about 200 tokens.
+
+    {\bf Encoder:} The backbone is the DenseNet-B~\cite{zhang2017wap} used in BTTR and CoMER: a stride-2
+    convolution and max-pool, then three dense blocks (16 bottleneck layers each, growth rate 24)
+    separated by transition layers that halve the channels and resolution. The result is a
+    $684 \times \frac{H}{16} \times \frac{W}{16}$ feature map, which a $1 \times 1$ convolution projects
+    to $d = 256$ channels, followed by a 2D sinusoidal positional encoding and LayerNorm. The baseline
+    passes these features straight to the decoder. Our hybrid model flattens the grid into a
+    sequence (at most 1024 positions) and passes it through 3 Transformer encoder layers (8 heads,
+    feed-forward size 1024, dropout 0.2). A CNN only sees a local neighborhood, while self-attention
+    lets each position use context from the whole expression, such as relating a numerator to its
+    denominator or a superscript to its base.
+
+    {\bf Decoder:} The decoder is a 3-layer pre-norm Transformer decoder (8 heads, feed-forward size
+    1024, dropout 0.1) with 256-dimensional token embeddings and a 1D sinusoidal positional encoding,
+    following CoMER. Each layer applies causal self-attention over previous tokens, cross-attention over
+    the encoder features, and a feed-forward network. A final linear layer outputs vocabulary logits.
+    Unlike CoMER, we use no coverage attention or bidirectional training. The baseline has about 6.5M
+    parameters and the hybrid about 8.8M.
+
+    {\bf Training and inference.} We train with teacher forcing and token-level cross-entropy with
+    label smoothing of 0.1,
+    \[
+        \mathcal{L} = -\frac{1}{T+1} \sum_{t=1}^{T+1} \log p_\theta(y_t \mid y_{<t}, x),
+    \]
+    where $y_{T+1}$ is \texttt{<eos>}. We use AdamW (learning rate and weight decay $10^{-4}$), batch
+    size 12, and gradient clipping at 1.0. The learning rate drops by $10\times$ after
+    5 epochs without validation improvement, and we keep the checkpoint with the lowest validation
+    loss. At test time we decode greedily from \texttt{<bos>} until \texttt{<eos>}. We report
+    expression recognition rate (ExpRate), the fraction of exact matches, and token accuracy.
+
+    {\bf What we built vs.\ borrowed.} The DenseNet backbone, positional encodings, embedding design,
+    scale augmentation come from BTTR and CoMER, and the Transformer layers 
+    are PyTorch built-ins. We implemented the ink renderer, tokenizer and data pipeline, the full model in PyTorch, 
+    the hybrid encoder, and the training loop.
+}
+
+% ==================================================
+\section{Experiments and Analysis}
+
+\blue{
+    \textbf{Dataset Details:} The MathWriting dataset~\cite{gervais2024mathwriting} consists of 230k real plus about
+    400k synthetic expressions, with official train/val/test splits. It contains both handwritten 
+    strokes plus their LaTeX. We use only the human-written expressions: 229{,}864 training, 15{,}674 validation,
+    and 7{,}644 test. We also use a random 4{,}000/1{,}000/1{,}000 subset of these for faster experiments (see Evaluation). We had to render the strokes into images for our model, and standardize the latex code for consistency. 
+    The CROHME dataset~\cite{mahdavi2019crohme} is smaller, with 8k training and 1k test samples, and is a standard benchmark for handwritten math recognition. 
+    MathWriting provides substantially more training data than CROHME, which reduces overfitting, and we plan to evaluate on CROHME for direct comparison with published results.  
+    Both datasets are publicly available for research purposes. Because MathWriting stores pen strokes rather than images,
+    we render all 253k human-written samples to PNG once before training. On our RTX 3070, one epoch over the full
+    training set takes about 53 minutes, plus about 5 minutes for validation.
+
+
+    \textbf{Preprocessing:} We rendered the strokes into grayscale images, scaled to a median stroke size of 32 pixels, and applied random resizing during training. 
+    Images larger than 256x1024 pixels were downscaled. Labels were tokenized into LaTeX commands, escaped symbols, and single characters.
+
+
+    \textbf{Baselines:} We compare our hybrid encoder model against the DenseNet-only encoder, which follows the design of BTTR and CoMER.
+
+
+    \textbf{Metrics:} We report expression recognition rate (ExpRate), the fraction of predicted sequences that exactly match the ground truth, 
+    and token-level accuracy.
+
+    \textbf{Experimental setup:} We train both models (the DenseNet-only baseline and our hybrid
+    CNN + Transformer encoder) under identical settings, so that the only difference between them is
+    the 3 Transformer encoder layers. We use two training sets. 
+    
+    The first is a mini split of MathWriting: 4{,}000 training, 1{,}000 validation, and 1{,}000 test expressions, 
+    sampled at random (seed 42) from the official splits. We used it to develop and debug the pipeline and to compare
+    the two models quickly. The second is the full set of human-written MathWriting expressions: 229{,}864 training, 15{,}674 validation,
+    and 7{,}644 test. 
+    
+    Both models use the hyperparameters in Section~\ref{sec:method}: AdamW with learning rate $10^{-4}$, 
+    batch size 12, label smoothing 0.1, gradient clipping at 1.0, and learning-rate reduction on plateau. 
+    All runs use a fixed random seed (42) and deterministic GPU kernels, so results are reproducible. We train 
+    on a single NVIDIA T4 GPU on Google Colab, as well as on a local 3070. 
+    
+    On the RTX 3070, one epoch on the mini split takes about 55 seconds of training plus 20 seconds of validation for
+    either model, and one epoch on the full split takes about 53 minutes plus 5 minutes of validation. 
+    After each epoch, we measure validation loss, token accuracy, and ExpRate (with greedy decoding, so the model reads back its own predictions).
+    We keep the checkpoint with the lowest validation loss. The results below are on the validation split; we will
+    report test-split scores for these checkpoints once evaluation is complete.
+
+    \textbf{Training Results:} Table~\ref{tab:results} shows the results of both models on the mini and full MathWriting splits. 
+    The DenseNet baseline achieves 88.4\% token accuracy and 28.9\% ExpRate on the mini split, while our hybrid model achieves 88.2\% 
+    token accuracy and 28.9\% ExpRate, indicating that the hybrid encoder does not improve performance on this small dataset. On the full
+    MathWriting split, the DenseNet baseline achieves 96.9\% token accuracy and 66.0\% ExpRate, while we have not yet completed training 
+    the hybrid model on this larger dataset, so those results are left blank.
+
+    \begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{l l c c c c}
+        \toprule
+        \textbf{Model} & \textbf{Train data} & \textbf{Epochs} & \textbf{Params} &
+        \textbf{Token Acc.\ (\%)} & \textbf{ExpRate (\%)} \\
+        \midrule
+        DenseNet (baseline) & Mini MathWriting  & 50 & 6.5M & 88.4 & 28.9 \\
+        Hybrid (ours)       & Mini MathWriting  & 50 & 8.8M & 88.2 & 28.9 \\
+        DenseNet (baseline) & Full MathWriting  & 10 & 6.5M & 96.9 & 66.0 \\
+        Hybrid (ours)       & Full MathWriting  & \blue{--} & 8.8M & \blue{--} & \blue{--} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Recognition results on the MathWriting validation split.}
+    \label{tab:results}
+    \end{table}
+
+    \textbf{Training curves:} Figure~\ref{fig:curves_mini} shows both models trained for 50 epochs
+    on the mini split. The two models train almost identically. Validation loss falls quickly for
+    the first 20 epochs and levels off at about 1.31 by epoch 40, while training loss keeps falling
+    to 0.96, which suggests the models begin to overfit the 4{,}000 training images. Validation
+    ExpRate rises from near zero to about 29\% for both models by epoch 50. The hybrid model trails
+    the DenseNet model slightly for the first 15 epochs and catches up afterwards. 
+    
+    
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=\textwidth]{figures/training_curves_mini.pdf}
+        \caption{Training curves on the mini MathWriting split (4{,}000 training images). Dashed lines
+        are training metrics and solid lines are validation metrics. Token accuracy is measured with
+        teacher forcing. ExpRate uses greedy decoding.}
+        \label{fig:curves_mini}
+    \end{figure}
+    
+
+    \textbf{Qualitative results:} [STILL HAVE TO SHOW test images with the ground-truth \LaTeX{} and
+    each model's prediction (one success and one failure)]
+}
+
+
+{\bf Analysis.} Analyze the experiments above. Specifically: 
+\begin{itemize}[noitemsep]
+    \item Describe whether experiments proved out your hypothesis or not. 
+    \item Discuss if the effect is smaller or larger than expected and hypothesize why.
+    \item Report any ablations you have done that tried to tease this out. 
+\end{itemize}
+
+% ==================================================
+\section{Reflections}
+
+Write a short paragraph describing your project experience and reflecting on it. Specifically, 
+\begin{itemize}[noitemsep]
+    \item What worked and what didn't? 
+    \item What ended up harder or easier? 
+    \item What you liked the most or least? 
+    \item What did you learn from the project?
+    \item What might you do differently if you had to do it again? 
+\end{itemize}    
+
+% ==================================================
+\section{Division of Work}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Team Member} &
+    \textbf{Primary Responsibilities} &
+    \textbf{Contributions} \\
+    \midrule
+    \blue{Jordan} & Training and scripts & Model training, evaluation and prediction scripts \\
+    \blue{Alex} & Dataset preparation and preprocessing & Data pipeline, data cleaning, preprocessing, colab conversion. \\
+    \blue{Eddie} & Model, scripts, and evaluation & Model architecture, training scripts, preprocesing pipeline, evaluation.\\
+    \blue{All} & Evaluation and experimental analysis & Metrics, comparisons, and visualization \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================
+\section{Available Hardware and Computational Resources}
+
+Describe the computational resources that you used for the project. Include relevant details such as GPUs or other accelerators that were available (model and memory, if known) beyond colab.
+
+% ==================================================
+
+\blue{
+    \begin{thebibliography}{9}
+
+    \bibitem{blecher2023nougat}
+    Lukas Blecher, Guillem Cucurull, Thomas Scialom, and Robert Stojnic.
+    \newblock Nougat: Neural optical understanding for academic documents.
+    \newblock {\em arXiv preprint arXiv:2308.13418}, 2023.
+
+    \bibitem{deng2017im2markup}
+    Yuntian Deng, Anssi Kanervisto, Jeffrey Ling, and Alexander~M. Rush.
+    \newblock Image-to-markup generation with coarse-to-fine attention.
+    \newblock In {\em Proceedings of the 34th International Conference on Machine
+    Learning}, volume~70 of {\em PMLR}, 2017.
+
+    \bibitem{gervais2024mathwriting}
+    Philippe Gervais, Anastasiia Fadeeva, and Andrii Maksai.
+    \newblock MathWriting: A dataset for handwritten mathematical expression
+    recognition.
+    \newblock {\em arXiv preprint arXiv:2404.10690}, 2024.
+
+    \bibitem{li2023trocr}
+    Minghao Li, Tengchao Lv, Jingye Chen, Lei Cui, Yijuan Lu, Dinei Florencio, Cha
+    Zhang, Zhoujun Li, and Furu Wei.
+    \newblock TrOCR: Transformer-based optical character recognition with
+    pre-trained models.
+    \newblock In {\em Proceedings of the AAAI Conference on Artificial
+    Intelligence}, 2023.
+
+    \bibitem{mahdavi2019crohme}
+    Mahshad Mahdavi, Richard Zanibbi, Harold Mouch{\`e}re, Christian Viard-Gaudin,
+    and Utpal Garain.
+    \newblock ICDAR 2019 CROHME + TFD: Competition on recognition of handwritten
+    mathematical expressions and typeset formula detection.
+    \newblock In {\em International Conference on Document Analysis and Recognition
+    (ICDAR)}, 2019.
+
+    \bibitem{zhang2017wap}
+    Jianshu Zhang, Jun Du, Shiliang Zhang, Dan Liu, Yulong Hu, Jinshui Hu, Si~Wei,
+    and Lirong Dai.
+    \newblock Watch, attend and parse: An end-to-end neural network based approach
+    to handwritten mathematical expression recognition.
+    \newblock {\em Pattern Recognition}, 71:196--206, 2017.
+
+    \bibitem{zhao2022comer}
+    Wenqi Zhao and Liangcai Gao.
+    \newblock CoMER: Modeling coverage for transformer-based handwritten
+    mathematical expression recognition.
+    \newblock In {\em European Conference on Computer Vision (ECCV)}, 2022.
+
+    \bibitem{zhao2021bttr}
+    Wenqi Zhao, Liangcai Gao, Zuoyu Yan, Shuai Peng, Lin Du, and Ziyin Zhang.
+    \newblock Handwritten mathematical expression recognition with bidirectionally
+    trained transformer.
+    \newblock In {\em International Conference on Document Analysis and Recognition
+    (ICDAR)}, 2021.
+
+    \end{thebibliography}
+}
+\end{document}

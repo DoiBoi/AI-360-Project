@@ -269,10 +269,58 @@ Summarize your findings and analysis in 1-2 sentences.
         teacher forcing. ExpRate uses greedy decoding.}
         \label{fig:curves_mini}
     \end{figure}
+
+
+    Figure~\ref{fig:curves_full} shows both models trained for 10 epochs on the full split. With
+    roughly 230{,}000 training images, the gap between training and validation loss stays small
+    (about 0.04 at epoch 9, compared with 0.36 on the mini split), so the models no longer overfit.
+    The hybrid model learns faster early on: at epoch 3 its validation ExpRate is 57.7\% against
+    47.4\% for DenseNet. DenseNet catches up by epoch 8, and both models reach their lowest
+    validation loss at epoch 9, where the hybrid model scores 66.2\% ExpRate and DenseNet 66.0\%.
+    At epoch 10 the hybrid model's ExpRate drops to 63.5\%, while DenseNet holds at 65.9\%.
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=\textwidth]{figures/training_curves_full.pdf}
+        \caption{Training curves on the full MathWriting split. Dashed lines are training metrics
+        and solid lines are validation metrics. DenseNet's curves start at epoch 2 because only the
+        validation loss of its first epoch was logged.}
+        \label{fig:curves_full}
+    \end{figure}
     
 
-    \textbf{Qualitative results:} [STILL HAVE TO SHOW test images with the ground-truth \LaTeX{} and
-    each model's prediction (one success and one failure)]
+    \textbf{Qualitative results:} Figure~\ref{fig:qualitative} shows three test images with the
+    ground-truth \LaTeX{} and the predictions of both models trained on the full split. In the first,
+    both models read a fraction with subscripts, superscripts and absolute-value bars exactly. In the
+    second, DenseNet reads both lowercase x's as uppercase X, while the hybrid model gets the case
+    right. In the third, both models fail on the word ``system'' written as a subscript. The writer's
+    y looks like an x, so the hybrid model reads ``sxstem''. DenseNet splits the same letters into
+    symbols and predicts \texttt{S\textbackslash{}times S+em}. Most of the errors we saw among 20 random test images
+    are of these kinds: look-alike characters (x and X, y and x, $\delta$ and d) and whole words
+    written in math mode, which are rare in the training data.
+
+    \begin{figure}[h]
+        \centering
+        \small
+        \begin{tabular}{m{0.36\textwidth} m{0.56\textwidth}}
+            \includegraphics[height=1.1cm]{figures/qual_success.png} &
+            \textbf{Truth:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \newline
+            \textbf{DenseNet:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \newline
+            \textbf{Hybrid:} \texttt{h(x)=\textbackslash{}frac\{x\_\{i\}\}\{|x|\^{}\{2\}\}} \\ \addlinespace[1em]
+            \includegraphics[height=1.1cm]{figures/qual_case.png} &
+            \textbf{Truth:} \texttt{|\textbackslash{}overline\{x\}-x|\textbackslash{}le M} \newline
+            \textbf{DenseNet:} \texttt{|\textbackslash{}overline\{X\}-X|\textbackslash{}le M} \newline
+            \textbf{Hybrid:} \texttt{|\textbackslash{}overline\{x\}-x|\textbackslash{}le M} \\ \addlinespace[1em]
+            \includegraphics[width=0.34\textwidth]{figures/qual_failure.png} &
+            \textbf{Truth:} \texttt{\textbackslash{}Delta U\_\{system\}=Q} \newline
+            \textbf{DenseNet:} \texttt{\textbackslash{}Delta U\_\{S\textbackslash{}times S+em\}=Q} \newline
+            \textbf{Hybrid:} \texttt{\textbackslash{}Delta U\_\{sxstem\}=Q} \\
+        \end{tabular}
+        \caption{Test images from the full MathWriting split with the true \LaTeX{} and each model's
+        greedy prediction. Top: both models are correct. Middle: only the hybrid model is correct.
+        Bottom: both models fail on a word written as a subscript.}
+        \label{fig:qualitative}
+    \end{figure}
 }
 
 
