@@ -256,42 +256,6 @@
     \end{figure}
 }
 
-\textbf{Ablation variants:} To see which parts of the hybrid model and training recipe matter, we
-train the hybrid with one change at a time. Every variant is the tuned configuration plus a single
-change, trained on the mini split for 10 epochs and repeated over several seeds. Variants are
-scored by their lowest validation loss, and a change counts as better or worse only if its runs do
-not overlap the baseline's runs across seeds. Table~\ref{tab:ablation_variants} lists the variants.
-
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabularx}{\textwidth}{l l X}
-        \toprule
-        Group & Variant & Change from the tuned hybrid \\
-        \midrule
-        --- & Baseline & No change (3 encoder layers, 3 decoder layers, 16 dense layers per block, growth rate 24, $d_{\text{model}}=256$). \\
-        \midrule
-        \multirow{8}{*}{Architecture}
-            & No Transformer encoder & Remove the 3 encoder layers, which gives the DenseNet model with the same decoder. \\
-            & Encoder layers: 1 / 6 & Use 1 or 6 Transformer encoder layers instead of 3. \\
-            & Decoder layers: 1 / 6 & Use 1 or 6 Transformer decoder layers instead of 3. \\
-            & Dense layers: 8 & Use 8 layers per dense block instead of 16, making the CNN shallower. \\
-            & Growth rate: 12 & Add 12 channels per dense layer instead of 24, making the CNN narrower. \\
-            & $d_{\text{model}}$: 128 & Halve the feature size shared by the encoder and decoder from 256. \\
-        \midrule
-        \multirow{5}{*}{\shortstack[l]{Data and\\training}}
-            & No scale augmentation & Train on images at their original size, without the random resize in the range 0.7--1.4. \\
-            & No normalization & Feed raw pixel values without standardizing by the training mean and standard deviation. \\
-            & No label smoothing & Set label smoothing to 0 (tuned value 0.07). \\
-            & No dropout & Set encoder and decoder dropout to 0 (tuned values 0.16 and 0.19). \\
-            & No weight decay & Set AdamW weight decay to 0 (tuned value $4.8\times10^{-4}$). \\
-        \bottomrule
-    \end{tabularx}
-    \caption{Ablation variants. Each row changes one setting of the tuned hybrid model and keeps
-    everything else fixed.}
-    \label{tab:ablation_variants}
-\end{table}
-
 \textbf{Ablation results:} Table~\ref{tab:ablation_results} reports each variant's mean over 2 seeds on the
 mini validation split, taken at the epoch with the lowest validation loss. Six of the 13 changes lower the
 validation loss, five raise it, and two (no normalization, no label smoothing) are within noise.
