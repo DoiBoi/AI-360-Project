@@ -41,7 +41,7 @@ outputs/
 *.lot
 *.nav
 *.out
-*.pdf
+*\deliverables.pdf
 *.run.xml
 *.snm
 *.synctex.gz
