@@ -63,13 +63,13 @@
 % ==================================================
 \begin{abstract}
 \blue{
-    We convert images of handwritten mathematical expressions into \LaTeX{} code, which would save
+    In this project, our model converts images of handwritten mathematical expressions into \LaTeX{} code, which would save
     students from retyping math they work through on paper. We compare two encoder--decoder models
     trained from scratch on Google's MathWriting dataset: a DenseNet encoder baseline, and a hybrid
     that adds Transformer self-attention layers on top of the DenseNet features. Both use a
     Transformer decoder. \\
     
-    On the full MathWriting test set, the hybrid gives a small but consistent
+    On the full MathWriting test set, the hybrid gives a small
     improvement, raising ExpRate from 53.5\% to 54.3\% and lowering token error rate from 8.1\% to
     7.6\%. Training on the full dataset instead of a 4k-image subset has a much larger effect,
     roughly quadrupling ExpRate for both models (from about 13\% to 54\%).\\\\
@@ -101,7 +101,7 @@
     \LaTeX{} code. Students often work through math on paper, and retyping every expression by hand
     to digitize it is slow and error-prone. Deep learning is well-suited for this task because handwriting varies
     widely between writers, and math has a two-dimensional structure (fractions, superscripts, nested
-    roots) that hand-written rules struggle to capture, while large labeled datasets such as Google's
+    roots) that hand-written rules struggle to capture, and large labeled datasets for this exact problem such as Google's
     MathWriting now exist. Following the encoder--decoder architectures covered in class and prior
     work on image-to-markup generation, we use a convolutional encoder to extract visual features and
     a Transformer decoder to generate \LaTeX{} tokens. Our research question is whether adding
@@ -109,9 +109,8 @@
     across the whole expression, improves recognition over a DenseNet-only baseline.\\
 
     On the full MathWriting test set, the hybrid encoder gave a small but consistent improvement,
-    raising ExpRate from 53.5\% to 54.3\% and lowering token error rate from 8.1\% to 7.6\%, while
-    training on the full dataset instead of a 4k-image subset had a much larger effect, roughly
-    quadrupling ExpRate for both models.
+    raising ExpRate from 53.5\% to 54.3\% and lowering token error rate from 8.1\% to 7.6\%.
+    Training on the full dataset instead of a 4k-image subset had a much larger effect, roughly quadrupling ExpRate for both models.
 }
 % ==================================================
 \section{Related Work and Background}
@@ -135,35 +134,26 @@
 \section{Proposed Model and Methodology}\label{sec:method}
 
 \blue{
-    We treat handwritten math recognition as image-to-sequence translation: given an image of a
-    handwritten expression, the model outputs its \LaTeX{} token sequence. A convolutional encoder
+    Given an image of a handwritten expression, the model translates and outputs its \LaTeX{} token sequence. A convolutional encoder
     turns the image into a grid of features, and a Transformer decoder generates tokens one at a time
     while attending to that grid. We compare two encoders: a DenseNet-only baseline following
     BTTR~\cite{zhao2021bttr} and CoMER~\cite{zhao2022comer}, and our hybrid encoder, which adds
-    Transformer self-attention layers on top of the DenseNet features. Both are trained from scratch.
+    Transformer self-attention layers on top of the DenseNet features. Both are trained from scratch using random initialization of the parameters.
 
     \textbf{Preprocessing:} MathWriting stores each sample as pen strokes with a normalized \LaTeX{}
-    label. We render the strokes into grayscale images, scaled so characters have a consistent size,
-    and randomly rescale them during training as CoMER did. Labels are split into \LaTeX{} commands,
-    escaped symbols and single characters (a vocabulary of 202 tokens on the mini split and 230 on
-    the full split).
+    label. We rendered the strokes into grayscale images, scaled so characters have a consistent size,
+    and randomly rescale them during training like CoMER did. Labels are split into \LaTeX{} commands,
+    escaped symbols and single characters. The vocabulary has a size of 202 tokens on the mini split and 230 on the full split.
 
     \textbf{Model:} Both models use the DenseNet backbone from BTTR and CoMER~\cite{zhang2017wap},
     projected to 256 channels with a 2D positional encoding. The baseline passes these features
     straight to the decoder. The hybrid adds 3 Transformer encoder layers, so each position can use
     context from the whole expression (e.g.\ relating a numerator to its denominator), while a CNN
-    only sees a local neighborhood. The decoder is a 3-layer Transformer decoder following CoMER,
-    without its coverage attention or bidirectional training. The baseline has about 6.5M parameters
-    and the hybrid about 8.8M.
+    only sees a local neighborhood. The decoder is a 3-layer Transformer decoder similar to CoMER's. However, we didn't implement its coverage attention or bidirectional training. The baseline has about 6.5M parameters and the hybrid about 8.8M.
 
-    \textbf{Training and evaluation:} We train with teacher forcing and cross-entropy loss (label
-    smoothing 0.1) using AdamW, keep the checkpoint with the lowest validation loss, and decode
-    greedily at test time. We report ExpRate (exact expression matches), ExpRate with at most one or two token
-    errors, token error rate, and token accuracy.
+    \textbf{Training and evaluation:} We trained with teacher forcing and cross-entropy loss, with label smoothing = 0.1 and AdamW. For the final version of the model, we keep the parameters of the checkpoint with the lowest validation loss. Decoding is greedy during testing. The metrics we reported were ExpRate (exact expression matches), ExpRate with at most one token error, ExpRate with at most two token errors, token error rate, and token accuracy.
 
-    \textbf{What we built vs.\ borrowed:} The DenseNet backbone, positional encodings and scale
-    augmentation come from BTTR and CoMER, and the Transformer layers are PyTorch built-ins. We
-    implemented the ink renderer, tokenizer, data pipeline, full model, hybrid encoder and training loop.
+    \textbf{What we built vs.\ borrowed:} The DenseNet backbone, positional encodings and scale augmentation come from BTTR and CoMER, and the Transformer layers was PyTorch. We implemented the ink renderer, tokenizer, data pipeline, full model, hybrid encoder and training loop.
 }
 % ==================================================
 \section{Experiments and Analysis}
@@ -176,21 +166,18 @@
         larger than the standard CROHME benchmark~\cite{mahdavi2019crohme} (about 8k training samples),
         which helps reduce overfitting.
     
-        \textbf{Metrics:} We report ExpRate, the fraction of predictions that exactly match the ground
-        truth, and ExpRate allowing at most one ($\leq$1) or two ($\leq$2) token errors. We also report
+        \textbf{Metrics:} We reported the ExpRate, the fraction of predictions that exactly match the ground
+        truth, and ExpRate allowing at most one or two token errors. We also report
         token error rate (edit distance divided by ground-truth length) and token accuracy.
     
-        \textbf{Experimental setup:} We train the DenseNet baseline and the hybrid under identical
-        settings, so the only difference is the 3 Transformer encoder layers. Each model is trained on two
-        splits: a random mini subset (4{,}000 / 1{,}000 / 1{,}000, seed 42), used for development and
-        quick comparison, and the full human-written set. We use AdamW (learning rate $10^{-4}$), batch
+        \textbf{Experimental setup:} The DenseNet baseline and the hybrid model were trained under identical settings, so the only difference is the 3 Transformer encoder layers. Each model is trained on two
+        splits, a mini and the full human-written set. The random mini subset (4{,}000 / 1{,}000 / 1{,}000, seed 42) was used for development and quick comparison. We use AdamW (learning rate $10^{-4}$), batch
         size 12, label smoothing 0.1 (10\% leniency), gradient clipping at 1.0 and learning-rate reduction on plateau,
-        with a fixed seed and deterministic kernels for reproducibility. We keep the checkpoint with the
-        lowest validation loss. Training ran on an RTX 3070 and a Colab T4. On the 3070, a full-split
+        with a fixed seed and deterministic kernels for reproducibility. The parameters of the checkpoint with the lowest validation loss was kept. Training ran on an RTX 5070 and a Colab T4. On the 5070, a full-split
         epoch takes about 58 minutes including validation, and a mini-split epoch takes about 75 seconds.
 
         \textbf{Training Results:} Table~\ref{tab:results} shows test-set results for both models on the mini and full
-        MathWriting splits. On the mini split, the two models are nearly tied: the DenseNet baseline reaches 13.0\% ExpRate and 84.3\% token accuracy, 
+        MathWriting splits. On the mini split, the two models are nearly tied, with the DenseNet baseline reaching 13.0\% ExpRate and 84.3\% token accuracy, 
         compared with 12.8\% and 84.0\% for the hybrid, indicating that the hybrid encoder does not help on this small dataset. On the full split, the 
         hybrid outperforms the baseline on every metric, reaching 54.3\% vs.\ 53.5\% ExpRate, 72.4\% vs.\ 70.8\% ExpRate with at most one error, and a 
         lower token error rate (7.6\% vs.\ 8.1\%). Training on the full data has a much larger effect than the encoder change, roughly quadrupling ExpRate for both models.
@@ -215,15 +202,10 @@
     \end{table}
 
     \textbf{Training curves:} Figure~\ref{fig:curves_mini} shows both models trained for 50 epochs
-    on the mini split. The two models train almost identically. Validation loss falls quickly for
-    the first 20 epochs and levels off at about 1.31 by epoch 40, while training loss keeps falling
-    to 0.96, which suggests the models begin to overfit the 4{,}000 training images. Validation
-    ExpRate rises from near zero to about 29\% for both models by epoch 50. The hybrid model trails
-    the DenseNet model slightly for the first 15 epochs and catches up afterwards. 
-    Figure~\ref{fig:curves_full} shows both models trained for 10 epochs on the full split. With
-    roughly 230{,}000 training images, the gap between training and validation loss stays small
-    (about 0.04 at epoch 9, compared with 0.36 on the mini split), so the models no longer overfit.
-    The hybrid model learns faster early on: at epoch 3 its validation ExpRate is 57.7\% against
+    on the mini split. The two models train almost identically. Validation loss falls quickly for the first 20 epochs, then stays at about 1.31 by epoch 40, while training loss keeps falling to 0.96. This likely shows that the models begin to overfit the 4{,}000 training images. Validation
+    ExpRate increases to about 29\% for both models by epoch 50. The hybrid model is slightly behind the DenseNet model for the first 15 epochs, and catches up afterwards. 
+    Figure~\ref{fig:curves_full} shows both models trained for 10 epochs on the full split. With roughly 230{,}000 training images, the gap between training and validation loss stays small (about 0.04 at epoch 9, compared with 0.36 on the mini split), so the models no longer overfit.
+    The hybrid model learns faster early on, with the greatest difference at epoch 3. Its validation ExpRate is 57.7\% compared to
     47.4\% for DenseNet. DenseNet catches up by epoch 8, and both models reach their lowest
     validation loss at epoch 9, where the hybrid model scores 66.2\% ExpRate and DenseNet 66.0\%.
     At epoch 10 the hybrid model's ExpRate drops to 63.5\%, while DenseNet holds at 65.9\%.
@@ -247,15 +229,8 @@
     \end{figure}
     
 
-    \textbf{Qualitative results:} Figure~\ref{fig:qualitative} shows three test images with the
-    ground-truth \LaTeX{} and the predictions of both models trained on the full split. In the first,
-    both models read a fraction with subscripts, superscripts and absolute-value bars exactly. In the
-    second, DenseNet reads both lowercase x's as uppercase X, while the hybrid model gets the case
-    right. In the third, both models fail on the word ``system'' written as a subscript. The writer's
-    y looks like an x, so the hybrid model reads ``sxstem''. DenseNet splits the same letters into
-    symbols and predicts \texttt{S\textbackslash{}times S+em}. Most of the errors we saw among 20 random test images
-    are of these kinds: look-alike characters (x and X, y and x, $\delta$ and d) and whole words
-    written in math mode, which are rare in the training data.
+    \textbf{Qualitative results:} Figure~\ref{fig:qualitative} displays three test images with the ground-truth \LaTeX{} and the predictions of both models trained on the full split. In the first, both models read a fraction with subscripts, superscripts and absolute-value bars exactly. In the second, DenseNet reads both lowercase x's as uppercase X, while the hybrid model gets the case right. In the third, both models fail on the word ``system'' written as a subscript. The written
+    y looks like an x, leading the hybrid model to read ``sxstem''. DenseNet splits the same letters into symbols and predicts \texttt{S\textbackslash{}times S+em}. Most of the errors we saw among 20 random test images are difficult lookalike characters, such as x and X, y and x, $\delta$ and d, and whole words written in math mode.
 
     \begin{figure}[H]
         \centering
@@ -281,9 +256,46 @@
     \end{figure}
 }
 
+\textbf{Ablation variants:} To see which parts of the hybrid model and training recipe matter, we
+train the hybrid with one change at a time. Every variant is the tuned configuration plus a single
+change, trained on the mini split for 10 epochs and repeated over several seeds. Variants are
+scored by their lowest validation loss, and a change counts as better or worse only if its runs do
+not overlap the baseline's runs across seeds. Table~\ref{tab:ablation_variants} lists the variants.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        Group & Variant & Change from the tuned hybrid \\
+        \midrule
+        --- & Baseline & No change (3 encoder layers, 3 decoder layers, 16 dense layers per block, growth rate 24, $d_{\text{model}}=256$). \\
+        \midrule
+        \multirow{8}{*}{Architecture}
+            & No Transformer encoder & Remove the 3 encoder layers, which gives the DenseNet model with the same decoder. \\
+            & Encoder layers: 1 / 6 & Use 1 or 6 Transformer encoder layers instead of 3. \\
+            & Decoder layers: 1 / 6 & Use 1 or 6 Transformer decoder layers instead of 3. \\
+            & Dense layers: 8 & Use 8 layers per dense block instead of 16, making the CNN shallower. \\
+            & Growth rate: 12 & Add 12 channels per dense layer instead of 24, making the CNN narrower. \\
+            & $d_{\text{model}}$: 128 & Halve the feature size shared by the encoder and decoder from 256. \\
+        \midrule
+        \multirow{5}{*}{\shortstack[l]{Data and\\training}}
+            & No scale augmentation & Train on images at their original size, without the random resize in the range 0.7--1.4. \\
+            & No normalization & Feed raw pixel values without standardizing by the training mean and standard deviation. \\
+            & No label smoothing & Set label smoothing to 0 (tuned value 0.07). \\
+            & No dropout & Set encoder and decoder dropout to 0 (tuned values 0.16 and 0.19). \\
+            & No weight decay & Set AdamW weight decay to 0 (tuned value $4.8\times10^{-4}$). \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Ablation variants. Each row changes one setting of the tuned hybrid model and keeps
+    everything else fixed.}
+    \label{tab:ablation_variants}
+\end{table}
+
+
 \blue{
-    \textbf{Analysis:} Our results only partially support our hypothesis. On the full split, the hybrid is ahead on every test metric, but only by 0.1--1.6 points, and on the mini split the two models are about even. One likely reason is that most of our model's errors come from ambiguous handwriting, such as confusing $x$ with $X$ or $\delta$ with $d$, which global context cannot resolve. The DenseNet encoder also already has a large receptive field, so short expressions gain little from extra global context. Finally, we trained for only 10 epochs on the full split, so the gap may grow with longer training. Because each model was trained once, a gap this small could
-    also be partly due to run-to-run variation.
+    \textbf{Analysis:} Our results only partially support our hypothesis. On the full split, the hybrid is ahead on every test metric, but only by 0.1--1.6 points, and on the mini split the two models are about even. One likely reason is that most of our model's errors come from ambiguous handwriting, such as what we saw above when it confused $x$ with $X$ or $\delta$ with $d$, which global context cannot resolve. The DenseNet encoder also already has a large receptive field, so short expressions don't benefit much from the extra global context. We also only trained for 10 epochs on the full split, so the gap may grow with longer training. Because each model was trained once, a gap this small could
+    also be due to run-to-run variation.
 }
 
 % ==================================================
@@ -326,9 +338,9 @@ If we did it again, we would set up full logging and deterministic training from
 \section{Available Hardware and Computational Resources}
 
 \blue{
-    One team member trained locally on an NVIDIA RTX 3070 (8\,GB VRAM).
+    One team member trained locally on an NVIDIA RTX 5070 (8\,GB VRAM).
     The other members used Google Colab with NVIDIA A100 (40\,GB) and T4 (16\,GB) GPUs.
-    The full-split models were trained on the 3070, where one epoch over the 230k training
+    The full-split models were trained on the 5070, where one epoch over the 230k training
     images took about 53 minutes plus 5 minutes for validation. The mini-split models
     trained in a few minutes per run.
 }
