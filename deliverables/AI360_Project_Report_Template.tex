@@ -33,7 +33,7 @@
 \setlist[enumerate]{leftmargin=1.5em}
 
 
-\newcommand{\blue}[1]{{\color{blue!60!black}#1}}
+\newcommand{\blue}[1]{{\color{black}#1}}
 \newcommand{\red}[1]{{\color{red}#1}}
 
 
@@ -56,28 +56,23 @@
     \textbf{Group:} \groupname\\
 \end{center}
 
-Please ensure your report $\leq$6 pages excluding references. 
-This template is for guidance, and you can decide the exact details to include, but we do require you to complete each of the tables and we strongly suggest keeping each section that we have provided in the template. Note, you should remove the actual text that is in each section; it is provided only as guidance. 
-
 \vspace{0.5em}
 \hrule
 \vspace{1em}
 
 % ==================================================
 \begin{abstract}
-
 \blue{
-In this project, we aim to convert images of handwritten mathematical expressions into accurate
-\LaTeX{} code. This problem matters because students often work through math on paper, and
-retyping every expression by hand to digitize it is slow and error-prone. Our approach builds on
-the encoder--decoder architectures covered in class, using a convolutional encoder to extract visual
-features and an attention-based decoder to generate \LaTeX{} tokens, following prior work on
-image-to-markup generation and datasets such as CROHME.\\
-
-On the full MathWriting test set, adding Transformer layers on top of the DenseNet encoder gave a 
-small but consistent improvement, raising ExpRate from 53.5\% to 54.3\% and lowering token error 
-rate from 8.1\% to 7.6\%. Training on the full dataset instead of a 4k-image subset had a much larger 
-effect, roughly quadrupling ExpRate for both models (from about 13\% to 54\%).
+    We convert images of handwritten mathematical expressions into \LaTeX{} code, which would save
+    students from retyping math they work through on paper. We compare two encoder--decoder models
+    trained from scratch on Google's MathWriting dataset: a DenseNet encoder baseline, and a hybrid
+    that adds Transformer self-attention layers on top of the DenseNet features. Both use a
+    Transformer decoder. \\
+    
+    On the full MathWriting test set, the hybrid gives a small but consistent
+    improvement, raising ExpRate from 53.5\% to 54.3\% and lowering token error rate from 8.1\% to
+    7.6\%. Training on the full dataset instead of a 4k-image subset has a much larger effect,
+    roughly quadrupling ExpRate for both models (from about 13\% to 54\%).\\\\
 }
 \end{abstract}
 
@@ -101,15 +96,23 @@ effect, roughly quadrupling ExpRate for both models (from about 13\% to 54\%).
 % ==================================================
 \section{Introduction and Problem Definition}
 
-Describe the problem that your project was aiming to address in 1 paragraph and explain why it is interesting or important. Your introduction should address the following questions:
-\begin{itemize}[noitemsep]
-    \item What problem were you trying to solve?
-    \item What was the motivation and potential significance of this problem?
-    \item What made the problem suitable for a deep learning approach?
-    \item What was the specific research question or hypothesis you tried to investigate?
-\end{itemize}
+\blue{
+    In this project, we aim to convert images of handwritten mathematical expressions into accurate
+    \LaTeX{} code. Students often work through math on paper, and retyping every expression by hand
+    to digitize it is slow and error-prone. Deep learning is well-suited for this task because handwriting varies
+    widely between writers, and math has a two-dimensional structure (fractions, superscripts, nested
+    roots) that hand-written rules struggle to capture, while large labeled datasets such as Google's
+    MathWriting now exist. Following the encoder--decoder architectures covered in class and prior
+    work on image-to-markup generation, we use a convolutional encoder to extract visual features and
+    a Transformer decoder to generate \LaTeX{} tokens. Our research question is whether adding
+    Transformer self-attention layers on top of a DenseNet encoder, giving each feature global context
+    across the whole expression, improves recognition over a DenseNet-only baseline.\\
 
-Summarize your findings and analysis in 1-2 sentences.
+    On the full MathWriting test set, the hybrid encoder gave a small but consistent improvement,
+    raising ExpRate from 53.5\% to 54.3\% and lowering token error rate from 8.1\% to 7.6\%, while
+    training on the full dataset instead of a 4k-image subset had a much larger effect, roughly
+    quadrupling ExpRate for both models.
+}
 % ==================================================
 \section{Related Work and Background}
 
@@ -139,13 +142,13 @@ Summarize your findings and analysis in 1-2 sentences.
     BTTR~\cite{zhao2021bttr} and CoMER~\cite{zhao2022comer}, and our hybrid encoder, which adds
     Transformer self-attention layers on top of the DenseNet features. Both are trained from scratch.
 
-    {\bf Preprocessing:} MathWriting stores each sample as pen strokes with a normalized \LaTeX{}
+    \textbf{Preprocessing:} MathWriting stores each sample as pen strokes with a normalized \LaTeX{}
     label. We render the strokes into grayscale images, scaled so characters have a consistent size,
-    and randomly rescale them during training as in CoMER. Labels are split into \LaTeX{} commands,
+    and randomly rescale them during training as CoMER did. Labels are split into \LaTeX{} commands,
     escaped symbols and single characters (a vocabulary of 202 tokens on the mini split and 230 on
     the full split).
 
-    {\bf Model:} Both models use the DenseNet backbone from BTTR and CoMER~\cite{zhang2017wap},
+    \textbf{Model:} Both models use the DenseNet backbone from BTTR and CoMER~\cite{zhang2017wap},
     projected to 256 channels with a 2D positional encoding. The baseline passes these features
     straight to the decoder. The hybrid adds 3 Transformer encoder layers, so each position can use
     context from the whole expression (e.g.\ relating a numerator to its denominator), while a CNN
@@ -153,12 +156,12 @@ Summarize your findings and analysis in 1-2 sentences.
     without its coverage attention or bidirectional training. The baseline has about 6.5M parameters
     and the hybrid about 8.8M.
 
-    {\bf Training and evaluation:} We train with teacher forcing and cross-entropy loss (label
+    \textbf{Training and evaluation:} We train with teacher forcing and cross-entropy loss (label
     smoothing 0.1) using AdamW, keep the checkpoint with the lowest validation loss, and decode
-    greedily at test time. We report ExpRate (exact matches), ExpRate with at most one or two token
+    greedily at test time. We report ExpRate (exact expression matches), ExpRate with at most one or two token
     errors, token error rate, and token accuracy.
 
-    {\bf What we built vs.\ borrowed:} The DenseNet backbone, positional encodings and scale
+    \textbf{What we built vs.\ borrowed:} The DenseNet backbone, positional encodings and scale
     augmentation come from BTTR and CoMER, and the Transformer layers are PyTorch built-ins. We
     implemented the ink renderer, tokenizer, data pipeline, full model, hybrid encoder and training loop.
 }
@@ -175,29 +178,29 @@ Summarize your findings and analysis in 1-2 sentences.
     
         \textbf{Metrics:} We report ExpRate, the fraction of predictions that exactly match the ground
         truth, and ExpRate allowing at most one ($\leq$1) or two ($\leq$2) token errors. We also report
-        token error rate (edit distance divided by ground-truth length, lower is better) and token accuracy.
+        token error rate (edit distance divided by ground-truth length) and token accuracy.
     
         \textbf{Experimental setup:} We train the DenseNet baseline and the hybrid under identical
         settings, so the only difference is the 3 Transformer encoder layers. Each model is trained on two
         splits: a random mini subset (4{,}000 / 1{,}000 / 1{,}000, seed 42), used for development and
         quick comparison, and the full human-written set. We use AdamW (learning rate $10^{-4}$), batch
-        size 12, label smoothing 0.1, gradient clipping at 1.0 and learning-rate reduction on plateau,
+        size 12, label smoothing 0.1 (10\% leniency), gradient clipping at 1.0 and learning-rate reduction on plateau,
         with a fixed seed and deterministic kernels for reproducibility. We keep the checkpoint with the
         lowest validation loss. Training ran on an RTX 3070 and a Colab T4. On the 3070, a full-split
         epoch takes about 58 minutes including validation, and a mini-split epoch takes about 75 seconds.
 
-    \textbf{Training Results:} Table~\ref{tab:results} shows test-set results for both models on the mini and full
-    MathWriting splits. On the mini split, the two models are nearly tied: the DenseNet baseline reaches 13.0\% ExpRate and 84.3\% token accuracy, 
-    compared with 12.8\% and 84.0\% for the hybrid, indicating that the hybrid encoder does not help on this small dataset. On the full split, the 
-    hybrid outperforms the baseline on every metric, reaching 54.3\% vs.\ 53.5\% ExpRate, 72.4\% vs.\ 70.8\% ExpRate with at most one error, and a 
-    lower token error rate (7.6\% vs.\ 8.1\%). Training on the full data has a much larger effect than the encoder change, roughly quadrupling ExpRate for both models.
+        \textbf{Training Results:} Table~\ref{tab:results} shows test-set results for both models on the mini and full
+        MathWriting splits. On the mini split, the two models are nearly tied: the DenseNet baseline reaches 13.0\% ExpRate and 84.3\% token accuracy, 
+        compared with 12.8\% and 84.0\% for the hybrid, indicating that the hybrid encoder does not help on this small dataset. On the full split, the 
+        hybrid outperforms the baseline on every metric, reaching 54.3\% vs.\ 53.5\% ExpRate, 72.4\% vs.\ 70.8\% ExpRate with at most one error, and a 
+        lower token error rate (7.6\% vs.\ 8.1\%). Training on the full data has a much larger effect than the encoder change, roughly quadrupling ExpRate for both models.
 
     \begin{table}[h]
         \centering
         \small
         \begin{tabular}{llccccc}
             \toprule
-            Split & Model & ExpRate & $\leq$1 & $\leq$2 & Token err.\ $\downarrow$ & Token acc. \\
+            Split & Model & ExpRate & $\leq$1 & $\leq$2 & Token err.\ & Token acc. \\
             \midrule
             \multirow{2}{*}{Mini} & DenseNet & \textbf{13.0} & \textbf{24.0} & 33.5 & 31.2 & \textbf{84.3} \\
                                 & Hybrid   & 12.8 & 23.9 & \textbf{34.4} & \textbf{29.3} & 84.0 \\
@@ -207,7 +210,7 @@ Summarize your findings and analysis in 1-2 sentences.
             \bottomrule
         \end{tabular}
         \caption{Test-set results (\%) on the mini (1,000 images) and full (7,644 images) MathWriting test splits. $\leq$1 and $\leq$2 
-        are ExpRate allowing at most one or two token errors. Lower is better for token error rate. Best result per split in bold.}
+        are ExpRate allowing at most one or two token errors. Lower is better for token error rate.}
         \label{tab:results}
     \end{table}
 
@@ -278,25 +281,28 @@ Summarize your findings and analysis in 1-2 sentences.
     \end{figure}
 }
 
-
-{\bf Analysis.} Analyze the experiments above. Specifically: 
-\begin{itemize}[noitemsep]
-    \item Describe whether experiments proved out your hypothesis or not. 
-    \item Discuss if the effect is smaller or larger than expected and hypothesize why.
-    \item Report any ablations you have done that tried to tease this out. 
-\end{itemize}
+\blue{
+    \textbf{Analysis:} Our results only partially support our hypothesis. On the full split, the hybrid is ahead on every test metric, but only by 0.1--1.6 points, and on the mini split the two models are about even. One likely reason is that most of our model's errors come from ambiguous handwriting, such as confusing $x$ with $X$ or $\delta$ with $d$, which global context cannot resolve. The DenseNet encoder also already has a large receptive field, so short expressions gain little from extra global context. Finally, we trained for only 10 epochs on the full split, so the gap may grow with longer training. Because each model was trained once, a gap this small could
+    also be partly due to run-to-run variation.
+}
 
 % ==================================================
 \section{Reflections}
 
-Write a short paragraph describing your project experience and reflecting on it. Specifically, 
-\begin{itemize}[noitemsep]
-    \item What worked and what didn't? 
-    \item What ended up harder or easier? 
-    \item What you liked the most or least? 
-    \item What did you learn from the project?
-    \item What might you do differently if you had to do it again? 
-\end{itemize}    
+\blue{
+Our experiment had its ups and downs, but we were able to successfully trial our hypothesis and train our model. The overall pipeline worked out really well for us. Rendering MathWriting's pen strokes ourselves gave
+consistent images, and the DenseNet--Transformer setup trained stably on both splits. What did
+not work as well as we hoped was the hybrid encoder itself, which gave only a small gain over the baseline.\\
+
+The modelling turned out easier than expected, since we could follow CoMER closely,
+while the data preparation and infrastructure were much harder. We spent a lot of time figuring out how to render and preprocess the samples, fit the full-split training into our limited compute budget, and then finally realizing that we need to keep logs during training resumes so we can make a training curve. That part cost us the first epoch's metrics for our DenseNet model. \\
+
+After the long training, seeing the model produce correct \LaTeX{} for complex expressions as the best part for all of us. The long training runs, not so much. As well, the preprocessing was genuinely painful. 
+We learned that how a model is evaluated matters as much as the model itself.
+Teacher-forced token accuracy looks far better than free-running ExpRate. Training multiple larger models than we are used to in class gave us the opportunity to explore ways to train models in very efficient ways, such as the check pointing. As well, working in a repository taught us a lot about how models are trained outside of using Colab.\\
+
+If we did it again, we would set up full logging and deterministic training from the start, as well as integrate a Colab workspace much earlier so we can train multiple models at once. This would allow us to run more ablations to support our hypothesis. We also wanted to compare our results to ViT encoders, so we would likely incorporate another architecture for comparison. 
+}
 
 % ==================================================
 \section{Division of Work}
@@ -308,10 +314,10 @@ Write a short paragraph describing your project experience and reflecting on it.
     \textbf{Primary Responsibilities} &
     \textbf{Contributions} \\
     \midrule
-    \blue{Jordan} & Training and scripts & Model training, evaluation and prediction scripts \\
-    \blue{Alex} & Dataset preparation and preprocessing & Data pipeline, data cleaning, preprocessing, colab conversion. \\
-    \blue{Eddie} & Model, scripts, and evaluation & Model architecture, training scripts, preprocesing pipeline, evaluation.\\
-    \blue{All} & Evaluation and experimental analysis & Metrics, comparisons, and visualization \\
+    \blue{Jordan} & \blue{Training and scripts} & \blue{Model training, evaluation and prediction scripts} \\
+    \blue{Alex} & \blue{Preprocessing} & \blue{Dataset preparation and preprocessing \& Data pipeline, data cleaning, preprocessing, colab conversion.} \\
+    \blue{Eddie} & \blue{Model, scripts, and evaluation} & \blue{Model architecture, training scripts, preprocesing pipeline, evaluation.} \\
+    \blue{All} & \blue{Evaluation and experimental analysis} & \blue{Metrics, comparisons, and visualization} \\
     \bottomrule
 \end{tabularx}
 \end{center}
@@ -320,11 +326,11 @@ Write a short paragraph describing your project experience and reflecting on it.
 \section{Available Hardware and Computational Resources}
 
 \blue{
-    \textbf{Hardware:} One team member trained locally on an NVIDIA RTX 3070 (8\,GB VRAM).
+    One team member trained locally on an NVIDIA RTX 3070 (8\,GB VRAM).
     The other members used Google Colab with NVIDIA A100 (40\,GB) and T4 (16\,GB) GPUs.
     The full-split models were trained on the 3070, where one epoch over the 230k training
     images took about 53 minutes plus 5 minutes for validation. The mini-split models
-    train in a few minutes per run.
+    trained in a few minutes per run.
 }
 % ==================================================
 
