@@ -60,4 +60,6 @@ checkpoints.zip
 project-stuff-in-jupyter.ipynb
 notebooks/
 
+checkpoints_fine_tuned
+
 *.ipynb

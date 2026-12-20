@@ -1,0 +1,15 @@
+variant,runs,valid_loss,valid_loss_std,change_vs_baseline,exp_rate,exp_rate_le1,token_error_rate,verdict
+baseline,2,1.4222,0.027,0.0,0.019,0.0975,0.5514,-
+no_transformer_encoder,2,1.2158,0.0543,-0.2064,0.037,0.127,0.5294,better
+enc_layers_1,2,1.247,0.0197,-0.1752,0.0365,0.1235,0.5216,better
+enc_layers_6,2,1.5123,0.0016,0.09,0.006,0.0775,0.6152,worse
+dec_layers_1,2,1.6204,0.0273,0.1982,0.006,0.0585,0.6163,worse
+dec_layers_6,2,1.2586,0.0058,-0.1636,0.034,0.128,0.5256,better
+dense_layers_8,2,1.5279,0.0899,0.1057,0.011,0.0745,0.6937,worse
+growth_rate_12,2,1.5666,0.0324,0.1444,0.007,0.0765,0.665,worse
+d_model_128,2,1.7974,0.0225,0.3752,0.002,0.0505,0.6875,worse
+no_scale_aug,2,1.3552,0.066,-0.067,0.02,0.1075,0.5364,better
+no_normalize,2,1.3994,0.0296,-0.0228,0.0155,0.0995,0.5447,within noise
+no_label_smoothing,2,1.4185,0.0109,-0.0037,0.0155,0.099,0.5477,within noise
+no_dropout,2,1.0309,0.0074,-0.3914,0.0855,0.198,0.4396,better
+no_weight_decay,2,1.3895,0.0182,-0.0327,0.0185,0.1025,0.5463,better
