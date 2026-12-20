@@ -292,6 +292,55 @@ not overlap the baseline's runs across seeds. Table~\ref{tab:ablation_variants} 
     \label{tab:ablation_variants}
 \end{table}
 
+\textbf{Ablation results:} Table~\ref{tab:ablation_results} reports each variant's mean over 2 seeds on the
+mini validation split, taken at the epoch with the lowest validation loss. Six of the 13 changes lower the
+validation loss, five raise it, and two (no normalization, no label smoothing) are within noise.
+Removing dropout helps the most, cutting validation loss from 1.42 to 1.03 and raising ExpRate from 1.9\% to
+8.5\%, while halving $d_{\text{model}}$ to 128 hurts the most (+0.38). Making the model smaller or shallower
+in the CNN, the decoder or $d_{\text{model}}$ hurts, and a deeper decoder helps (6 layers: $-$0.16). The encoder
+goes the other way. Removing it lowers the loss by 0.21, and 1 layer beats 3, while 6 layers is worse (+0.09).
+So extra Transformer encoder depth does not help in this setting, which matches the small gap between the
+hybrid and DenseNet models in Table~\ref{tab:results}. The ExpRates here are very low (at most 8.5\%) because
+each variant trains for only 10 epochs on 4{,}000 images, so the models are still underfit. This probably
+favors the variants that learn faster or are less regularized (no dropout, no scale augmentation), and
+those gains may not carry over to the full split, where the train--validation gap is small. With only 2 seeds,
+small differences should be read cautiously. The
+no-weight-decay result ($-$0.03) is barely outside the baseline's seed spread.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{llcccccc}
+        \toprule
+        Group & Variant & Valid loss & $\Delta$ loss & ExpRate & $\leq$1 & Token err. & Verdict \\
+        \midrule
+        --- & Baseline & $1.422 \pm 0.027$ & --- & 1.9 & 9.8 & 55.1 & --- \\
+        \midrule
+        \multirow{8}{*}{Architecture}
+            & No Transformer encoder & $1.216 \pm 0.054$ & $-$0.206 & 3.7 & 12.7 & 52.9 & Better \\
+            & Encoder layers: 1 & $1.247 \pm 0.020$ & $-$0.175 & 3.6 & 12.3 & 52.2 & Better \\
+            & Encoder layers: 6 & $1.512 \pm 0.002$ & $+$0.090 & 0.6 & 7.7 & 61.5 & Worse \\
+            & Decoder layers: 1 & $1.620 \pm 0.027$ & $+$0.198 & 0.6 & 5.8 & 61.6 & Worse \\
+            & Decoder layers: 6 & $1.259 \pm 0.006$ & $-$0.164 & 3.4 & 12.8 & 52.6 & Better \\
+            & Dense layers: 8 & $1.528 \pm 0.090$ & $+$0.106 & 1.1 & 7.5 & 69.4 & Worse \\
+            & Growth rate: 12 & $1.567 \pm 0.032$ & $+$0.144 & 0.7 & 7.6 & 66.5 & Worse \\
+            & $d_{\text{model}}$: 128 & $1.797 \pm 0.023$ & $+$0.375 & 0.2 & 5.1 & 68.8 & Worse \\
+        \midrule
+        \multirow{5}{*}{\shortstack[l]{Data and\\training}}
+            & No scale augmentation & $1.355 \pm 0.066$ & $-$0.067 & 2.0 & 10.7 & 53.6 & Better \\
+            & No normalization & $1.399 \pm 0.030$ & $-$0.023 & 1.5 & 10.0 & 54.5 & Noise \\
+            & No label smoothing & $1.419 \pm 0.011$ & $-$0.004 & 1.5 & 9.9 & 54.8 & Noise \\
+            & No dropout & $\mathbf{1.031 \pm 0.007}$ & $\mathbf{-0.391}$ & \textbf{8.5} & \textbf{19.8} & \textbf{44.0} & Better \\
+            & No weight decay & $1.390 \pm 0.018$ & $-$0.033 & 1.8 & 10.3 & 54.6 & Better \\
+        \bottomrule
+    \end{tabular}
+    \caption{Ablation results on the mini validation split, averaged over 2 seeds (mean $\pm$ standard
+    deviation of the lowest validation loss). $\Delta$ loss is the change from the baseline, so negative is
+    better. ExpRate, $\leq$1 and token error rate (\%) are taken at the same epoch. ``Better'' and ``Worse''
+    mean the variant's runs do not overlap the baseline's, and ``Noise'' means they do.}
+    \label{tab:ablation_results}
+\end{table}
+
 
 \blue{
     \textbf{Analysis:} Our results only partially support our hypothesis. On the full split, the hybrid is ahead on every test metric, but only by 0.1--1.6 points, and on the mini split the two models are about even. One likely reason is that most of our model's errors come from ambiguous handwriting, such as what we saw above when it confused $x$ with $X$ or $\delta$ with $d$, which global context cannot resolve. The DenseNet encoder also already has a large receptive field, so short expressions don't benefit much from the extra global context. We also only trained for 10 epochs on the full split, so the gap may grow with longer training. Because each model was trained once, a gap this small could
